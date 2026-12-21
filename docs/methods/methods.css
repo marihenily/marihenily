@@ -16,7 +16,7 @@ a:hover,summary:hover{color:var(--jade);text-decoration-color:var(--jade)}
 :focus-visible{outline:2px solid var(--jade);outline-offset:4px}
 .spread{display:grid;grid-template-columns:40% 54%;justify-content:space-between;align-items:start;scroll-margin-top:38px}
 .spread>*{min-width:0}
-.spread+.spread{margin-top:clamp(49px,6vw,82px);padding-top:clamp(43px,5vw,71px);border-top:1px solid var(--line)}
+.spread~.spread{margin-top:clamp(49px,6vw,82px);padding-top:clamp(43px,5vw,71px);border-top:1px solid var(--line)}
 .author{font-size:21px;font-style:italic;letter-spacing:-.018em;line-height:1.36;margin:18px 0 25px}
 .author a{text-decoration:none}
 p{max-width:49ch;letter-spacing:-.008em}
@@ -67,7 +67,7 @@ figcaption b{display:block;font-size:22px;letter-spacing:-.03em;color:var(--ink)
   main{width:min(89%,610px);margin:38px auto 55px}.spread{display:block}figure,.spot{margin-top:28px}
   h1{font-size:clamp(49px,11vw,71px)}p{max-width:unset}h2{font-size:clamp(38px,7vw,48px)}
   .spot{border-top:1px solid var(--line);padding-top:35px;margin-top:39px}
-  .spread+.spread{margin-top:42px;padding-top:39px}.author{font-size:20px;margin:14px 0 22px}
+  .spread~.spread{margin-top:42px;padding-top:39px}.author{font-size:20px;margin:14px 0 22px}
 }
 @media(max-width:530px){
   figure{margin-left:-5px;margin-right:-5px;padding:19px 15px}

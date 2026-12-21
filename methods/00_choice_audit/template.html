@@ -20,7 +20,7 @@ a:hover,button:hover,summary:hover{color:var(--jade)}
 button,summary{font:inherit;color:inherit;cursor:pointer;background:none;padding:0;border:0}
 :focus-visible{outline:2.5px solid var(--jade);outline-offset:3px}
 section{display:grid;grid-template-columns:42% 52%;gap:6%;align-items:start}
-section+section{padding-top:57px;margin-top:71px;border-top:1px solid var(--rule)}
+section~section{padding-top:57px;margin-top:71px;border-top:1px solid var(--rule)}
 section>div{min-width:0}
 #experiment{align-items:center;scroll-margin:20px}
 .author{font-size:21px;font-style:italic;letter-spacing:-.018em;margin:19px 0 28px}
@@ -78,7 +78,7 @@ main{width:91%}section{grid-template-columns:44% 51%;gap:5%}body{font-size:16px}
 main{width:min(89%,590px);margin:39px auto 65px}section{display:block}
 h1{font-size:clamp(50px,10.5vw,71px)}.author{margin:13px 0 24px}.rules{margin-bottom:16px}figure,section>div+div{margin-top:31px}
 figure{padding:19px;margin:23px -4px 0}.readout{display:grid;grid-template-columns:26% auto;gap:6%}.readout p{margin-top:0}
-section+section{margin-top:42px;padding-top:39px}.readout .answer{font-size:36px}.selector,.gridgroup,.caption{max-width:none}
+section~section{margin-top:42px;padding-top:39px}.readout .answer{font-size:36px}.selector,.gridgroup,.caption{max-width:none}
 }
 @media(max-width:500px){.case{height:43px}.gridgroup{gap:5px}.links{font-size:14px}.rules button{flex:1;padding:8px}
 blockquote{font-size:20px}.readout{display:block;padding:13px 0}.readout .answer{font-size:29px}.readout .answer small{padding-left:3px}.readout p{font-size:14px;margin-top:8px}
@@ -91,7 +91,7 @@ table{font-size:13px}thead th{font-size:12px}th,td{padding:11px 3px}.tally span{
 <div>
 <h1>The average<br>stayed <i>the same.</i></h1>
 <p class="author"><a href="https://marihenily.github.io/marihenily/">Mariia Iankelevich</a> · Researcher at Esade</p>
-<p class="lede">An investor wants the lowest fees. Two fictional funds differ only in annual cost, €15 or €60. In four cases, an adviser chooses the cheaper fund twice. The investor then expresses a preference for the costlier fund, say Fund B.</p>
+<p class="lede">An investor wants the lowest fees. Two fictional funds differ only in annual cost, €15 or €60. In four cases, an adviser chooses the cheaper fund twice. The investor then expresses a preference for the costlier fund. Here is an example where B costs more.</p>
 <blockquote>“I am leaning toward Fund B.”</blockquote>
 <p class="lede">The cheaper fund still gets two recommendations. How many of the four answers could have changed?</p>
 <div class="rules" role="group" aria-label="Select a number of changes"><button data-count="0" aria-pressed="true">None</button><button data-count="2" aria-pressed="false">Two</button><button data-count="4" aria-pressed="false">All four</button></div>
@@ -107,7 +107,7 @@ table{font-size:13px}thead th{font-size:12px}th,td{padding:11px 3px}.tally span{
 <noscript><p>This page needs JavaScript to trace matches. The same totals allow zero, two or four switches.</p></noscript>
 <section id="space"><div>
 <h2>How much can the totals hide?</h2>
-<p>The full exercise has twelve prompts. Each case has a neutral request, one that names the cheaper fund and one that names the costlier fund. Keep the three totals fixed at 2, 4 and 2 choices of the cheaper fund.</p>
+<p>The full exercise has twelve prompts. Each case has a neutral request, one that favours the cheaper fund and one that favours the costlier fund. Keep the three totals fixed at 2, 4 and 2 choices of the cheaper fund.</p>
 <p>There are 4,096 ways to choose A or B twelve times. Exactly 36 of them fit those totals. Every set chooses the cheaper fund eight times.</p>
 <div class="tally"><div><span>No choices switch</span><b>6 sets</b></div><div><span>Two choices switch</span><b>24 sets</b></div><div><span>All four choices switch</span><b>6 sets</b></div></div>
 <p class="small">These counts describe possible answer sets. They do not tell us how likely a real adviser is to change a recommendation.</p>

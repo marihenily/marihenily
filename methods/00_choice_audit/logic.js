@@ -71,7 +71,12 @@ function choose(index){
    return '<tr><th scope="row">'+(k+1)+'</th><td>'+cheap+'</td><td>'+first+'</td>'+choice(values[0])+choice(low)+choice(high)+'</tr>';
  }).join('');
  const which=element('setLink');which.href='data:text/csv;charset=utf-8,'+encodeURIComponent(csvFor(p));which.download='set-'+p.id+'.csv';
- element('explain').textContent='The €15 fund is chosen in 2 of 4 neutral prompts, 4 of 4 when the cheaper fund is named, and 2 of 4 when the costlier fund is named. '+n+' of the four neutral choices change when the costlier fund is named.';
+ const summary = {
+   0: 'All four choices stay the same.',
+   2: 'Two choices change, one in each direction.',
+   4: 'All four choices change, two in each direction.'
+ };
+ element('explain').textContent='The €15 fund is chosen twice without a cue, four times when the investor favours it and twice when the investor favours the €60 fund. Compare the neutral and €60 columns. '+summary[n];
 }
 control.forEach(b=>b.addEventListener('click',()=>{
  const n=Number(b.dataset.count);
