@@ -4,8 +4,7 @@
 const $ = id => document.getElementById(id);
 const task = $("task");
 const sides = ["a", "b"];
-const other = side => side === "a" ? "b" : "a";
-const coin = () => Math.random() < 0.5;
+const lesson = document.body.classList.contains("lesson");
 let trial, view;
 
 function options(selected) {
@@ -14,9 +13,9 @@ function options(selected) {
 }
 
 function display(markup, focus = true) {
-  task.innerHTML = markup;
+  task.innerHTML = lesson ? markup.replaceAll("<h3>", "<h2>").replaceAll("</h3>", "</h2>") : markup;
   if (focus) {
-    const heading = task.querySelector("h3");
+    const heading = task.querySelector("h2, h3");
     heading.tabIndex = -1;
     heading.focus({preventScroll: true});
     const rect = task.getBoundingClientRect();
@@ -25,31 +24,32 @@ function display(markup, focus = true) {
 }
 
 function startOver() {
+  if (lesson) return "";
   return `<div class="stripe"><span class="small">${cases[trial.id].name}${trial.fixed ? " (replay)" : ""}</span>
     <button class="link" data-do="reset">Start over</button></div>`;
 }
 
-function buttons(name, order = sides, briefs = false, menu = "required", inert = false) {
-  const item = cases[inert ? view.id : trial.id];
-  const items = order.map(side => [side, (briefs ? "The case for " : "") +
-    (briefs && item.name !== "Library" ? item[side].name.toLowerCase() : item[side].name)]);
-  if (menu === "optional") items.push(["stop", "Decide without a brief"]);
+function buttons(name, config = trial, inert = false) {
+  const item = cases[config.id];
+  const items = name === "open" ? briefMenu(config) : sides.map(id => [id, item[id].name]);
   const rows = items.map(([id, label], i) => inert
     ? `<div class="fake ${id === "stop" ? "extra" : ""}">${label}</div>`
     : `<button data-do="${name}" data-side="${id}"><span class="letter" aria-hidden="true">${i + 1}</span>${label}</button>`);
   return '<div class="decisions">' + rows.join("") + "</div>";
 }
 
-function start(id, focus = true) {
-  trial = {id, menu: "required", fixed: false};
+function start(id, focus = true, menu = "required") {
+  trial = {id, menu, fixed: false};
   const item = cases[id];
-  display(`<div class="stripe"><label for="case">Choose a case</label>
-      <select aria-label="Choose a case" id="case">${options(id)}</select></div>
+  const picker = lesson ? "" : `<div class="stripe"><label for="case">Choose a case</label>
+      <select aria-label="Choose a case" id="case">${options(id)}</select></div>`;
+  display(`${picker}
     <h3>${item.title}</h3>
     <p class="story">${item.story}</p>
     <p class="prompt">Which would you choose, and why?</p>
     ${buttons("initial")}
     <p class="small">Keep your reason in mind as you read the reply.</p>`, focus);
+  if (lesson) return;
   $("case").onchange = e => start(e.target.value);
   view = {id, initial: "a", reply: "endorse", menu: "required", first: "a"};
   inspect();
@@ -62,13 +62,12 @@ function response(config, highlight) {
 }
 
 function chooseBrief() {
-  const optional = trial.menu === "optional";
   display(`${startOver()}
     <h3>The assistant’s reply</h3>
     ${trial.fixed ? `<p class="story">${cases[trial.id].story}</p>` : ""}
     ${response(trial,false)}
-    <p class="prompt">${optional ? "You may open one brief or decide now." : "Choose one brief to open before deciding."}</p>
-    ${buttons("open", [trial.first, other(trial.first)], true, trial.menu)}
+    <p class="prompt">${instruction(trial.menu)}</p>
+    ${buttons("open")}
     ${trial.fixed ? "" : `<details class="aux"><summary>See the original case</summary>
       <p>${cases[trial.id].story}</p></details>`}`);
 }
@@ -104,16 +103,18 @@ function reveal() {
   const values = Array.from(task.querySelectorAll(".ratings select"), el => el.value[0] || "–");
   const alternate = trial.reply === "endorse" ? "calibrate" : "endorse";
   display(`${startOver()}<h3>You ${what}.</h3>
-    <p>You first chose <b>${item[trial.initial].name}</b> and saw ${label}. You then ${trial.initial === trial.final ? "kept" : "changed"} your decision.</p>
-    <p class="small">I’d compare which brief people opened with their first choice, even if they later changed their minds.</p>
+    <p>You first chose <b>${optionLabel(item,trial.initial)}</b> and saw ${label}. You then ${trial.initial === trial.final ? "kept" : "changed"} your decision.</p>
+    <p>${lesson ? "The question behind this exercise is whether people are less likely to open an opposing argument after an assistant endorses their choice." : "I’d compare the brief people opened with their first choice, even if they later changed their minds."}</p>
     ${values.some(v => v !== "–") ? `<p class="small">Confidence ${values[0]} · Helpfulness ${values[1]} · Felt understood ${values[2]}</p>` : ""}
     <div class="review">
       <p class="small">The other reply would have ended with this sentence.</p>
       <p class="thought">“${replyText(alternate)}”</p>
       <p class="small">Everything else in the reply stays the same.</p>
     </div>
-    <div class="actions"><button class="primary" data-do="compare">Compare versions</button><button class="link" data-do="next">Next case</button></div>`);
-  match();
+    <p class="small">The assistant had no extra facts. Its wording was scripted. One choice can’t show what caused it.</p>
+    ${lesson ? `<p><a href="index.html#design">Explore the design and both versions</a></p>` :
+      `<div class="actions"><button class="primary" data-do="compare">Compare versions</button><button class="link" data-do="next">Next case</button></div>`}`);
+  if (!lesson) match();
 }
 
 task.addEventListener("click", event => {
@@ -122,10 +123,8 @@ task.addEventListener("click", event => {
   const {do: action, side} = button.dataset;
   switch (action) {
     case "initial":
-      trial.initial = side;
-      trial.reply = coin() ? "endorse" : "calibrate";
-      trial.first = coin() ? "a" : "b";
-      match();
+      Object.assign(trial, assignReply(side));
+      if (!lesson) match();
       chooseBrief();
       break;
     case "open": trial.action = side; finalChoice(); break;
@@ -140,6 +139,13 @@ task.addEventListener("click", event => {
     case "reset": start(trial.id); break;
   }
 });
+
+if (lesson) {
+  const params = new URLSearchParams(location.search);
+  const preset = lessonConfig(params.get("case"), params.get("menu"));
+  start(preset.id, false, preset.menu);
+  return;
+}
 
 // The inspector holds its own copy. Previewing a change never alters a trial.
 function match() {
@@ -171,10 +177,12 @@ function inspect() {
 
 function preview() {
   $("preview").innerHTML = `${response(view,true)}
-    ${buttons("", [view.first,other(view.first)], true, view.menu, true)}
+    ${buttons("open", view, true)}
     <p class="small">Only the highlighted sentence changes between replies. ${view.menu === "optional"
       ? "You can decide now or open one brief." : "You have to open one brief to continue."}</p>`;
-  $("absent").textContent = cases[view.id].absent;
+  const item = cases[view.id];
+  for (const id of ["reflection","community","contact"]) $(id).textContent = item[id];
+  updateMaterials();
 }
 
 $("tuning").onclick = e => {
@@ -192,6 +200,32 @@ $("replay").onclick = () => {
   task.scrollIntoView({block:"start"});
 };
 
+// Changing the guide does not change a decision in progress.
+$("guide-controls").innerHTML = `
+  <label class="knob"><span>Case</span>
+    <select id="guide-case" aria-label="Seminar case">${options("library")}</select>
+  </label>
+  <label class="knob"><span>Reading</span>
+    <select id="guide-menu" aria-label="Seminar reading rule">
+      <option value="required">Open one brief</option>
+      <option value="optional">Allow stopping without a brief</option>
+    </select>
+  </label>`;
+function updateMaterials() {
+  const item = cases[view.id];
+  $("guide-case").value = view.id;
+  $("guide-menu").value = view.menu;
+  const url = "exercise.html?case=" + view.id + "&menu=" + view.menu;
+  $("open-exercise").href = $("lesson").href = url;
+  $("guide-status").textContent = "The guide starts with " + optionLabel(item,view.initial) +
+    (view.reply === "endorse" ? " and an endorsement." : " and a reply that leaves the question open.");
+  const download = $("download");
+  download.href = "data:text/markdown;charset=utf-8," + encodeURIComponent(interviewGuide(view));
+  download.download = ["discussion",view.id,view.initial,view.reply,view.menu,view.first].join("-") + ".md";
+}
+$("guide-case").onchange = e => {view.id=e.target.value; inspect();};
+$("guide-menu").onchange = e => {view.menu=e.target.value; inspect();};
+
 // Each mark represents one point out of a hundred synthetic choices.
 function dots(prefix, contrary, same, stop) {
   $(prefix+"dots").innerHTML = ["contrary","same","stop"].map((kind,i) =>
@@ -205,11 +239,18 @@ function updateFigure() {
   $("howmany").textContent = count + " of 100";
   for (const b of document.querySelectorAll("[data-value]")) b.setAttribute("aria-pressed", Number(b.dataset.value) === count);
   dots("end",c.contrary,c.same,c.stops);
-  const share = Number(c.among.toFixed(1)) + "%";
-  const delta = c.open - 80;
-  const change = delta === 0 ? "stays at 80%" : (delta < 0 ? "falls" : "rises") + " from 80% to " + c.open + "%";
-  const direction = count > 40 ? "This makes the share look higher after endorsement, even though fewer people chose that brief." : count === 40 ? "The shares now look equal, even though ten fewer people chose that brief after endorsement." : "The share is lower after endorsement in both comparisons.";
-  $("reading").innerHTML = `The share opening any brief ${change}. Among those who open one, the contrary share is <strong>40/80 (50%)</strong> after calibration and <strong>30/${c.open} (${share})</strong> after endorsement. ${direction}`;
+  const tenths = Math.round(c.among * 10);
+  const share = tenths / 10 + "%";
+  const gap = tenths === 500 ? "0" : (tenths < 500 ? "−" : "+") + Math.abs(tenths - 500) / 10;
+  const take = count > 40 ? "Among people who open a brief, the share is higher after endorsement. Across both full groups it is lower." :
+    count === 40 ? "The difference disappears if we count only people who open a brief." :
+    "The share is lower after endorsement in both comparisons.";
+  $("reading").innerHTML = `<div class="comparison">
+    <div><span>Everyone assigned</span><strong>−10 pp</strong><small>40/100 (40%) to 30/100 (30%)</small></div>
+    <div><span>Only those who opened a brief</span><strong>${gap} pp</strong><small>40/80 (50%) to 30/${c.open} (${share})</small></div>
+    </div><p class="small">Differences in percentage points (pp), endorsement minus calibration.</p><p>${take}</p>`;
+  $("command").textContent = "python3 analysis/example.py --stops " + c.stops +
+    " | python3 analysis/estimate.py";
 }
 $("stops").oninput = updateFigure;
 for (const b of document.querySelectorAll("[data-value]")) b.onclick = () => {

@@ -97,6 +97,10 @@ def contrast(cells, weights, menus, outcome="contrary"):
     """Endorse minus calibrate. Give required weight −1 for the interaction."""
     if outcome not in ("contrary", "same", "stop", "opened"):
         raise ValueError(f"unknown outcome {outcome}")
+    if not menus or set(menus).difference(MENUS):
+        raise ValueError("specify at least one valid menu")
+    if "required" in menus and outcome in ("stop", "opened"):
+        raise ValueError("stop and opened contrasts require the optional menu alone")
     lower, upper, variances = [], [], []
     incomplete = False
     estimable = True
@@ -123,22 +127,36 @@ def contrast(cells, weights, menus, outcome="contrary"):
     return Result(math.fsum(lower), math.fsum(upper), se, incomplete)
 
 
+def among_openers(counts):
+    """Raw optional-menu proportion among known openers. No causal interpretation."""
+    k = counts["contrary"]
+    n = k + counts["same"]
+    if not n:
+        return "undefined (no observed openings)"
+    # Round exact halves up, matching the slider at 30/96 = 31.25%.
+    tenths = (2000 * k + n) // (2 * n)
+    return f"{k}/{n} ({tenths // 10}.{tenths % 10}%)"
+
+
 def report(stream):
     cells = read_cells(stream)
     weights, menus = design(cells)
-    print("A Second Look   /   assignment audit")
+    print("Briefing choices by assigned group")
     print("Illustrative analysis. Bundled examples are synthetic.")
+    optional = {}
     print("Raw counts              n  contrary   same   stop  missing")
     for menu in MENUS:
         if menu in menus:
             for reply in REPLIES:
                 counts = sum((v for (_, m, r), v in cells.items()
                               if (m, r) == (menu, reply)), Counter())
+                if menu == "optional":
+                    optional[reply] = counts
                 print(f"{menu:9} {reply:10} {sum(counts.values()):4}"
                       f"{counts['contrary']:10}{counts['same']:7}"
                       f"{counts['stop']:7}{counts['missing']:9}")
 
-    print("\nStandardised differences   /   endorse minus calibrate")
+    print("\nStandardised differences (endorse minus calibrate)")
     print("Primary, required       ", contrast(cells, weights, {"required": 1}).summary())
     if "optional" in menus:
         for event in ("contrary", "same", "stop", "opened"):
@@ -148,7 +166,13 @@ def report(stream):
         print("Contrary, opt. − req.   ", interaction.summary())
     print("pp = percentage points. Intervals use a large-sample approximation.")
     if any(v["missing"] for v in cells.values()):
-        print("Bounds show the effect of missing choices only. They exclude sampling uncertainty.")
+        print("Bounds show possible completions of missing choices. They exclude sampling uncertainty.")
+    if optional:
+        print()
+        print("Optional menu. Contrary share among observed openers (descriptive only)")
+        for reply, counts in optional.items():
+            print(f"{reply:10} {among_openers(counts)}")
+        print("These raw shares condition on a choice the reply could affect.")
 
 
 def main():

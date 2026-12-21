@@ -12,10 +12,10 @@ a,.link,summary,output{color:var(--wine)}
 a,.link{text-decoration:underline;text-decoration-color:#c5a6af;text-underline-offset:4px}
 a:hover,.link:hover{color:var(--pine);text-decoration-color:var(--pine)}
 button,select,input,summary{font:inherit;cursor:pointer}
-button,select{background:transparent;color:var(--ink);text-align:left;border:1px solid #bfb6a9;border-radius:4px;padding:12px 15px;line-height:1.25}
+button,select,a.primary{background:transparent;color:var(--ink);text-align:left;border:1px solid #bfb6a9;border-radius:4px;padding:12px 15px;line-height:1.25}
 button:not(.link):hover,select:hover{border-color:var(--wine);color:var(--wine);background:#fffaf6}
-button.primary,button.primary:hover{background:var(--wine);color:white;border-color:var(--wine);padding:13px 20px;font-size:15px}
-button.primary:hover{background:#65162e}
+button.primary,button.primary:hover,a.primary{background:var(--wine);color:white;border-color:var(--wine);padding:13px 20px;font-size:15px}
+button.primary:hover,a.primary:hover{background:#65162e}
 button.link{border:none;padding:6px 0;font-size:14px}
 :focus-visible{outline:3px solid var(--pine);outline-offset:4px}
 [tabindex="-1"]:focus{outline:0}
@@ -24,15 +24,16 @@ button.link{border:none;padding:6px 0;font-size:14px}
 .by{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;text-decoration:none;display:inline-block;margin-bottom:26px}
 .by:hover{text-decoration:underline}
 .spread{padding:clamp(48px,5.6vw,83px) 0;display:grid;grid-template-columns:42% 52%;justify-content:space-between;align-items:start;border-bottom:1px solid var(--rule)}
-.opening{align-items:center;min-height:min(740px,94svh)}
+.opening{align-items:center;min-height:min(740px,94svh);padding-block:clamp(35px,4vw,70px)}
 .spread:last-child{border-bottom:0}
 .intro{min-width:0}
 .lead{max-width:23ch;font-size:clamp(27px,2.5vw,37px);line-height:1.2;letter-spacing:-.027em}
 .intro>p:not(.lead),.questions>p,.paper>p{margin-top:16px;max-width:46ch}
-.explain{color:var(--sub);max-width:38ch!important}
+.explain{color:var(--sub);max-width:39ch!important}
 #book{width:min(77%,320px);display:block;margin:26px 0 0}
 .small{font-size:14px;line-height:1.48;color:var(--sub)}
 .privacy{max-width:44ch!important}
+.resources{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:15px}
 .textlink{display:inline-block;font-size:15px;margin-top:24px}
 .paper{min-width:0;padding:clamp(23px,3vw,44px);background:var(--paper);border-radius:5px}
 .stripe{margin-bottom:20px;gap:8px;font-size:14px}
@@ -50,7 +51,7 @@ button.link{border:none;padding:6px 0;font-size:14px}
 #task h3{margin:8px 0 12px}
 #task .small+.small{margin-top:8px}
 .aux,.review{margin-top:20px;border-top:1px solid var(--rule);padding-top:16px}
-summary{font-size:16px}
+summary{font-size:16px;cursor:pointer}
 .aux p,details p,.review p{margin:13px 0;font-size:16px}
 .ratings label,.knob{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:14px}
 .ratings select{padding:6px 10px;font-size:14px}
@@ -77,7 +78,23 @@ figure .stripe{margin-bottom:13px}
 output{font-weight:500}
 input[type="range"]{display:block;width:100%;margin:0 0 13px;accent-color:var(--wine)}
 figcaption{margin-top:22px;font-size:17px}
-figcaption strong{font-weight:500;color:var(--wine)}
+figcaption strong{font-weight:500;color:var(--wine);white-space:nowrap}
+a.primary{text-decoration:none;display:inline-block}a.primary:hover{color:white}
+.comparison>div{display:grid;grid-template-columns:1fr auto;gap:3px 14px;padding:12px 0;border-top:1px solid var(--rule);align-items:baseline}
+.comparison small{color:var(--sub);grid-column:1/-1;font-size:15px}
+.comparison strong{font-family:var(--serif);font-size:23px}
+.comparison+p{margin:5px 0 17px}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px;padding:14px;background:var(--paper)}
+.lesson{max-width:660px;margin:clamp(28px,6vh,60px) auto}
+.lesson h1{font-size:clamp(33px,4.7vw,54px);margin:0 0 20px}
+.lesson h2{font-size:clamp(25px,3vw,34px);line-height:1.14;margin:0 0 14px}
+.lesson .explain{max-width:none!important;margin:0 0 22px}
+#download{font-size:15px}
+#materials .knob:first-child{margin-top:0}
+#task a{display:inline-block}
+@media(min-width:761px){#design .intro,#numbers .intro{padding-top:12px}}
+@media(max-width:500px){.comparison strong{font-size:19px}.comparison span{font-size:15px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid ButtonText}.grid span{background:CanvasText}.grid .stop{border:1px solid CanvasText}}
 .questions>p:first-child{margin-top:0}
 .paper>p.figure-note{margin:0 0 18px}
 #tuning .knob:first-child{margin-top:0}
@@ -93,11 +110,11 @@ figcaption strong{font-weight:500;color:var(--wine)}
  h1{font-size:clamp(42px,5.85vw,58px)}.knob>span:first-child{width:22%}
 }
 @media(max-width:760px){
- body{width:min(90%,560px)}.spread{display:block;padding:36px 0}.opening{padding-top:29px}
+ body{width:min(90%,560px)}.spread{display:block;padding:36px 0}.opening{padding-top:29px;min-height:auto}
  .paper,.questions{margin-top:26px}.by{font-size:21px}
  .by{margin-bottom:20px}
  h1{font-size:clamp(49px,12.9vw,70px);margin:0 0 5px}
- .lead{font-size:25px;max-width:27ch}.explain,#book{display:none}
+ .lead{font-size:25px;max-width:27ch}#book{display:none}.explain{font-size:15px}.resources{font-size:14px;gap:8px 15px}
  h2{margin-bottom:20px}.small{font-size:13px}
  .privacy{margin-top:12px!important}.dots{gap:7%}.grid{gap:4px}.dots .small{font-size:13px}
  .switches button,.presets button{font-size:13px;min-height:40px}

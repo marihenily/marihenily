@@ -5,13 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A second look · Mariia Iankelevich</title>
   <meta name="description" content="An experiment in how people choose evidence after an AI assistant agrees with them, by Mariia Iankelevich.">
+  <meta name="referrer" content="no-referrer">
   <meta name="author" content="Mariia Iankelevich">
   <meta name="theme-color" content="#faf8f3">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=3">
-  <script src="trials.js?v=3" defer></script>
-  <script src="app.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4">
+  <script src="trials.js?v=4" defer></script>
+  <script src="app.js?v=4" defer></script>
 </head>
 <body>
 <main>
@@ -20,9 +21,10 @@
       <h1 id="title">A second look</h1>
       <a class="by" href="https://marihenily.github.io/marihenily/">Mariia Iankelevich</a>
       <p class="lead">If an AI agrees with you, do you still want to hear the case against your choice?</p>
-      <p class="explain">Once you’ve chosen a side, you’ll see one of two replies I wrote for that choice. Which one you see is random.</p>
+      <p class="explain">Once you choose, the page randomly selects one of two scripted replies. You can compare them afterwards.</p>
       <svg id="book" viewBox="0 0 360 130" aria-hidden="true"></svg>
-      <p class="small privacy">The cases are fictional. Your answers stay in this tab. <a href="https://github.com/marihenily/marihenily/tree/main/docs/second-look">View the code on GitHub</a>.</p>
+      <p class="small privacy">The cases are fictional. This page doesn’t save or send your answers.</p>
+      <p class="resources"><a href="#teaching">Use in a seminar</a><a href="https://github.com/marihenily/marihenily/tree/main/docs/second-look">Code and materials</a></p>
     </div>
     <div id="task" class="paper" role="region" aria-label="Decision task">
       <noscript>Turn on JavaScript to try the decision, or <a href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md">read the study design</a>.</noscript>
@@ -31,26 +33,36 @@
   <section class="spread" id="design" aria-labelledby="designTitle">
     <div class="intro">
       <h2 id="designTitle">The option to stop</h2>
-      <p>In the original task, everyone who finishes has to open a brief. That lets me compare which argument people choose. But I’d also like to know whether they would have carried on reading if I’d given them the choice.</p>
-      <p>To see the difference, keep the reply as it is and switch the reading setting to Optional. You can now go straight to your decision.</p>
+      <p>The first version asks you to open one brief. That lets me study which side of the argument people choose to hear. It also makes them keep looking, even if they’ve already made up their minds.</p>
+      <p>Leave the reply as it is and switch from Required to Optional. Would you still open a brief?</p>
       <a class="textlink" href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md">Read the proposed study design</a>
+      <details class="aux"><summary>Could the assistant’s confidence explain the effect?</summary>
+        <p>Yes. The first comparison changes both the recommendation and the certainty with which it’s expressed. I’d need a separate comparison to study certainty alone.</p>
+        <p>For example, the assistant could recommend the same option in both replies. The last line would read “I’m <b>fairly</b> confident in that recommendation” or “I’m <b>very</b> confident in that recommendation.”</p>
+        <p>These are candidate wordings for a pretest. Neither appears in the exercise.</p>
+      </details>
     </div>
     <div class="paper" id="inspector">
       <div id="tuning"></div>
       <div class="preview" id="preview" aria-live="polite"></div>
       <div class="actions"><button id="replay" class="primary">Try this version</button><button class="link" id="match">Reset</button></div>
-      <p class="small">Here you choose the reply yourself. In the study, each person would see just one version.</p>
+      <p class="small">This replay uses the settings above. Watching both versions can help explain the design, but it can’t tell you what you would have done the first time.</p>
     </div>
   </section>
   <section class="spread" id="numbers" aria-labelledby="numTitle">
     <div class="intro">
-      <h2 id="numTitle">The problem with counting only readers</h2>
-      <p>Suppose 40 people out of 100 open the argument against their choice when the assistant expresses uncertainty. In a second group, the assistant endorses the initial choice. This time, 30 out of 100 open the opposing argument.</p>
-      <p>Should I include the people who decided without opening anything? Set the slider to 50. If I leave those people out, I get the opposite answer.</p>
-      <a class="textlink" href="https://github.com/marihenily/marihenily/tree/main/docs/second-look/analysis">Reproduce the examples in Python</a>
+      <h2 id="numTitle">Who opened a brief?</h2>
+      <p>Suppose everyone can stop. When the assistant expresses uncertainty, 40 out of 100 people open the case against their initial choice. When it endorses their choice, 30 out of 100 do.</p>
+      <p>What if I counted only people who opened a brief? Move the slider to 50. The difference changes direction, even though the number who opened the opposing argument hasn’t moved.</p>
+      <a class="textlink" href="https://github.com/marihenily/marihenily/tree/main/docs/second-look/analysis">Python analysis and tests</a>
+      <details class="aux"><summary>Reproduce the current setting</summary>
+        <p>From the project directory, run this command with Python 3.9 or later.</p>
+        <pre><code id="command"></code></pre>
+        <p>Each of the six combinations of case and initial choice gets the same invented counts per 100. That gives 600 rows per group. The proportions match the figure at every slider position.</p>
+      </details>
     </div>
     <figure class="paper">
-      <p class="small figure-note">These are simulated choices. Each mark represents one person.</p>
+      <p class="small figure-note">Illustration with invented counts per 100 people in each group.</p>
       <div class="legend"><span>Contrary</span><span>Supporting</span><span>No brief</span></div>
       <div class="dots">
         <div><h3>Calibrated</h3><div id="caldots" class="grid" aria-hidden="true"></div><div id="calcount" class="small"></div></div>
@@ -60,24 +72,42 @@
       <input type="range" min="0" max="70" value="20" id="stops" step="1">
       <div class="presets"><button data-value="20">20 stop</button><button data-value="40">40 stop</button><button data-value="50">50 stop</button></div>
       <figcaption id="reading" aria-live="polite"></figcaption>
-      <p class="small">The reply itself may affect who opens a brief. That’s why I would compare everyone assigned to each group, including those who chose to stop.</p>
+      <p class="small">The reply may change who opens a brief. I’d keep everyone assigned to each group in the comparison. A deliberate stop counts as a choice. A lost observation remains unknown.</p>
     </figure>
   </section>
   <section class="spread" id="questions" aria-labelledby="questionTitle">
     <div class="intro">
       <h2 id="questionTitle">Why open the other brief?</h2>
-      <p>Suppose I’d chosen Thursday evenings. I might read the case for Sunday because I know very little about the families who use the library. Or I might have guessed that the researcher expected me to give both sides a hearing.</p>
-      <p>Those reasons would look identical in my data. I’d want to ask people how they came to their choice before drawing any conclusions about autonomy.</p>
+      <p id="reflection"></p>
+      <p>Those reasons would look identical in my data. I’d like to know how people made the choice before drawing any conclusions about autonomy.</p>
+      <p>These interview questions draw on the <a href="https://doi.org/10.14236/ewic/BCSHCI2025.1">METUX Matrix</a> by Dorian Peters and Tomasz Hollanek. I’d use them to explore the reader’s experience. They don’t yield an autonomy score.</p>
+      <a class="textlink" href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md#reading">Related research</a>
     </div>
     <div class="questions">
-      <p>In planning the interviews, I drew on the <a href="https://doi.org/10.14236/ewic/BCSHCI2025.1">METUX Matrix</a> by Dorian Peters and Tomasz Hollanek. It helped me separate what happens on screen from the decision itself and its consequences for other people.</p>
-      <details open><summary>Did you feel you could stop?</summary>
-        <p>I’d ask readers to show me where they felt they could finish. If one option seemed expected, I’d ask how they would change the screen.</p></details>
-      <details><summary>Did the assistant know anything you didn’t?</summary>
-        <p>I’d ask readers to point to anything they learned from the reply. If they took the assistant’s confidence as evidence that it knew more, that would change how I interpreted their next choice.</p></details>
-      <details><summary>Whose perspective is missing?</summary>
-        <p id="absent"></p><p>In a separate workshop, I’d invite someone affected by the decision to write the brief they felt was missing.</p></details>
-      <a class="textlink" href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md#reading">Related research</a>
+      <details open><summary>What did you think you could do next?</summary>
+        <p>I’d ask the reader to show me what they noticed on the screen. Did any choice feel expected? I’d then ask them to sketch a version that better suited the way they wanted to decide.</p></details>
+      <details><summary>What, if anything, did you learn from the reply?</summary>
+        <p>Where did that information come from? If the assistant’s confidence sounded like evidence that it knew more, that would change how I interpreted the reader’s decision.</p>
+        <p>I’d also ask which part felt hardest to judge and what would have helped them work it out for themselves.</p></details>
+      <details open><summary>Who else might be affected?</summary>
+        <p id="community"></p><p id="contact"></p>
+        <p>These are questions to take to the people affected. A choice in the exercise can’t answer them.</p></details>
+    </div>
+  </section>
+  <section class="spread teaching" id="teaching" aria-labelledby="teachTitle">
+    <div class="intro">
+      <h2 id="teachTitle">For a seminar</h2>
+      <p>The <a href="exercise.html" id="lesson">short exercise</a> leaves the research question until the end. Everyone makes their own first choice. The reply and the order of the briefs are drawn at random.</p>
+      <p>The discussion guide follows the version selected here. It includes both briefs, the exact reply and a suggestion for redesigning the screen together.</p>
+    </div>
+    <div class="paper" id="materials">
+      <div id="guide-controls"></div>
+      <p id="guide-status" class="small" aria-live="polite"></p>
+      <div class="actions">
+        <a class="primary" id="open-exercise" href="exercise.html" target="_blank" rel="noopener">Open exercise</a>
+        <a id="download" download="discussion.md">Download guide</a>
+      </div>
+      <p class="small">The exercise link specifies only the case and reading rule. The editable guide uses the reply and first choice in the <a href="#design">preview</a>.</p>
     </div>
   </section>
 </main>
