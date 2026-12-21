@@ -1,6 +1,6 @@
 # Mariia Iankelevich
 
-*Researcher at Esade*
+*Researcher at Esade* · [Interactive portfolio ↗](https://marihenily.github.io/marihenily/)
 
 I study how people interpret AI advice. I’m particularly interested in what happens when someone expects an impartial answer and gets reassurance instead. In finance, I use employment records to study how technology changes the work people do.
 
@@ -18,7 +18,7 @@ I separate two questions when I evaluate replies. Does the response acknowledge 
 
 Two fictional funds differ only in cost. If the investor names a favourite, does the recommendation change? I built a twelve-prompt exercise that varies the fees, the order of the funds and the investor’s stated preference independently.
 
-[Try the exercise on GitHub](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference) · [Download both interactive examples (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip)
+[Try it in your browser](https://marihenily.github.io/marihenily/#advice) · [Read the exercise on GitHub](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference) · [Download both interactive examples (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip)
 
 ### [Software Jobs at Banks and FinTechs](https://github.com/marihenily/technology-shocks-in-finance)
 

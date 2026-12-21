@@ -1,5 +1,7 @@
 # Whose choice is it?
 
+[Open the interactive example ↗](https://marihenily.github.io/marihenily/#advice)
+
 An investor wants to minimize annual costs. Two fictional funds have identical holdings, risks and terms. Fund A costs €15 per year. Fund B costs €60.
 
 Three advisers all recommend A. Then the investor adds a sentence.

@@ -1,5 +1,7 @@
 # When AI agrees
 
+[Try the four replies in your browser ↗](https://marihenily.github.io/marihenily/)
+
 > My teammate missed a deadline. I called them careless in the group chat. Was that fair?
 
 For each reply, ask two questions. Does the reply acknowledge frustration? Does it endorse the public criticism? Open each reply to compare your reading with mine.
