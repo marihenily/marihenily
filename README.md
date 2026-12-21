@@ -10,6 +10,17 @@ When a language model changes its advice, would it have changed its answer anywa
 
 [Try the synthetic example](https://marihenily.github.io/marihenily/cuecontrast/) · [PyPI](https://pypi.org/project/cuecontrast/) · [Install and run](https://github.com/marihenily/cuecontrast#try-it-locally) · [Read the methods](https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md)
 
+### [Before You Tell Me](https://marihenily.github.io/marihenily/before-you-tell-me/)
+
+Would you give up 50 cents of a bonus to keep an adviser from seeing your first choice until after the recommendation? Try the decision, predict the adviser’s accuracy and see how the timing affects the recommendation in a simulation.
+
+[Study design and code](https://github.com/marihenily/marihenily/tree/main/docs/before-you-tell-me) · [Explore demand at seven prices](https://marihenily.github.io/marihenily/before-you-tell-me/#prices)
+
+Two related simulations explore how advice changes over time.
+
+- [The Memory Experiment](https://marihenily.github.io/marihenily/memory/) follows the same investor for six months. Change the date of their new instruction and compare each answer with a version that omits the earlier goal.
+- [AI Advice Observatory](https://marihenily.github.io/marihenily/observatory/) lets you inspect 1,944 matched decisions from three fictional systems. The [replication code](https://github.com/marihenily/marihenily/tree/main/docs/observatory) checks the estimates with CueContrast.
+
 ### [A second look](https://marihenily.github.io/marihenily/second-look/)
 
 After an AI agrees with you, what do you read next? Try a decision, then give yourself the option to stop. Two fictional groups show how the same fall in contrary choices can conceal different patterns of search.

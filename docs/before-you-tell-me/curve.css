@@ -1,0 +1,96 @@
+#demand-figure {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 20px 0;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.5;
+  font-variant-numeric: tabular-nums;
+}
+
+#demand-figure figcaption {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 2px 12px;
+  align-items: baseline;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+#demand-figure figcaption span:first-child {
+  font: normal 22px/1.2 var(--roman);
+  color: var(--ink);
+}
+
+#demand-figure svg {
+  display: block;
+  width: 100%;
+  margin: 8px 0 0;
+  cursor: pointer;
+  font: 13px 'Helvetica Neue', Arial, sans-serif;
+  fill: var(--muted);
+}
+
+#demand-figure .fees {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  margin: 4px 0 12px;
+}
+
+#demand-figure .fees button {
+  appearance: none;
+  padding: 8px 0;
+  border: none;
+  border-bottom: 1px solid var(--line);
+  border-radius: 0;
+  background: transparent;
+  color: var(--wine);
+  font: inherit;
+  font-size: 14px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+#demand-figure .fees button:hover {
+  background: var(--sand);
+}
+#demand-figure .fees button:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 0;
+}
+
+#demand-figure .fees button[aria-pressed="true"] {
+  background: var(--wine);
+  color: var(--paper);
+  border-color: var(--wine);
+}
+
+#demand-figure output {
+  display: block;
+}
+
+#demand-figure output strong {
+  color: var(--wine);
+  font-weight: 600;
+}
+
+#demand-figure output small,
+#demand-figure .limits {
+  display: block;
+  font-size: 14px;
+  line-height: 1.47;
+  color: var(--muted);
+}
+
+#demand-figure .limits {
+  margin: 13px 0 0;
+  max-width: 68ch;
+}
+
+@container (max-width: 425px) {
+  #demand-figure .fees {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

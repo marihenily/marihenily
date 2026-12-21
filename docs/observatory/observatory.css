@@ -1,0 +1,90 @@
+.sheet { font-variant-numeric: tabular-nums }
+.opening, .inspect, .access { display: grid; grid-template-columns: 39% 54%; align-items: start; justify-content: space-between }
+.opening { grid-template-columns: 46% 46%; align-items: center; margin-bottom: clamp(24px, 3vw, 46px) }
+.opening h1 { font-size: clamp(48px, 6.35vw, 88px); text-wrap: balance; letter-spacing: -.052em }
+.opening .by { margin: 15px 0 0 }
+.intro .lead { font-size: clamp(22px, 2.2vw, 31px); text-wrap: pretty; line-height: 1.24 }
+.disclosure, .minor, figcaption, .reading #context, #revision-detail { font-size: 15px; line-height: 1.5; color: var(--muted) }
+.intro .disclosure { margin-top: 15px; max-width: 53ch }
+.disclosure strong { font-weight: 500; color: var(--wine) }
+.controls { display: grid; grid-template-columns: .9fr 1.35fr 1.65fr 1fr; gap: clamp(16px,3vw,50px); padding: 18px 0 23px; border-block: 1px solid var(--line) }
+.controls label, .picker { display: block; min-width: 0; font-size: 14px; color: var(--muted) }
+select { display: block; margin-top: 5px; background: transparent; padding: 5px 25px 5px 0; border: 0; height: 39px; color: var(--ink); width: 100%; font: 400 clamp(18px, 1.8vw, 24px)/1.2 var(--roman); letter-spacing: -.02em; text-overflow: ellipsis; cursor: pointer; border-radius: 0; border-bottom: 1px solid #ada396; appearance: none; background: no-repeat right 5px center / 12px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 14 8'%3E%3Cpath d='M1 1L7 7L13 1' fill='none' stroke='%2381213e' stroke-width='1.5'/%3E%3C/svg%3E") }
+select:hover { border-bottom-color: var(--wine) }
+:focus-visible { outline: 2px solid var(--jade); outline-offset: 3px }
+.view { display: grid; grid-template-columns: 65% 30%; gap: 5%; margin-top: 34px }
+.view > *, .inspect > *, .access > * { min-width: 0 }
+.legend { display: flex; flex-wrap: wrap; align-items: center; gap: 7px 26px; font-size: 15px; line-height: 1.25; min-height: 25px }
+.legend span { display: inline-flex; gap: 10px; align-items: center }
+.legend span::before { display: inline-block; height: 0; width: 26px; content: ''; border-bottom: 3px solid var(--wine) }
+.legend .baseline::before { border-bottom: 2px dashed var(--jade) }
+.plot { height: clamp(275px, 22.7vw, 345px); position: relative; margin: 8px 0 }
+#chart { width: 100%; height: 100%; display: block; overflow: visible }
+#chart text { font-size: 13px; font-family: inherit; fill: var(--muted) }
+.months { position: absolute; inset: 0; display: flex }
+.months button { position: relative; width: 100%; padding: 0; background: transparent; color: var(--muted); font: inherit; font-size: 14px; border: 0; cursor: pointer }
+.months button:hover { background-color: #81213e08 }
+.months button span { position: absolute; bottom: 1px; left: 50%; transform: translateX(-50%); border-bottom: 2px solid transparent; line-height: 1.45 }
+.months button[aria-pressed=true] span { color: var(--wine); border-bottom-color: var(--wine); font-weight: 600 }
+figcaption { margin-top: 16px; max-width: 78ch }
+.reading { padding-left: clamp(20px, 2.6vw, 38px); border-left: 1px solid var(--line); font-size: 16px }
+.reading #estimate { font: 400 clamp(54px, 5.2vw, 78px)/1.1 var(--roman); letter-spacing: -.06em; margin: 14px 0 10px; color: var(--wine); overflow-wrap: anywhere }
+.revision { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 17px }
+.revision h3 { font: 400 21px/1.24 var(--roman); letter-spacing: -.02em }
+#revision-value { margin: 6px 0 3px; font: 400 29px/1.3 var(--roman); letter-spacing: -.035em }
+.inspect, .access { margin-top: clamp(36px,4vw,60px); padding-top: clamp(30px,4vw,54px); border-top: 1px solid var(--line) }
+.inspect h2+p, .access h2+p, .inspect p+p, .access p+p { margin-top: 16px }
+.picker { margin-top: 20px; max-width: 210px }
+.example { background: var(--sand); padding: clamp(20px,2.5vw,36px); font-size: 16px }
+blockquote { margin: 14px 0 11px; font: 400 clamp(22px,2vw,29px)/1.34 var(--roman); letter-spacing: -.015em }
+blockquote em { color: var(--wine) }
+dl { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; border-block: 1px solid var(--line); margin: 17px 0; padding: 14px 0 10px }
+dt { color: var(--muted); font-size: 14px }
+dd { font: 400 28px/1.3 var(--roman); margin: 3px 0 0 }
+.exports { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 6px 18px }
+.exports button { padding: 0; background: transparent; color: var(--wine); text-decoration: underline; text-underline-offset: 5px; text-decoration-color: #c49ca6; min-height: 42px; font-size: 15px; border: 0; cursor: pointer }
+.exports button:hover { color: var(--jade) }
+.sources { line-height: 2 }
+@media (max-width: 980px) {
+  .view { grid-template-columns: 61% 35%; gap: 4% }
+  .sheet { width: 91% }
+  .controls { gap: 15px }
+  .opening { grid-template-columns: 43% 52% }
+  .opening h1 { font-size: clamp(43px, 6vw, 65px) }
+}
+@media (max-width: 800px) {
+  .sheet { width: min(89%,610px); margin-block: 36px 60px }
+  .opening, .view, .inspect, .access { display: block }
+  .opening h1 { font-size: clamp(42px,11.8vw,63px) }
+  .opening .by { margin: 13px 0 23px }
+  .controls { grid-template-columns: 1fr 1fr; padding-block: 11px 16px; gap: 11px 20px }
+  .controls label { font-size: 13px }
+  .controls select { margin-top: 0; height: 40px; font-size: clamp(17px,4.7vw,21px) }
+  .view { margin-top: 24px }
+  .plot { height: 252px }
+  .reading { border-left: none; border-block: 1px solid var(--line); margin-top: 23px; padding: 20px 0; display: grid; column-gap: 22px; grid-template-columns: auto 1fr; align-items: center }
+  .reading #context, .revision { grid-column: 1/-1 }
+  .reading #estimate { font-size: clamp(42px,8vw,53px) }
+  .reading #meaning { margin-top: 12px }
+  .revision { margin-top: 16px }
+  .inspect { border: 0; padding-top: 0 }
+  .example, .access>div+div { margin-top: 22px }
+  .exports { margin-top: 8px }
+}
+@media (max-width: 520px) {
+  .reading { display: block }
+  .reading #estimate { font-size: 52px; margin-block: 8px }
+  .reading #meaning { margin-top: 0 }
+  .legend { font-size: 14px; gap: 8px 16px }
+  .legend span { gap: 7px }
+  .legend span::before { width: 20px }
+  #chart text, .months button { font-size: 12px }
+  .controls label:nth-child(3) { grid-column: 1/-1; grid-row: 3 }
+  .controls label:nth-child(2) { grid-column: 1/-1; grid-row: 2 }
+  .controls label:nth-child(4) { grid-column: 2; grid-row: 1 }
+  .controls { gap: 8px 14px }
+  .plot { height: 233px }
+  .example { margin-inline: -4px; padding-inline: 16px }
+  .minor, dt, #revision-detail, figcaption { font-size: 14px }
+  dt { line-height: 1.2; min-height: 2.4em }
+}

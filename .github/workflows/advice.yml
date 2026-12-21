@@ -1,0 +1,55 @@
+name: Check the advice experiments
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/advice.yml"
+      - "docs/advice.css"
+      - "docs/before-you-tell-me/**"
+      - "docs/memory/**"
+      - "docs/observatory/**"
+  pull_request:
+    paths:
+      - ".github/workflows/advice.yml"
+      - "docs/advice.css"
+      - "docs/before-you-tell-me/**"
+      - "docs/memory/**"
+      - "docs/observatory/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: "3.12"
+      - name: Install the published CueContrast wheel for independent scoring
+        run: |
+          echo 'cuecontrast==0.1.1 --hash=sha256:0a2cfc3c085e6c8a38e1167f3614930ed7a52d7903361eb24c19847eee652f07' > "$RUNNER_TEMP/requirements.txt"
+          python -m pip install --only-binary=:all: --no-deps --require-hashes -r "$RUNNER_TEMP/requirements.txt"
+      - name: Reproduce the price experiment
+        working-directory: docs/before-you-tell-me
+        run: |
+          python -m unittest -v test_demand
+          python build_curve.py
+          git diff --exit-code -- curve-data.js
+      - name: Validate the synthetic panel and cross-check its estimates
+        working-directory: docs/observatory
+        run: |
+          python -m unittest discover -v
+          python panel.py verify
+          python cue_audit.py
+      - name: Check decisions, paired histories and web exports
+        run: |
+          node --version
+          for script in docs/{before-you-tell-me,memory,observatory}/*.js; do node --check "$script"; done
+          node --test docs/before-you-tell-me/test-trial.cjs docs/memory/test-engine.cjs docs/observatory/test-panel.cjs

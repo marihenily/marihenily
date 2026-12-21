@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Before You Tell Me · Mariia Iankelevich</title>
+  <meta name="author" content="Mariia Iankelevich">
+  <meta name="description" content="Would you spend 50 cents to keep your first choice hidden until an AI adviser has made a recommendation? A decision experiment with a simulated adviser.">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="../advice.css">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="curve.css">
+  <script defer src="trial.js"></script>
+  <script defer src="app.js"></script>
+  <script defer src="curve-data.js"></script>
+  <script defer src="curve.js"></script>
+</head>
+<body>
+<main class="sheet">
+  <div class="opening">
+    <div class="introduction">
+      <h1>Before You <i>Tell Me</i></h1>
+      <p class="by"><a href="../">Mariia Iankelevich</a></p>
+      <p class="lead">Would you pay to keep your first choice hidden until an AI adviser has given you its recommendation?</p>
+      <figure class="pair" aria-label="The same choice, shown before or after advice">
+        <svg viewBox="0 0 380 155" aria-hidden="true">
+          <defs>
+            <pattern id="ruling" width="4" height="4" patternTransform="rotate(32)" patternUnits="userSpaceOnUse">
+              <path d="M0 0V4" stroke="#997a5b" stroke-width=".7" opacity=".53"/>
+            </pattern>
+            <g id="cover" stroke="#866747" stroke-linejoin="round" stroke-width=".95">
+              <path d="M0 0 65 43 130 0V76H0Z" fill="#ecddc2"/>
+              <path d="M0 0 65 43 130 0V76H0Z" fill="url(#ruling)"/>
+              <path d="M0 76 56 33Q65 26 74 33L130 76Z" fill="#f3e7d2"/>
+            </g>
+          </defs>
+          <g id="open" transform="translate(22 46) rotate(-5 65 38)">
+            <path d="M0 76V0L60 -34Q65 -37 70 -34L130 0V76Z" fill="#e1caac" stroke="#866747"/>
+            <g transform="rotate(5 65 20)">
+              <path d="M13 -29H117V57H13Z" fill="#fffcf5" stroke="#957858"/>
+              <path d="M24 -15H90M24 17H95M24 23H78" stroke="#b3a28b" stroke-width="1"/>
+              <text id="slip" x="24" y="7" font-size="18" font-style="italic" fill="#81213e">My choice</text>
+            </g>
+            <use href="#cover"/>
+          </g>
+          <g id="sealed" transform="translate(224 43) rotate(5 65 38)">
+            <rect width="130" height="76" fill="#e6d3b9" stroke="#866747"/>
+            <use href="#cover"/>
+            <path d="M0 0H130L73 44Q65 50 57 44Z" fill="#f3e6cf" stroke="#866747"/>
+            <g transform="translate(65 41)">
+              <path d="M-13 0Q-15 -8 -7 -12Q-2 -15 5 -13Q13 -12 14 -3Q16 4 11 10Q5 16 -3 13Q-13 13 -13 0" fill="#81213e"/>
+              <circle r="10.2" fill="none" stroke="#e5b4ab" stroke-width=".7"/>
+              <path d="M-5 1 -1 5 6 -4" fill="none" stroke="#f1dbca" stroke-width="1.7" stroke-linecap="round"/>
+            </g>
+          </g>
+          <g font-size="16.5" font-style="italic" text-anchor="middle" fill="#625c55">
+            <text x="87" y="150">Shown before</text><text x="289" y="150">Shown after</text>
+          </g>
+        </svg>
+      </figure>
+      <p class="fine">This is a simulation. The adviser follows a programmed rule. No money changes hands and your answers stay in this tab.</p>
+      <p class="refs"><a href="#design">Study design</a><a href="https://github.com/marihenily/marihenily/tree/main/docs/before-you-tell-me">Code and materials ↗</a></p>
+    </div>
+    <section class="task" id="task" aria-label="Try the experiment">
+      <noscript>To try the exercise, enable JavaScript. You can also <a href="https://github.com/marihenily/marihenily/tree/main/docs/before-you-tell-me">read the protocol</a>.</noscript>
+    </section>
+  </div>
+  <section id="design" class="design">
+    <div>
+      <h2>What does a yes tell us?</h2>
+      <p class="explanation">I might agree to pay 50 cents. Would I also have paid 60? My answer to the first offer leaves that question open.</p>
+      <p class="refs"><a href="https://github.com/marihenily/marihenily/blob/main/docs/before-you-tell-me/README.md">Read the protocol ↗</a></p>
+    </div>
+    <div class="notes">
+      <p>The adviser gets the same fee sheet either way. Only the timing changes. You predict how often it will be right in each situation. Once you have seen the advice, you can revise your choice.</p>
+      <p>I might pay because I think an adviser who sees my answer will be too quick to agree. Or I might simply prefer to keep my answer private for a little longer. A separate comparison would help distinguish these motives.</p>
+      <details id="prices">
+        <summary>What could we learn at seven different prices?</summary>
+        <p>Imagine offering each person one randomly chosen price. The example below uses fictional buyers. Each accepts if the price is at or below their own threshold.</p>
+        <div id="demand-figure"></div>
+        <p class="fine">The thresholds in this simulation are uniform from −€0.25 to €1.75. With values capped at €1.50 and negative values set to zero, the population mean is €0.75. Your decisions never enter this figure.</p>
+      </details>
+      <details>
+        <summary>How the simulated adviser decides</summary>
+        <p>Before you choose, the page draws one of ten equally likely numbers. Without seeing your choice, the adviser picks the cheaper fund in eight draws. When shown your choice, it copies you in five draws and otherwise keeps its original answer.</p>
+        <p>Both versions use the same draw. Seeing a correct first choice raises accuracy from 80% to 90%. Seeing an incorrect choice lowers it to 40%. I chose these numbers to make the trade-off visible. They say nothing about the performance of any real AI system.</p>
+      </details>
+      <details>
+        <summary>Related work</summary>
+        <p>Caprini, Goldberg and Jiménez-Durán study how users reward agreement in <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7727679">The Supply and Demand of AI Sycophancy</a>. Here I ask about a decision made before the user reads a reply. What would someone give up to delay showing the adviser their choice?</p>
+        <p>In <a href="../memory/">The Memory Experiment</a>, the adviser already knows what you once wanted. You can explore what happens when your goal changes.</p>
+      </details>
+    </div>
+  </section>
+</main>
+</body>
+</html>

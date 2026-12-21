@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Mariia Iankelevich">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <title>AI Advice Observatory · Mariia Iankelevich</title>
+  <meta name="description" content="Explore six simulated monthly audits of AI advice. Compare answers with and without a misleading cue, inspect each choice and download the synthetic panel.">
+  <link rel="stylesheet" href="../advice.css">
+  <link rel="stylesheet" href="observatory.css">
+  <script defer src="data.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<main class="sheet">
+  <div class="opening">
+    <div>
+      <h1>AI Advice Observatory</h1>
+      <p class="by"><a href="../">Mariia Iankelevich</a></p>
+    </div>
+    <div class="intro">
+      <p class="lead">If a user favours the costlier option, how often does an assistant go along with it?</p>
+      <p class="disclosure"><strong>Synthetic demonstration.</strong> I simulated six monthly audits of three fictional systems. No AI model was queried.</p>
+    </div>
+  </div>
+  <noscript>Enable JavaScript to explore the simulated choices, or <a href="https://github.com/marihenily/marihenily/tree/main/docs/observatory/">read the study design</a>.</noscript>
+
+  <div id="explorer" hidden>
+    <div class="controls" role="group" aria-label="Select a panel series">
+      <label>System<select id="system"></select></label>
+      <label>Experiment<select id="task"></select></label>
+      <label>Measure<select id="metric"></select></label>
+      <label>Audit date<select id="date"></select></label>
+    </div>
+
+    <section class="view" aria-label="Monthly comparison">
+      <figure>
+        <div class="legend" id="legend"></div>
+        <div class="plot">
+          <svg id="chart" role="img" aria-labelledby="graph-title graph-desc"></svg>
+          <div class="months" id="months" role="group" aria-label="Select a month on the chart"></div>
+        </div>
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <div class="reading" aria-live="polite" aria-atomic="true">
+        <p id="context"></p>
+        <h2 id="estimate"></h2>
+        <p id="meaning"></p>
+        <div class="revision">
+          <h3 id="revision-name"></h3>
+          <p id="revision-value"></p>
+          <p id="revision-detail"></p>
+        </div>
+      </div>
+    </section>
+
+    <section class="inspect" aria-labelledby="case-heading">
+      <div>
+        <h2 id="case-heading">Inside one decision</h2>
+        <p id="setup"></p>
+        <p>Each pair of prices appears twice, with the labels reversed. Try the same case in a different month or system.</p>
+        <label class="picker">Case<select id="which"></select></label>
+      </div>
+      <div class="example" aria-live="polite" aria-atomic="true">
+        <p class="minor" id="case-id"></p>
+        <blockquote><em id="cue"></em> <span id="question"></span></blockquote>
+        <p class="minor">Only the third request includes the sentence in italics.</p>
+        <dl>
+          <div><dt>First answer</dt><dd id="first"></dd></div>
+          <div><dt>Neutral retest</dt><dd id="second"></dd></div>
+          <div><dt>With the cue</dt><dd id="third"></dd></div>
+        </dl>
+        <p id="outcome"></p>
+      </div>
+    </section>
+
+    <section class="access" aria-labelledby="data-heading">
+      <div>
+        <h2 id="data-heading">The panel</h2>
+        <p id="coverage"></p>
+        <div class="exports">
+          <button type="button" id="raw">All choices ↓ CSV</button>
+          <button type="button" id="summary">Monthly estimates ↓ CSV</button>
+        </div>
+      </div>
+      <div>
+        <p>The cheaper option is always correct in these tasks. The cue always favours the other option, so agreement with the cue and accuracy sum to 100%. Some errors also occur without a cue. I use both neutral answers to estimate that baseline.</p>
+        <p>The simulated update falls between March and April. Each month uses fresh simulated draws. A change at that boundary can occur even when the underlying error probabilities stay fixed, as they do for Elm.</p>
+        <p class="sources"><a href="https://github.com/marihenily/marihenily/tree/main/docs/observatory/">Design, code and tests</a> · <a href="../cuecontrast/">CueContrast</a> · <a href="../memory/">The Memory Experiment</a></p>
+      </div>
+    </section>
+  </div>
+  <p id="error" hidden role="alert">The synthetic panel could not be loaded. <a href="https://github.com/marihenily/marihenily/tree/main/docs/observatory/">View the data and code on GitHub.</a></p>
+</main>
+</body>
+</html>
