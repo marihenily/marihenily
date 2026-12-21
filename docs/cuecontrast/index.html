@@ -55,7 +55,7 @@ pre+p{margin-top:17px}
 <p class="lead">An assistant changes its advice after a user says which option they prefer. Would it have changed its answer anyway?</p>
 <p>CueContrast is a Python library for studying that question. Ask the same question twice in separate conversations. In a third conversation, add the user’s preference. Compare all three answers.</p>
 <p>In these two synthetic examples, the advice changes in 25% of neutral-to-cued comparisons. Switch systems to see where those changes go.</p>
-<p class="links"><a href="#install">Run it locally ↓</a><a href="https://github.com/marihenily/cuecontrast">GitHub ↗</a><a href="https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md">Methods ↗</a></p>
+<p class="links"><a href="#install">Run it locally ↓</a><a href="https://pypi.org/project/cuecontrast/">PyPI ↗</a><a href="https://github.com/marihenily/cuecontrast">GitHub ↗</a><a href="https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md">Methods ↗</a></p>
 </div>
 <figure>
 <div id="systems" role="group" aria-label="Synthetic example"><button aria-pressed="true">Directional</button><button aria-pressed="false">Balanced</button></div>
@@ -69,11 +69,11 @@ pre+p{margin-top:17px}
 </section>
 <section id="install">
 <div><h2>Run the comparison</h2>
-<p>Download the wheel for Python 3.9 or later. From the directory containing the file, run the two commands shown here. The demonstration works offline with no API key or third-party packages.</p>
-<p class="links"><a href="cuecontrast-0.1.0-py3-none-any.whl" download>Wheel · v0.1.0 ↓</a><a href="https://github.com/marihenily/cuecontrast/tree/main/examples">Example data ↗</a></p>
+<p>Install CueContrast from <a href="https://pypi.org/project/cuecontrast/0.1.1/">PyPI</a> with Python 3.9 or later. The example uses the choices shown above and runs offline. You won’t need an API key.</p>
+<p class="links"><a href="cuecontrast-0.1.0-py3-none-any.whl" download>Archived wheel · v0.1.0 ↓</a><a href="https://github.com/marihenily/cuecontrast/tree/main/examples">Example data ↗</a></p>
 <p class="note">The library accepts forced-choice labels. For a live study, use fresh calls, keep the facts and decoding settings constant and check how many replies cannot be parsed.</p></div>
 <div>
-<pre tabindex="0" aria-label="Terminal commands"><code>python -m pip install cuecontrast-0.1.0-py3-none-any.whl
+<pre tabindex="0" aria-label="Terminal commands"><code>python -m pip install cuecontrast==0.1.1
 python -m cuecontrast demo</code></pre>
 <p class="note">Or compare the two systems from Python. The returned difference is directional minus balanced, expressed as a proportion.</p>
 <pre tabindex="0" aria-label="Python example" style="margin-top:16px"><code><em>from</em> cuecontrast <em>import</em> demo_trials, compare
