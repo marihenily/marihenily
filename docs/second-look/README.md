@@ -18,7 +18,7 @@ The [second version](https://marihenily.github.io/marihenily/second-look/#design
 
 1. Share the [short exercise](https://marihenily.github.io/marihenily/second-look/exercise.html) first. It introduces the research question at the end. Everyone chooses a side before seeing a randomly selected reply.
 2. Ask the group what they thought the assistant knew. Then [compare the two endings](https://marihenily.github.io/marihenily/second-look/#design). Keep the reply fixed and change the reading rule.
-3. For a different case or menu, [choose a seminar version](https://marihenily.github.io/marihenily/second-look/#teaching). Download the editable discussion guide for the version shown in the preview. It includes the case, the two briefs in display order, prompts and a redesign exercise. An individual visitor may see a different reply or order.
+3. For a different case or menu, [choose a seminar version](https://marihenily.github.io/marihenily/second-look/#teaching). Read, copy or download the discussion guide for the version shown in the preview. It includes the case, the two briefs in display order, prompts and a redesign exercise. An individual visitor may see a different reply or order.
 
 The two pages are for teaching and design review. The [protocol](PROTOCOL.md) describes the separate conditions for a future study and the limits of the comparison.
 

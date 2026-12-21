@@ -85,6 +85,7 @@ a.primary{text-decoration:none;display:inline-block}a.primary:hover{color:white}
 .comparison strong{font-family:var(--serif);font-size:23px}
 .comparison+p{margin:5px 0 17px}
 pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55;font-size:14px;padding:14px;background:var(--paper)}
+#guide-text{display:block;width:100%;margin:16px 0 6px;padding:12px;border:1px solid #bfb6a9;border-radius:4px;resize:vertical;font:16px/1.5 'Helvetica Neue',Arial,sans-serif;background:var(--page);color:var(--ink);overflow-wrap:anywhere}
 .lesson{max-width:660px;margin:clamp(28px,6vh,60px) auto}
 .lesson h1{font-size:clamp(33px,4.7vw,54px);margin:0 0 20px}
 .lesson h2{font-size:clamp(25px,3vw,34px);line-height:1.14;margin:0 0 14px}

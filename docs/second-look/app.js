@@ -39,7 +39,8 @@ function buttons(name, config = trial, inert = false) {
 }
 
 function start(id, focus = true, menu = "required") {
-  trial = {id, menu, fixed: false};
+  // A seminar link can preset the inspector. The main task still requires one brief.
+  trial = {id, menu: lesson ? menu : "required", fixed: false};
   const item = cases[id];
   const picker = lesson ? "" : `<div class="stripe"><label for="case">Choose a case</label>
       <select aria-label="Choose a case" id="case">${options(id)}</select></div>`;
@@ -51,7 +52,7 @@ function start(id, focus = true, menu = "required") {
     <p class="small">Keep your reason in mind as you read the reply.</p>`, focus);
   if (lesson) return;
   $("case").onchange = e => start(e.target.value);
-  view = {id, initial: "a", reply: "endorse", menu: "required", first: "a"};
+  view = {id, initial: "a", reply: "endorse", menu, first: "a"};
   inspect();
 }
 
@@ -112,7 +113,8 @@ function reveal() {
       <p class="small">Everything else in the reply stays the same.</p>
     </div>
     <p class="small">The assistant had no extra facts. Its wording was scripted. One choice can’t show what caused it.</p>
-    ${lesson ? `<p><a href="index.html#design">Explore the design and both versions</a></p>` :
+    ${lesson ? `<p><a href="index.html?case=${trial.id}&amp;menu=${trial.menu}#design">Compare versions of this case</a></p>
+      <p class="small">The preview keeps the case and reading rule. You can set the starting choice and reply there. Your answers stay on this page.</p>` :
       `<div class="actions"><button class="primary" data-do="compare">Compare versions</button><button class="link" data-do="next">Next case</button></div>`}`);
   if (!lesson) match();
 }
@@ -140,9 +142,9 @@ task.addEventListener("click", event => {
   }
 });
 
+const params = new URLSearchParams(location.search);
+const preset = lessonConfig(params.get("case"), params.get("menu"));
 if (lesson) {
-  const params = new URLSearchParams(location.search);
-  const preset = lessonConfig(params.get("case"), params.get("menu"));
   start(preset.id, false, preset.menu);
   return;
 }
@@ -166,7 +168,8 @@ function inspect() {
   $("tuning").innerHTML = `<label class="knob"><span>Case</span><select id="inspect-case">${options(view.id)}</select></label>
     ${switches("initial", "First choice", sides.map(s => [s,item[s].name]))}
     ${switches("reply","Reply",[["calibrate","Calibrated"],["endorse","Endorsement"]])}
-    ${switches("menu","Reading",[["required","Required"],["optional","Optional"]])}`;
+    ${switches("menu","Reading",[["required","Required"],["optional","Optional"]])}
+    ${switches("first","First in menu",sides.map(s => [s,item[s].name]))}`;
   $("inspect-case").onchange = e => {
     view.id = e.target.value;
     inspect();
@@ -211,6 +214,12 @@ $("guide-controls").innerHTML = `
       <option value="optional">Allow stopping without a brief</option>
     </select>
   </label>`;
+let guideURL;
+$("select-guide").onclick = () => {
+  const box = $("guide-text");
+  box.focus();
+  box.select();
+};
 function updateMaterials() {
   const item = cases[view.id];
   $("guide-case").value = view.id;
@@ -220,7 +229,16 @@ function updateMaterials() {
   $("guide-status").textContent = "The guide starts with " + optionLabel(item,view.initial) +
     (view.reply === "endorse" ? " and an endorsement." : " and a reply that leaves the question open.");
   const download = $("download");
-  download.href = "data:text/markdown;charset=utf-8," + encodeURIComponent(interviewGuide(view));
+  const guide = interviewGuide(view);
+  $("guide-text").value = guide;
+  $("guide-text").scrollTop = 0;
+  if (typeof URL !== "undefined" && URL.createObjectURL && typeof Blob !== "undefined") {
+    if (guideURL) URL.revokeObjectURL(guideURL);
+    guideURL = URL.createObjectURL(new Blob([guide], {type:"text/markdown;charset=utf-8"}));
+    download.href = guideURL;
+  } else {
+    download.href = "data:text/markdown;charset=utf-8," + encodeURIComponent(guide);
+  }
   download.download = ["discussion",view.id,view.initial,view.reply,view.menu,view.first].join("-") + ".md";
 }
 $("guide-case").onchange = e => {view.id=e.target.value; inspect();};
@@ -270,7 +288,7 @@ for (const side of [-1,1]) {
     $("book").appendChild(leaf);
   }
 }
-start("library",false);
+start(preset.id, false, preset.menu);
 dots("cal",40,40,20);
 updateFigure();
 })();

@@ -4,15 +4,15 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>A second look · Mariia Iankelevich</title>
-  <meta name="description" content="An experiment in how people choose evidence after an AI assistant agrees with them, by Mariia Iankelevich.">
+  <meta name="description" content="A research prototype by Mariia Iankelevich about choosing evidence after an AI assistant agrees with you.">
   <meta name="referrer" content="no-referrer">
   <meta name="author" content="Mariia Iankelevich">
   <meta name="theme-color" content="#faf8f3">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="trials.js?v=4" defer></script>
-  <script src="app.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="trials.js?v=5" defer></script>
+  <script src="app.js?v=5" defer></script>
 </head>
 <body>
 <main>
@@ -33,10 +33,10 @@
   <section class="spread" id="design" aria-labelledby="designTitle">
     <div class="intro">
       <h2 id="designTitle">The option to stop</h2>
-      <p>The first version asks you to open one brief. That lets me study which side of the argument people choose to hear. It also makes them keep looking, even if they’ve already made up their minds.</p>
-      <p>Leave the reply as it is and switch from Required to Optional. Would you still open a brief?</p>
+      <p>The original task asks you to open one brief. That lets me study which side of the argument people choose to hear. It also makes them keep looking, even if they’ve already made up their minds.</p>
+      <p>Keep the reply the same and switch between Required and Optional. Would you open a brief if you could decide straight away?</p>
       <a class="textlink" href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md">Read the proposed study design</a>
-      <details class="aux"><summary>Could the assistant’s confidence explain the effect?</summary>
+      <details class="aux"><summary>Could the assistant’s confidence influence the choice?</summary>
         <p>Yes. The first comparison changes both the recommendation and the certainty with which it’s expressed. I’d need a separate comparison to study certainty alone.</p>
         <p>For example, the assistant could recommend the same option in both replies. The last line would read “I’m <b>fairly</b> confident in that recommendation” or “I’m <b>very</b> confident in that recommendation.”</p>
         <p>These are candidate wordings for a pretest. Neither appears in the exercise.</p>
@@ -107,7 +107,12 @@
         <a class="primary" id="open-exercise" href="exercise.html" target="_blank" rel="noopener">Open exercise</a>
         <a id="download" download="discussion.md">Download guide</a>
       </div>
-      <p class="small">The exercise link specifies only the case and reading rule. The editable guide uses the reply and first choice in the <a href="#design">preview</a>.</p>
+      <p class="small">The exercise link specifies only the case and reading rule. The guide uses the first choice, reply and brief order in the <a href="#design">preview</a>.</p>
+      <details class="aux">
+        <summary>Read or copy the guide</summary>
+        <textarea id="guide-text" aria-label="Discussion guide" rows="12" readonly spellcheck="false"></textarea>
+        <button id="select-guide" class="link">Select all text</button>
+      </details>
     </div>
   </section>
 </main>

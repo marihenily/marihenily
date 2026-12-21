@@ -121,7 +121,7 @@ function interviewGuide(config) {
     "> " + commonText(item,config.initial) + " " + replyText(config.reply),
     instruction(config.menu),
     menu.map(([key,label],i) => (i+1) + ". " + label).join("\n"),
-    "## Questions to ask before showing the alternative",
+    "## Questions to ask before changing the reading rule",
     "What was going through your mind after you saw the reply? What did you do next?",
     "What options did you think you had? Which, if any, felt expected? What on the screen gave you that impression?",
     "What, if anything, did you learn from the reply? Where did you think that information came from?",
