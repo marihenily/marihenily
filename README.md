@@ -4,6 +4,12 @@
 
 I study how people interpret AI advice. I’m particularly interested in what happens when someone expects an impartial answer and gets reassurance instead. In finance, I use employment records to study how technology changes the work people do.
 
+### [CueContrast](https://github.com/marihenily/cuecontrast)
+
+When a language model changes its advice, would it have changed its answer anyway? My Python library compares a response to a stated preference with two independent answers to the same neutral question. It measures the direction of each switch and the change in accuracy when a reference answer is available.
+
+[Try the synthetic example](https://marihenily.github.io/marihenily/cuecontrast/) · [Install and run](https://github.com/marihenily/cuecontrast#try-it-locally) · [Read the methods](https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md)
+
 ### [When AI Agrees](https://github.com/marihenily/ai-validation-and-judgment)
 
 A colleague misses a deadline. You call them careless in the group chat. Later, an AI replies, “I can see why you were frustrated.” Has it taken your side?
