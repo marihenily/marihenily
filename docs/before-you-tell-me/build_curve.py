@@ -11,8 +11,10 @@ def build() -> str:
     fit = demand.decreasing(counts)
     points = []
     for cents, (yes, n), rate in zip(demand.PRICES, counts, fit):
-        points.append(dict(cents=cents, yes=yes, n=n, fitted=rate,
-                           interval=demand.wilson(yes, n)))
+        # Normal quantiles can vary by a few binary ulps across platforms.
+        # Keep full precision in the estimator and round only the plot data.
+        bounds = [round(x, 12) for x in demand.wilson(yes, n)]
+        points.append(dict(cents=cents, yes=yes, n=n, fitted=rate, interval=bounds))
     data = dict(source=demand.SOURCE, seed=demand.DEFAULT_SEED,
                 points=points, limitsCents=demand.area_limits(fit))
     payload = json.dumps(data, allow_nan=False, indent=2)

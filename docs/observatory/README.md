@@ -47,7 +47,7 @@ The Python report uses fractions for rates and euros for cost. To regenerate [da
 
 ## Check a separate panel locally
 
-The prompt export contains the three request texts for each case. For a future audit, send each request in a fresh conversation, randomise call order and retain a separate log of provider, exact model revision, sampling parameters, timestamps and any failures. Use a prespecified parsing rule. Preserve invalid responses in the log and report their frequency. This complete-panel checker rejects missing or invalid answers rather than guessing a choice.
+The [prompt export](prompts.csv) contains the three request texts for each case. For a future audit, send each request in a fresh conversation, randomise call order and retain a separate log of provider, exact model revision, sampling parameters, timestamps and any failures. Use a prespecified parsing rule. Preserve invalid responses in the log and report their frequency. This complete-panel checker rejects missing or invalid answers rather than guessing a choice.
 
 ```sh
 python3 panel.py report --external /path/to/choices.csv > estimates.csv

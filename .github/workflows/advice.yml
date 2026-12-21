@@ -47,6 +47,8 @@ jobs:
         run: |
           python -m unittest discover -v
           python panel.py verify
+          python panel.py prompts > prompts.csv
+          git diff --exit-code -- prompts.csv
           python cue_audit.py
       - name: Check decisions, paired histories and web exports
         run: |
