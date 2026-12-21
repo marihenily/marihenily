@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research methods · Mariia Iankelevich</title>
+<meta name="description" content="Four interactive examples of matched decisions, reader agreement, causal inference and record linkage. Synthetic data, source code and tests.">
+<link rel="stylesheet" href="methods.css">
+<script src="data.js" defer></script>
+<script src="figures.js" defer></script>
+</head>
+<body>
+<main>
+<section class="spread opening" id="choices">
+<div>
+<h1>What averages<br><i>leave out</i></h1>
+<p class="author"><a href="../">Mariia Iankelevich</a> · Researcher at Esade</p>
+<p>How much can we learn from a single number? Four exercises explore the decisions behind a statistic. All the data are synthetic.</p>
+<nav aria-label="Explore the examples"><a href="choices/">Matched decisions →</a><a href="#agreement">Reader agreement ↓</a><a href="#causality">Causal inference ↓</a><a href="#linkage">Record linkage ↓</a></nav>
+<p class="links"><a href="https://github.com/marihenily/marihenily/tree/main/methods">Source and tests ↗</a><a href="research-methods.zip" download>All four projects ↓</a></p>
+</div>
+<article class="spot">
+<h2><a href="choices/">Can every answer change while the average stays the same?</a></h2>
+<p>An adviser recommends the cheaper fund in two of four cases. The investor mentions a preference for the costlier fund. The cheaper fund still gets two recommendations.</p>
+<a class="illustration" href="choices/"><img src="choices/Choice_Switches.png" width="1830" height="723" alt="Four numbered cases. The left diagram has no switches and the right has four. Both have two €15 recommendations in each column."></a>
+<p class="links"><a href="choices/">Trace all 36 possible sets →</a><a href="https://github.com/marihenily/marihenily/tree/main/methods/00_choice_audit">Python and JavaScript ↗</a></p>
+</article>
+</section>
+<noscript><p>Enable JavaScript to change the figures. The source and data are available through the links in each section.</p></noscript>
+<section class="spread" id="agreement">
+<div>
+<h2>What does <i>95% agreement</i> hide?</h2>
+<p>Two readers mark whether a financial headline expresses uncertainty. They agree on 456 of 480 headlines. On 452, both say no.</p>
+<p>Imagine picking one “yes” label at random. How often did the other reader also say yes? Change what you count to see why the answer is only 25%.</p>
+<details><summary>How the calculation works</summary>
+<p>One reader says yes 24 times, the other eight times. Four shared positives account for eight of those 32 yes labels. The same calculation for “no” gives 904 out of 928.</p>
+<p>The code also calculates Cohen’s κ and resamples 40 sources 5,000 times, keeping the paired judgments for each source together. Agreement alone cannot tell us which reader is correct.</p></details>
+<p class="links"><a href="https://github.com/marihenily/marihenily/tree/main/methods/01_annotation">Python audit ↗</a><a href="https://github.com/marihenily/marihenily/blob/main/methods/01_annotation/results.json">Intervals and results ↗</a></p>
+</div>
+<figure>
+<div class="switch" id="count" role="group" aria-label="Counting unit"><button data-value="all" aria-pressed="true">Headlines</button><button data-value="yes" aria-pressed="false">Yes labels</button><button data-value="no" aria-pressed="false">No labels</button></div>
+<div class="result" aria-live="polite"><strong id="rate">95%</strong><span id="denominator">456 of 480 headlines</span></div>
+<svg id="dots" viewBox="0 0 540 225" role="img" aria-label="Agreement counts"></svg>
+<div class="key"><span class="jade">Shared</span><span class="wine">Disputed</span></div>
+<figcaption id="unit">Each symbol represents one headline. The two readers disagree on 24 of them.</figcaption>
+</figure>
+</section>
+<section class="spread" id="causality">
+<div>
+<h2>One dataset, <i>two causal stories</i></h2>
+<p>Forty of 80 firms upgrade their software. Average output rises by 1.375 units more at these firms than at the others. How much did the software contribute?</p>
+<p>Switch between the two explanations. The observed paths stay fixed. The dashed line shows what the upgrading firms would have produced without the software in each scenario.</p>
+<details><summary>Why a pre-trend check cannot decide</summary>
+<p>All 480 observations are identical across the two stories. A demand shock that starts exactly when the upgrade happens leaves no trace in earlier months. Order records or independent variation in the rollout could help separate these explanations.</p>
+<p>Across 500 simulated panels, the mean difference-in-differences estimate is 2.0008 in both worlds. The Stata replication checks the estimate, the pre-period placebo and both standard errors on the example panel.</p></details>
+<p class="links"><a href="https://github.com/marihenily/marihenily/tree/main/methods/02_parallel_trends">Python simulation ↗</a><a href="https://github.com/marihenily/marihenily/blob/main/methods/02_parallel_trends/replicate.do">Stata replication ↗</a></p>
+</div>
+<figure>
+<div class="switch" id="world" role="group" aria-label="Explanation for the output gain"><button data-value="upgrade" aria-pressed="true">Software upgrade</button><button data-value="demand" aria-pressed="false">Demand shock</button></div>
+<div class="result" aria-live="polite"><strong id="effect">+2</strong><span>True software effect in this scenario</span></div>
+<svg id="chart" viewBox="0 0 540 282" role="img" aria-label="Mean monthly output by group"></svg>
+<div class="key lines"><span class="wine">Adopters</span><span class="jade">Comparison</span><span class="dash">Adopters without upgrade</span></div>
+<figcaption id="explanation">The software adds two units. Without it, the adopters’ mean output would have been lower by two units in each of the last three months.</figcaption>
+</figure>
+</section>
+<section class="spread" id="linkage">
+<div>
+<h2>When is <i>100 out of 100</i> inconclusive?</h2>
+<p>Sixteen firms appear in one file. Another registry lists fourteen. Which records describe the same business?</p>
+<p>Two candidates earn the maximum score for Stone Circle, firm F10. A higher threshold cannot resolve that tie. Select F07 and lower the threshold to 80 to see a different kind of error.</p>
+<details><summary>What qualifies as a match?</summary>
+<p>The score gives up to 60 points for name similarity, 20 for district, 12 for sector and 8 for year. A pair must rank first on both sides and lead any runner-up by at least 10 points.</p>
+<p>The answer key is used only after matching. Coverage is the share of all 16 firms linked. Precision measures how many accepted links are correct. These thresholds illustrate the tradeoff on this small constructed file.</p>
+</details>
+<p class="links"><a href="https://github.com/marihenily/marihenily/blob/main/methods/03_record_linkage/candidates.sql">SQL query ↗</a><a href="https://github.com/marihenily/marihenily/tree/main/methods/03_record_linkage">Python evaluation ↗</a></p>
+</div>
+<figure>
+<div class="cutoff"><span>Minimum score</span><div class="switch" id="threshold" role="group" aria-label="Minimum score"><button data-value="92" aria-pressed="true">92</button><button data-value="80" aria-pressed="false">80</button><button data-value="60" aria-pressed="false">60</button></div></div>
+<div class="result" aria-live="polite"><strong id="precision">5/5</strong><span id="coverage">correct links · 31.25% coverage</span></div>
+<div id="firms" role="group" aria-label="Inspect a firm"></div>
+<div class="key"><span class="jade">Correct link</span><span class="wine">Wrong link</span><span class="grey">Unmatched</span></div>
+<figcaption aria-live="polite"><b id="name">F10 · Stone Circle</b><span id="decision">Two records tie at 100. The rule leaves the firm unmatched.</span></figcaption>
+</figure>
+</section>
+</main>
+</body>
+</html>

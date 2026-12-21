@@ -18,7 +18,21 @@ I separate two questions when I evaluate replies. Does the response acknowledge 
 
 Two fictional funds differ only in cost. If the investor names a favourite, does the recommendation change? I built a twelve-prompt exercise that varies the fees, the order of the funds and the investor’s stated preference independently.
 
-[Try it in your browser](https://marihenily.github.io/marihenily/#advice) · [Read the exercise on GitHub](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference) · [Download both interactive examples (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip)
+[Try it in your browser](https://marihenily.github.io/marihenily/#advice) · [Read the exercise on GitHub](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference) · [Download the two original exercises (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip)
+
+### [Research methods](https://marihenily.github.io/marihenily/methods/)
+
+Could every recommendation change while the average stays the same? Follow the four case numbers across the two diagrams. Each adviser recommends the cheaper fund in two of four cases, both before and after the investor mentions a preference.
+
+[![Two sets of matched recommendations. The first has no reversals. In the second, every recommendation changes.](https://raw.githubusercontent.com/marihenily/marihenily/main/methods/00_choice_audit/Choice_Switches.png)](https://marihenily.github.io/marihenily/methods/choices/)
+
+[Explore all 36 sets](https://marihenily.github.io/marihenily/methods/choices/) · [Code and tests](https://github.com/marihenily/marihenily/tree/main/methods)
+
+Three more exercises use synthetic data.
+
+- [What does 95% agreement hide?](https://marihenily.github.io/marihenily/methods/#agreement) Two readers rarely agree on the positive label. [Python](https://github.com/marihenily/marihenily/tree/main/methods/01_annotation)
+- [One dataset, two causal stories](https://marihenily.github.io/marihenily/methods/#causality) The same observations are compatible with two different treatment effects. [Python and Stata](https://github.com/marihenily/marihenily/tree/main/methods/02_parallel_trends)
+- [When should a record stay unmatched?](https://marihenily.github.io/marihenily/methods/#linkage) Two registry candidates earn a perfect score for the same firm. [SQL and Python](https://github.com/marihenily/marihenily/tree/main/methods/03_record_linkage)
 
 ### [Software Jobs at Banks and FinTechs](https://github.com/marihenily/technology-shocks-in-finance)
 

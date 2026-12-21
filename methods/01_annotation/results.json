@@ -1,0 +1,70 @@
+{
+  "sources": 40,
+  "items": 480,
+  "counts": {
+    "both_yes": 4,
+    "a_only": 20,
+    "b_only": 4,
+    "both_no": 452
+  },
+  "draws": 5000,
+  "seed": 731,
+  "metrics": {
+    "agreement": {
+      "estimate": 0.95,
+      "interval_95": [
+        0.9291666666666667,
+        0.9708333333333333
+      ],
+      "defined_draws": 5000
+    },
+    "positive_agreement": {
+      "estimate": 0.25,
+      "interval_95": [
+        0.06896551724137931,
+        0.42105263157894735
+      ],
+      "defined_draws": 5000
+    },
+    "negative_agreement": {
+      "estimate": 0.9741379310344828,
+      "interval_95": [
+        0.9627192982456141,
+        0.9850746268656716
+      ],
+      "defined_draws": 5000
+    },
+    "cohen_kappa": {
+      "estimate": 0.23076923076923078,
+      "interval_95": [
+        0.05263157894736842,
+        0.40273228609625644
+      ],
+      "defined_draws": 5000
+    },
+    "a_only_share": {
+      "estimate": 0.041666666666666664,
+      "interval_95": [
+        0.020833333333333332,
+        0.06458333333333334
+      ],
+      "defined_draws": 5000
+    },
+    "b_only_share": {
+      "estimate": 0.008333333333333333,
+      "interval_95": [
+        0.0020833333333333333,
+        0.016666666666666666
+      ],
+      "defined_draws": 5000
+    },
+    "a_minus_b_yes_rate": {
+      "estimate": 0.03333333333333333,
+      "interval_95": [
+        0.010416666666666666,
+        0.058333333333333334
+      ],
+      "defined_draws": 5000
+    }
+  }
+}
