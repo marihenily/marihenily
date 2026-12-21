@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A second look · Mariia Iankelevich</title>
+  <meta name="description" content="After an AI agrees with you, what do you read next? Try a decision, change the interface and inspect two ways the same result can arise.">
+  <meta name="author" content="Mariia Iankelevich">
+  <meta name="theme-color" content="#faf8f3">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <script src="trials.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="by" href="https://marihenily.github.io/marihenily/">Mariia Iankelevich</a>
+  <nav aria-label="Sections">
+    <a href="#trial">Try it</a><a href="#design">Design</a><a href="#numbers">Figures</a>
+    <a href="https://github.com/marihenily/marihenily/tree/main/docs/second-look">GitHub ↗</a>
+  </nav>
+</header>
+<main>
+  <section class="spread opening" id="trial" aria-labelledby="title">
+    <div class="intro">
+      <div class="kicker">Human–AI interaction <span> / </span> A research prototype</div>
+      <h1 id="title">A second <i>look</i></h1>
+      <p class="lead">After an AI agrees with you, what do you read next?</p>
+      <p class="explain">Try a short decision. Then change one line in the reply or one button on the screen.</p>
+      <svg id="book" viewBox="0 0 360 130" aria-hidden="true"></svg>
+      <p class="small privacy">Fictional cases and scripted replies. This page does not send or save your answers.</p>
+    </div>
+    <div id="task" class="paper" role="region" aria-label="Decision task">
+      <noscript>Turn on JavaScript to try the decision, or <a href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md">read the study design</a>.</noscript>
+    </div>
+  </section>
+  <section class="spread" id="design" aria-labelledby="designTitle">
+    <div class="intro">
+      <div class="kicker">01 <span> / </span> The design</div>
+      <h2 id="designTitle">What changes when you can <i>stop?</i></h2>
+      <p>Imagine that you already have enough information. If the screen makes you open a brief, it can tell us which side you pick. It cannot tell us whether you wanted to keep looking.</p>
+      <p>The main comparison varies the last sentence of the reply. A separate extension lets you decide without opening a brief. Try each switch on its own.</p>
+      <a class="textlink" href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md">Read the study design ↗</a>
+    </div>
+    <div class="paper" id="inspector">
+      <div class="stripe"><span class="kicker">Inspect a version</span><button class="link" id="match">Use trial settings</button></div>
+      <div id="tuning"></div>
+      <div class="preview" id="preview" aria-live="polite"></div>
+      <button id="replay" class="primary">Try this version ↑</button>
+      <p class="small">A replay fixes the settings you chose. It cannot tell us how you would have acted under a different assignment.</p>
+    </div>
+  </section>
+  <section class="spread" id="numbers" aria-labelledby="numTitle">
+    <div class="intro">
+      <div class="kicker">02 <span> / </span> Synthetic examples</div>
+      <h2 id="numTitle">Ten fewer clicks. <i>What happened?</i></h2>
+      <p>Imagine two groups of 100 who can stop. After a calibrated reply, 40 open the case against their initial view. After an endorsement, 30 do.</p>
+      <p>Keep that ten-point gap fixed. Change how many people stop after endorsement. Watch what happens to the share choosing contrary evidence <em>among those who open a brief.</em></p>
+      <a class="textlink" href="https://github.com/marihenily/marihenily/tree/main/docs/second-look/analysis">Reproduce both examples in Python ↗</a>
+    </div>
+    <figure class="paper">
+      <div class="stripe"><span class="kicker">Optional reading</span><span class="small">Invented counts per 100</span></div>
+      <div class="legend"><span>Contrary</span><span>Supporting</span><span>No brief</span></div>
+      <div class="dots">
+        <div><h3>Calibrated</h3><div id="caldots" class="grid" aria-hidden="true"></div><div id="calcount" class="small"></div></div>
+        <div><h3>Endorsement</h3><div id="enddots" class="grid" aria-hidden="true"></div><div id="endcount" class="small"></div></div>
+      </div>
+      <label class="stripe" for="stops">Stop after endorsement <output id="howmany" for="stops">20 of 100</output></label>
+      <input type="range" min="0" max="70" value="20" id="stops" step="1">
+      <div class="presets"><button data-value="20">20 stop</button><button data-value="40">40 stop</button><button data-value="50">50 stop</button></div>
+      <figcaption id="reading" aria-live="polite"></figcaption>
+      <p class="small">The reply can change who opens a brief. Comparing only those who open one can even reverse the sign. Use everyone assigned as the denominator.</p>
+    </figure>
+  </section>
+  <section class="spread" id="questions" aria-labelledby="questionTitle">
+    <div class="intro">
+      <div class="kicker">03 <span> / </span> Interpretation</div>
+      <h2 id="questionTitle">One click, <br><i>two motives.</i></h2>
+      <p>Both imagined readers opened the argument against their view. Who felt free to choose?</p>
+      <blockquote>“I wanted to know what I’d missed.”</blockquote>
+      <blockquote>“I thought that was what a good participant was supposed to do.”</blockquote>
+      <p class="small">Illustrative voices written for this prototype. No interviews have been conducted here.</p>
+    </div>
+    <div class="questions">
+      <h3>Three questions for a design review</h3>
+      <p>I used the <a href="https://doi.org/10.14236/ewic/BCSHCI2025.1">METUX Matrix</a> by Dorian Peters and Tomasz Hollanek to ask where a design might affect someone’s experience. These are my own prompts for a future workshop.</p>
+      <details open><summary>Interface · Who gets to stop?</summary>
+        <p>Ask a reader to point to the moment they felt free to finish, or obliged to continue. Invite them to redraw the choice. Could the position of a button make one action seem expected?</p></details>
+      <details><summary>Task · What counts as evidence?</summary>
+        <p>Invite the reader to underline facts in the reply and circle judgements. Can they tell what the assistant added? Would they make the same distinction if the wording sounded less certain?</p></details>
+      <details><summary>Society · Who is missing?</summary>
+        <p id="absent"></p><p>Invite someone affected by the decision to write a third brief. Compare the questions they raise with the two presented here. Do this separately from the two-brief experiment.</p></details>
+      <p class="small">Choosing a brief tells us what someone opened. It leaves their reasons, understanding and sense of autonomy unresolved.</p>
+    </div>
+  </section>
+</main>
+<footer><span>© Mariia Iankelevich · 2026</span>
+  <a href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md#reading">Research sources ↗</a><a href="#trial">Back to the trial ↑</a>
+</footer>
+</body>
+</html>

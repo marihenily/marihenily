@@ -10,6 +10,12 @@ When a language model changes its advice, would it have changed its answer anywa
 
 [Try the synthetic example](https://marihenily.github.io/marihenily/cuecontrast/) · [Install and run](https://github.com/marihenily/cuecontrast#try-it-locally) · [Read the methods](https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md)
 
+### [A second look](https://marihenily.github.io/marihenily/second-look/)
+
+After an AI agrees with you, what do you read next? Try a decision, then give yourself the option to stop. Two fictional groups show how the same fall in contrary choices can conceal different patterns of search.
+
+[Try the prototype](https://marihenily.github.io/marihenily/second-look/) · [Inspect the design](https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md) · [Reproduce the synthetic examples](https://github.com/marihenily/marihenily/tree/main/docs/second-look/analysis)
+
 ### [When AI Agrees](https://github.com/marihenily/ai-validation-and-judgment)
 
 A colleague misses a deadline. You call them careless in the group chat. Later, an AI replies, “I can see why you were frustrated.” Has it taken your side?
