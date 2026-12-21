@@ -2,7 +2,7 @@
 const cases = {
   library: {
     name: "Library",
-    title: "An extra evening at the library?",
+    title: "When should the library open?",
     story: "A library can afford four extra hours a week. It could stay open late on Thursdays or open on Sunday mornings. Students have asked for somewhere to study after class. Families have asked for time together at the weekend. Both shifts cost the same.",
     shared: "The two shifts cost the same, and each would serve a different group.",
     a: {
@@ -32,7 +32,7 @@ const cases = {
   },
   radio: {
     name: "Radio",
-    title: "Who gets the last ten minutes?",
+    title: "How should listeners take part?",
     story: "A local radio station has ten minutes left in its weekly arts programme. It can take calls live on Friday or play voice notes sent during the week. Calls allow follow-up questions. Recordings reach people who work on Fridays. Each format needs one producer.",
     shared: "Both formats need one producer, and each gives listeners a different way to contribute.",
     a: {

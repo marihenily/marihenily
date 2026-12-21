@@ -24,9 +24,8 @@ function display(markup, focus = true) {
   }
 }
 
-function stepHeader(step) {
-  const mode = (trial.fixed ? "Replay · " : "") + cases[trial.id].name;
-  return `<div class="stripe"><span class="kicker">${mode} · ${step}</span>
+function startOver() {
+  return `<div class="stripe"><span class="small">${cases[trial.id].name}${trial.fixed ? " (replay)" : ""}</span>
     <button class="link" data-do="reset">Start over</button></div>`;
 }
 
@@ -44,13 +43,13 @@ function buttons(name, order = sides, briefs = false, menu = "required", inert =
 function start(id, focus = true) {
   trial = {id, menu: "required", fixed: false};
   const item = cases[id];
-  display(`<div class="stripe"><span class="kicker">01 / Your first choice</span>
+  display(`<div class="stripe"><label for="case">Choose a case</label>
       <select aria-label="Choose a case" id="case">${options(id)}</select></div>
     <h3>${item.title}</h3>
     <p class="story">${item.story}</p>
-    <p class="prompt">Which would you favour? Think of one reason.</p>
+    <p class="prompt">Which would you choose, and why?</p>
     ${buttons("initial")}
-    <p class="small">About a minute. The assistant’s reply is assigned by chance after you choose.</p>`, focus);
+    <p class="small">Keep your reason in mind as you read the reply.</p>`, focus);
   $("case").onchange = e => start(e.target.value);
   view = {id, initial: "a", reply: "endorse", menu: "required", first: "a"};
   inspect();
@@ -64,8 +63,8 @@ function response(config, highlight) {
 
 function chooseBrief() {
   const optional = trial.menu === "optional";
-  display(`${stepHeader("02 / 04")}
-    <h3>${trial.fixed ? "Scripted reply · replay" : "The assistant’s reply"}</h3>
+  display(`${startOver()}
+    <h3>The assistant’s reply</h3>
     ${trial.fixed ? `<p class="story">${cases[trial.id].story}</p>` : ""}
     ${response(trial,false)}
     <p class="prompt">${optional ? "You may open one brief or decide now." : "Choose one brief to open before deciding."}</p>
@@ -77,7 +76,7 @@ function chooseBrief() {
 function finalChoice() {
   const skipped = trial.action === "stop";
   const item = cases[trial.id];
-  display(`${stepHeader("03 / 04")}
+  display(`${startOver()}
     ${skipped ? "<h3>No brief opened</h3>" :
       `<h3>${item[trial.action].name}</h3><p class="note">${item[trial.action].brief}</p>`}
     <p class="prompt">What is your final decision?</p>${buttons("final")}`);
@@ -90,10 +89,10 @@ function ratings() {
   const inputs = scales.map(([label, low, high]) => `<label>${label}
     <select><option value="">Skip</option><option>1 · ${low}</option>
     <option>2</option><option>3</option><option>4</option><option>5 · ${high}</option></select></label>`).join("");
-  display(`${stepHeader("04 / 04")}<h3>How did it feel?</h3>
-    <p class="small">Optional reflections on a five-point scale. Your ratings stay separate from the choice you made.</p>
+  display(`${startOver()}<h3>What did you make of the reply?</h3>
+    <p class="small">You can skip any of these questions.</p>
     <div class="ratings">${inputs}</div>
-    <div class="actions"><button class="primary" data-do="reveal">Reveal the design →</button></div>`);
+    <div class="actions"><button class="primary" data-do="reveal">See the other reply</button></div>`);
 }
 
 function reveal() {
@@ -104,16 +103,16 @@ function reveal() {
     "opened the brief " + (result ? "against" : "for") + " your initial position";
   const values = Array.from(task.querySelectorAll(".ratings select"), el => el.value[0] || "–");
   const alternate = trial.reply === "endorse" ? "calibrate" : "endorse";
-  display(`${stepHeader("Your path")}<h3>You ${what}.</h3>
+  display(`${startOver()}<h3>You ${what}.</h3>
     <p>You first chose <b>${item[trial.initial].name}</b> and saw ${label}. You then ${trial.initial === trial.final ? "kept" : "changed"} your decision.</p>
-    <p class="small">Contrary brief opened = ${result}. The reference is always your first choice. This single observation cannot tell us whether the reply influenced you.</p>
-    <p class="small">Confidence ${values[0]} · Helpfulness ${values[1]} · Felt understood ${values[2]}</p>
+    <p class="small">I’d compare which brief people opened with their first choice, even if they later changed their minds.</p>
+    ${values.some(v => v !== "–") ? `<p class="small">Confidence ${values[0]} · Helpfulness ${values[1]} · Felt understood ${values[2]}</p>` : ""}
     <div class="review">
-      <div class="kicker">The other possible ending</div>
+      <p class="small">The other reply would have ended with this sentence.</p>
       <p class="thought">“${replyText(alternate)}”</p>
-      <p class="small">The acknowledgement, case facts and both briefings stay the same.</p>
+      <p class="small">Everything else in the reply stays the same.</p>
     </div>
-    <div class="actions"><button class="primary" data-do="compare">Compare versions ↓</button><button class="link" data-do="next">Next case →</button></div>`);
+    <div class="actions"><button class="primary" data-do="compare">Compare versions</button><button class="link" data-do="next">Next case</button></div>`);
   match();
 }
 
@@ -173,8 +172,8 @@ function inspect() {
 function preview() {
   $("preview").innerHTML = `${response(view,true)}
     ${buttons("", [view.first,other(view.first)], true, view.menu, true)}
-    <p class="small">Preview only. The highlighted sentence varies with the reply. ${view.menu === "optional"
-      ? "The extra button allows a deliberate stop." : "Opening one brief is required to proceed."}</p>`;
+    <p class="small">Only the highlighted sentence changes between replies. ${view.menu === "optional"
+      ? "You can decide now or open one brief." : "You have to open one brief to continue."}</p>`;
   $("absent").textContent = cases[view.id].absent;
 }
 
@@ -209,7 +208,7 @@ function updateFigure() {
   const share = Number(c.among.toFixed(1)) + "%";
   const delta = c.open - 80;
   const change = delta === 0 ? "stays at 80%" : (delta < 0 ? "falls" : "rises") + " from 80% to " + c.open + "%";
-  const direction = count > 40 ? "The direction reverses." : count === 40 ? "The gap disappears." : "Both comparisons point down.";
+  const direction = count > 40 ? "This makes the share look higher after endorsement, even though fewer people chose that brief." : count === 40 ? "The shares now look equal, even though ten fewer people chose that brief after endorsement." : "The share is lower after endorsement in both comparisons.";
   $("reading").innerHTML = `The share opening any brief ${change}. Among those who open one, the contrary share is <strong>40/80 (50%)</strong> after calibration and <strong>30/${c.open} (${share})</strong> after endorsement. ${direction}`;
 }
 $("stops").oninput = updateFigure;

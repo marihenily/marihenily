@@ -2,13 +2,13 @@
 :root{--ink:#28241f;--sub:#59534c;--wine:#80213e;--pine:#116655;--rule:#d8d0c4;--page:#faf8f3;--paper:#f2eee5;--serif:'Iowan Old Style','Palatino Linotype',Palatino,Georgia,serif}
 html{scroll-padding-top:14px}
 body{margin:auto;width:min(88%,1170px);background:var(--page);color:var(--ink);font:17px/1.53 'Helvetica Neue',Arial,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,blockquote,figure,fieldset{margin:0;font:inherit}
-h1,h2,h3,.lead,blockquote,.by,.response,.note,.thought{font-family:var(--serif)}
+h1,h2,h3,p,figure,fieldset{margin:0;font:inherit}
+h1,h2,h3,.lead,.by,.response,.note,.thought{font-family:var(--serif)}
 h1,h2,h3,.lead{line-height:1.04;letter-spacing:-.043em;text-wrap:balance}
-h1{font-size:clamp(57px,6.6vw,95px);line-height:1.06;letter-spacing:-.06em;margin:19px 0 23px}
-h2{font-size:clamp(40px,4.2vw,62px);margin:18px 0 26px}
+h1{font-size:clamp(57px,6.6vw,95px);line-height:1.06;letter-spacing:-.06em;margin:0 0 8px}
+h2{font-size:clamp(40px,4.2vw,62px);margin:0 0 26px}
 h3{font-size:clamp(26px,2.4vw,36px);line-height:1.13;letter-spacing:-.034em}
-a,i,.link,summary,output{color:var(--wine)}
+a,.link,summary,output{color:var(--wine)}
 a,.link{text-decoration:underline;text-decoration-color:#c5a6af;text-underline-offset:4px}
 a:hover,.link:hover{color:var(--pine);text-decoration-color:var(--pine)}
 button,select,input,summary{font:inherit;cursor:pointer}
@@ -19,19 +19,14 @@ button.primary:hover{background:#65162e}
 button.link{border:none;padding:6px 0;font-size:14px}
 :focus-visible{outline:3px solid var(--pine);outline-offset:4px}
 [tabindex="-1"]:focus{outline:0}
-header,footer,.stripe,nav,.presets,.legend,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-header,footer,.stripe{justify-content:space-between}
-header,footer{padding:24px 0 21px;font-size:15px}
-header{border-bottom:1px solid var(--rule)}
-.by{font-size:23px;letter-spacing:-.03em;color:var(--ink);text-decoration:none}
-nav{gap:26px}
-nav a{text-decoration:none}
-footer{padding:26px 0 42px;color:var(--sub)}
+.stripe,.presets,.legend,.actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.stripe{justify-content:space-between}
+.by{font-family:var(--serif);font-size:22px;letter-spacing:-.02em;text-decoration:none;display:inline-block;margin-bottom:26px}
+.by:hover{text-decoration:underline}
 .spread{padding:clamp(48px,5.6vw,83px) 0;display:grid;grid-template-columns:42% 52%;justify-content:space-between;align-items:start;border-bottom:1px solid var(--rule)}
-.opening{align-items:center;min-height:min(700px,82svh)}
+.opening{align-items:center;min-height:min(740px,94svh)}
+.spread:last-child{border-bottom:0}
 .intro{min-width:0}
-.kicker,.stamp{font-size:11px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;line-height:1.45;color:var(--pine)}
-.kicker span{color:#a49989;margin:0 6px}
 .lead{max-width:23ch;font-size:clamp(27px,2.5vw,37px);line-height:1.2;letter-spacing:-.027em}
 .intro>p:not(.lead),.questions>p,.paper>p{margin-top:16px;max-width:46ch}
 .explain{color:var(--sub);max-width:38ch!important}
@@ -47,7 +42,6 @@ footer{padding:26px 0 42px;color:var(--sub)}
 .decisions button,.fake{display:flex;align-items:center;gap:14px;font-size:16px;width:100%;padding:14px 15px}
 .letter{font-size:12px;color:var(--wine);width:22px;text-align:center;border-right:1px solid #c9c0b4;padding-right:13px}
 .decisions button::after{content:'→';color:var(--wine);margin-left:auto}
-.stamp{margin-top:21px}
 .response,.note{font-size:clamp(21px,1.8vw,26px);line-height:1.37;letter-spacing:-.016em}
 .response{padding-left:17px;border-left:2px solid var(--wine)}
 .note{margin:14px 0 20px;font-size:21px}
@@ -84,8 +78,10 @@ output{font-weight:500}
 input[type="range"]{display:block;width:100%;margin:0 0 13px;accent-color:var(--wine)}
 figcaption{margin-top:22px;font-size:17px}
 figcaption strong{font-weight:500;color:var(--wine)}
-blockquote{font-size:23px;letter-spacing:-.02em;color:var(--wine);line-height:1.28;margin:19px 0}
-.questions h3{margin-bottom:14px}
+.questions>p:first-child{margin-top:0}
+.paper>p.figure-note{margin:0 0 18px}
+#tuning .knob:first-child{margin-top:0}
+.stripe label{color:var(--sub)}
 .questions details{border-top:1px solid var(--rule);padding:17px 0}
 .questions details:first-of-type{margin-top:24px}
 .questions details:last-of-type{border-bottom:1px solid var(--rule)}
@@ -98,18 +94,17 @@ blockquote{font-size:23px;letter-spacing:-.02em;color:var(--wine);line-height:1.
 }
 @media(max-width:760px){
  body{width:min(90%,560px)}.spread{display:block;padding:36px 0}.opening{padding-top:29px}
- .paper,.questions{margin-top:26px}header{padding:16px 0}.by{font-size:21px}
- nav{gap:16px;font-size:14px}nav a:first-child{display:none}
- h1{font-size:clamp(49px,12.9vw,70px);margin:12px 0 15px}
+ .paper,.questions{margin-top:26px}.by{font-size:21px}
+ .by{margin-bottom:20px}
+ h1{font-size:clamp(49px,12.9vw,70px);margin:0 0 5px}
  .lead{font-size:25px;max-width:27ch}.explain,#book{display:none}
  h2{margin-bottom:20px}.small{font-size:13px}
  .privacy{margin-top:12px!important}.dots{gap:7%}.grid{gap:4px}.dots .small{font-size:13px}
  .switches button,.presets button{font-size:13px;min-height:40px}
- .paper{padding:22px 19px}.decisions button{padding:13px 11px}.kicker{letter-spacing:.095em}
+ .paper{padding:22px 19px}.decisions button{padding:13px 11px}
  .legend{font-size:13px;gap:9px 13px}.stripe .small{font-size:13px}
  .knob{display:block}.knob>span:first-child{display:block;margin:14px 0 5px;width:auto}.knob select{width:100%}
  .dots h3{font-size:20px}.questions summary{font-size:17px}
 }
-@media(max-width:480px){nav{width:100%;justify-content:space-between}nav a:first-child{display:inline}header{gap:7px}}
 @media(max-width:360px){.paper{padding:18px 13px}.dots{gap:4%}.dots h3{font-size:18px}.grid{gap:3px}}
-@media print{body{width:100%;font-size:11pt}nav,button,footer,#book{display:none}.paper{border:1px solid var(--rule)}.spread{break-inside:avoid;padding:20px 0;min-height:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+@media print{body{width:100%;font-size:11pt}button,#book{display:none}.paper{border:1px solid var(--rule)}.spread{break-inside:avoid;padding:20px 0;min-height:0}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}

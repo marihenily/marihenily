@@ -1,4 +1,4 @@
-"""One row per assignment. One risk difference per question. Python 3.9+."""
+"""Estimate differences in briefing choices by assigned reply and menu. Python 3.9+."""
 
 import argparse
 import csv

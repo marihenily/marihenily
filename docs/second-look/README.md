@@ -1,12 +1,12 @@
 # A second look
 
-**After an AI agrees with you, what do you read next?**
+If an AI agrees with you, do you still want to hear the case against your choice?
 
-[Try a decision](https://marihenily.github.io/marihenily/second-look/) · [Inspect the two replies](https://marihenily.github.io/marihenily/second-look/#design) · [Change the numbers](https://marihenily.github.io/marihenily/second-look/#numbers) · [Study design](PROTOCOL.md) · [Python analysis](analysis/)
+[Try the experiment in your browser](https://marihenily.github.io/marihenily/second-look/)
 
 A library can afford four extra hours a week. You favour Thursday evenings. An assistant acknowledges your reasons and then says, *“On the evidence so far, your choice is clearly the stronger of the two.”* Would you spend your one remaining brief on the case for Sunday?
 
-This is a research prototype by [Mariia Iankelevich](https://marihenily.github.io/marihenily/). All scenarios are fictional. The assistant reads from a script. The page sends no choices to a server and collects no study data. All numbers in the figure and analysis are synthetic.
+I wrote the cases and both possible replies for each choice. The examples are fictional, and the page saves no responses. The figures and the [Python analysis](analysis/) use synthetic data.
 
 ## What the extra button changes
 
@@ -14,7 +14,7 @@ In the first version people must open one of two briefings to finish. Which one 
 
 In the second version people can also decide without opening a brief. A drop in contrary choices can now coincide with more people opening the supporting brief, more people stopping, or both. The [interactive figure](https://marihenily.github.io/marihenily/second-look/#numbers) holds the drop fixed. Move the slider to 50. The comparison among people who open a brief now points in the opposite direction from the comparison among everyone assigned.
 
-I drew on [Peters and Hollanek’s METUX Matrix](https://doi.org/10.14236/ewic/BCSHCI2025.1) to ask two questions separately. What does the interface allow someone to do? How do they experience the decision? Two people can make the same click for very different reasons. The [design review](https://marihenily.github.io/marihenily/second-look/#questions) suggests ways to investigate those reasons.
+I drew on [Peters and Hollanek’s METUX Matrix](https://doi.org/10.14236/ewic/BCSHCI2025.1) to ask two questions separately. Did the reader have the option to stop? Did they actually feel free to use it? I’ve included the [questions I would ask in interviews](https://marihenily.github.io/marihenily/second-look/#questions).
 
 ## Reproduce it
 
