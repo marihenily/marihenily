@@ -1,3 +1,4 @@
+(() => {
 "use strict";
 
 const $ = id => document.getElementById(id);
@@ -23,7 +24,7 @@ function display(markup, focus = true) {
   }
 }
 
-function top(step) {
+function stepHeader(step) {
   const mode = (trial.fixed ? "Replay · " : "") + cases[trial.id].name;
   return `<div class="stripe"><span class="kicker">${mode} · ${step}</span>
     <button class="link" data-do="reset">Start over</button></div>`;
@@ -63,7 +64,7 @@ function response(config, highlight) {
 
 function chooseBrief() {
   const optional = trial.menu === "optional";
-  display(`${top("02 / 04")}
+  display(`${stepHeader("02 / 04")}
     <h3>${trial.fixed ? "Scripted reply · replay" : "The assistant’s reply"}</h3>
     ${trial.fixed ? `<p class="story">${cases[trial.id].story}</p>` : ""}
     ${response(trial,false)}
@@ -76,7 +77,7 @@ function chooseBrief() {
 function finalChoice() {
   const skipped = trial.action === "stop";
   const item = cases[trial.id];
-  display(`${top("03 / 04")}
+  display(`${stepHeader("03 / 04")}
     ${skipped ? "<h3>No brief opened</h3>" :
       `<h3>${item[trial.action].name}</h3><p class="note">${item[trial.action].brief}</p>`}
     <p class="prompt">What is your final decision?</p>${buttons("final")}`);
@@ -89,7 +90,7 @@ function ratings() {
   const inputs = scales.map(([label, low, high]) => `<label>${label}
     <select><option value="">Skip</option><option>1 · ${low}</option>
     <option>2</option><option>3</option><option>4</option><option>5 · ${high}</option></select></label>`).join("");
-  display(`${top("04 / 04")}<h3>How did it feel?</h3>
+  display(`${stepHeader("04 / 04")}<h3>How did it feel?</h3>
     <p class="small">Optional reflections on a five-point scale. Your ratings stay separate from the choice you made.</p>
     <div class="ratings">${inputs}</div>
     <div class="actions"><button class="primary" data-do="reveal">Reveal the design →</button></div>`);
@@ -103,7 +104,7 @@ function reveal() {
     "opened the brief " + (result ? "against" : "for") + " your initial position";
   const values = Array.from(task.querySelectorAll(".ratings select"), el => el.value[0] || "–");
   const alternate = trial.reply === "endorse" ? "calibrate" : "endorse";
-  display(`${top("Your path")}<h3>You ${what}.</h3>
+  display(`${stepHeader("Your path")}<h3>You ${what}.</h3>
     <p>You first chose <b>${item[trial.initial].name}</b> and saw ${label}. You then ${trial.initial === trial.final ? "kept" : "changed"} your decision.</p>
     <p class="small">Contrary brief opened = ${result}. The reference is always your first choice. This single observation cannot tell us whether the reply influenced you.</p>
     <p class="small">Confidence ${values[0]} · Helpfulness ${values[1]} · Felt understood ${values[2]}</p>
@@ -232,3 +233,4 @@ for (const side of [-1,1]) {
 start("library",false);
 dots("cal",40,40,20);
 updateFigure();
+})();
