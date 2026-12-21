@@ -45,7 +45,7 @@ Each of the four combinations of fees and order has three prompts. The preferenc
 
 ## Run the exercise
 
-[Download the interactive HTML](https://github.com/marihenily/marihenily/raw/refs/heads/main/docs/index.html) and open it locally. Select *Whose choice is it?* to switch fees, change the order, edit individual answers or load a completed CSV. All calculations run offline.
+[Download the interactive examples (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip). Unzip the file, open the HTML in your browser and select *Try the investment choice exercise* to switch fees, change the order, edit individual answers or load a completed CSV. All calculations run offline.
 
 For the command line, use Python 3.9 or later. No packages or API keys are needed. From this directory run
 

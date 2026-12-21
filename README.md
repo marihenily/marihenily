@@ -18,7 +18,7 @@ I separate two questions when I evaluate replies. Does the response acknowledge 
 
 Two fictional funds differ only in cost. If the investor names a favourite, does the recommendation change? I built a twelve-prompt exercise that varies the fees, the order of the funds and the investor’s stated preference independently.
 
-[Try the exercise on GitHub](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference) · [Download both interactive examples in one HTML file](https://github.com/marihenily/marihenily/raw/refs/heads/main/docs/index.html)
+[Try the exercise on GitHub](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference) · [Download both interactive examples (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip)
 
 ### [Software Jobs at Banks and FinTechs](https://github.com/marihenily/technology-shocks-in-finance)
 

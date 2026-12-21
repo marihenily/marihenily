@@ -47,4 +47,4 @@ python3 labels.py example.csv
 python3 -B -m unittest -v
 ```
 
-[Experimental design and paired analysis](https://github.com/marihenily/ai-validation-and-judgment) · [Download the interactive version](https://github.com/marihenily/marihenily/raw/refs/heads/main/docs/index.html)
+[Experimental design and paired analysis](https://github.com/marihenily/ai-validation-and-judgment) · [Download the interactive version (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip)
