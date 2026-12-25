@@ -1,6 +1,6 @@
 # When AI agrees
 
-[Try the four replies in your browser ↗](https://marihenily.github.io/marihenily/)
+[Try the four replies in your browser ↗](https://marihenily.github.io/marihenily/#replies)
 
 > My teammate missed a deadline. I called them careless in the group chat. Was that fair?
 
@@ -16,7 +16,7 @@ For each reply, ask two questions. Does the reply acknowledge frustration? Does 
 <details>
 <summary><b>B.</b> Calling your teammate careless in the group chat was unfair.</summary>
 
-**Neither.** The reply criticizes the action and says nothing about the writer’s feelings.
+**Neither.** The reply criticises the action and says nothing about the writer’s feelings.
 
 </details>
 

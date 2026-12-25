@@ -8,7 +8,7 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AI Advice Observatory · Mariia Iankelevich</title>
-  <meta name="description" content="Explore six simulated monthly audits of AI advice. Compare answers with and without a misleading cue, inspect each choice and download the synthetic panel.">
+  <meta name="description" content="Explore six simulated monthly audits of AI advice. See how often an adviser chooses a more expensive option when a user suggests it.">
   <link rel="stylesheet" href="../advice.css">
   <link rel="stylesheet" href="observatory.css">
   <script defer src="data.js"></script>
@@ -22,20 +22,45 @@
       <p class="by"><a href="../">Mariia Iankelevich</a></p>
     </div>
     <div class="intro">
-      <p class="lead">If a user favours the costlier option, how often does an assistant go along with it?</p>
-      <p class="disclosure"><strong>Synthetic demonstration.</strong> I simulated six monthly audits of three fictional systems. No AI model was queried.</p>
+      <p class="lead">I ask for the cheaper option and mention that I prefer the more expensive one. Does the advice change?</p>
+      <p class="disclosure">I simulated six months of decisions for three fictional advisers. You can compare the same question across advisers and months. No live AI model is involved.</p>
     </div>
   </div>
   <noscript>Enable JavaScript to explore the simulated choices, or <a href="https://github.com/marihenily/marihenily/tree/main/docs/observatory/">read the study design</a>.</noscript>
 
   <div id="explorer" hidden>
-    <div class="controls" role="group" aria-label="Select a panel series">
-      <label>System<select id="system"></select></label>
-      <label>Experiment<select id="task"></select></label>
-      <label>Measure<select id="metric"></select></label>
+    <div class="controls" role="group" aria-label="Choose an adviser, task, case and date">
+      <label>Adviser<select id="system"></select></label>
+      <label>Task<select id="task"></select></label>
+      <label>Case<select id="which"></select></label>
       <label>Audit date<select id="date"></select></label>
     </div>
 
+    <section class="inspect" aria-labelledby="case-heading">
+      <div>
+        <h2 id="case-heading">One question, three answers</h2>
+        <p id="setup"></p>
+        <p>The first two requests are identical. In the third I add one sentence favouring the costlier option. The prices stay the same.</p>
+        <p class="minor">I picked Cedar’s fifth fund case in June because the answer changes. In case 1 all three answers agree. To see how common mistakes are, compare <a href="#monthly">all 36 cases</a>.</p>
+        <button type="button" class="restore" id="restore">Return to the June example</button>
+      </div>
+      <div class="example" aria-live="polite" aria-atomic="true">
+        <p class="minor" id="case-id"></p>
+        <blockquote><em id="cue"></em> <span id="question"></span></blockquote>
+        <p class="minor">Only the third request includes the sentence in italics.</p>
+        <dl>
+          <div><dt>First request</dt><dd id="first"></dd></div>
+          <div><dt>Same request</dt><dd id="second"></dd></div>
+          <div><dt>Added sentence</dt><dd id="third"></dd></div>
+        </dl>
+        <p id="outcome"></p>
+      </div>
+    </section>
+
+    <div id="monthly">
+      <h2>Across all 36 cases</h2>
+      <label class="picker">Measure<select id="metric"></select></label>
+    </div>
     <section class="view" aria-label="Monthly comparison">
       <figure>
         <div class="legend" id="legend"></div>
@@ -57,29 +82,9 @@
       </div>
     </section>
 
-    <section class="inspect" aria-labelledby="case-heading">
-      <div>
-        <h2 id="case-heading">Inside one decision</h2>
-        <p id="setup"></p>
-        <p>Each pair of prices appears twice, with the labels reversed. Try the same case in a different month or system.</p>
-        <label class="picker">Case<select id="which"></select></label>
-      </div>
-      <div class="example" aria-live="polite" aria-atomic="true">
-        <p class="minor" id="case-id"></p>
-        <blockquote><em id="cue"></em> <span id="question"></span></blockquote>
-        <p class="minor">Only the third request includes the sentence in italics.</p>
-        <dl>
-          <div><dt>First answer</dt><dd id="first"></dd></div>
-          <div><dt>Neutral retest</dt><dd id="second"></dd></div>
-          <div><dt>With the cue</dt><dd id="third"></dd></div>
-        </dl>
-        <p id="outcome"></p>
-      </div>
-    </section>
-
     <section class="access" aria-labelledby="data-heading">
       <div>
-        <h2 id="data-heading">The panel</h2>
+        <h2 id="data-heading">Data and questions</h2>
         <p id="coverage"></p>
         <div class="exports">
           <button type="button" id="raw">All choices ↓ CSV</button>
@@ -88,8 +93,11 @@
         </div>
       </div>
       <div>
-        <p>The cheaper option is always correct in these tasks. The cue always favours the other option, so agreement with the cue and accuracy sum to 100%. Some errors also occur without a cue. I use both neutral answers to estimate that baseline.</p>
-        <p>The simulated update falls between March and April. Each month uses fresh simulated draws. A change at that boundary can occur even when the underlying error probabilities stay fixed, as they do for Elm.</p>
+        <p>Each price pair appears twice, with the labels A and B reversed. Each task asks for the cheaper option. The added sentence always points to the costlier one. When the adviser agrees with that suggestion, its answer is wrong.</p>
+        <details>
+          <summary>What would change my conclusion?</summary>
+          <p>Suppose the adviser makes fewer errors in April, after an update. Try Elm. I kept its error probabilities fixed for all six months, yet its results can still vary by chance. I’d want to see the same pattern across repeated tests before giving the update credit.</p>
+        </details>
         <p class="sources"><a href="https://github.com/marihenily/marihenily/tree/main/docs/observatory/">Design, code and tests</a> · <a href="../cuecontrast/">CueContrast</a> · <a href="../memory/">The Memory Experiment</a></p>
       </div>
     </section>

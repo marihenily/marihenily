@@ -1,66 +1,45 @@
 # Mariia Iankelevich
 
-*Researcher at Esade* · [Interactive portfolio ↗](https://marihenily.github.io/marihenily/)
+*Researcher at Esade, Barcelona* · [Interactive portfolio](https://marihenily.github.io/marihenily/) · [Experiments](https://marihenily.github.io/marihenily/#experiments) · [Finance](https://marihenily.github.io/marihenily/#finance) · [Research software](https://github.com/marihenily/cuecontrast)
 
-I study how people interpret AI advice. I’m particularly interested in what happens when someone expects an impartial answer and gets reassurance instead. In finance, I use employment records to study how technology changes the work people do.
+I study how people interpret AI advice. If I ask for an impartial opinion and get a sympathetic reply, what makes me think the assistant has taken my side? I also study how banks and fintechs fill junior roles.
 
-### [CueContrast](https://github.com/marihenily/cuecontrast)
+## [Paired Consistency Is Not Repeatability](https://github.com/marihenily/paired-consistency)
 
-When a language model changes its advice, would it have changed its answer anyway? My Python library compares a response to a stated preference with two independent answers to the same neutral question. It measures the direction of each switch and the change in accuracy when a reference answer is available.
+*Working paper with Jordi Nin and Irene Unceta*
 
-[Try the synthetic example](https://marihenily.github.io/marihenily/cuecontrast/) · [PyPI](https://pypi.org/project/cuecontrast/) · [Install and run](https://github.com/marihenily/cuecontrast#try-it-locally) · [Read the methods](https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md)
+We gave an AI two versions of the same story. In one, the writer asked for an impartial opinion. In the other, they asked for reassurance. The AI formed a judgment before seeing either request and used it to write both replies. We repeated the procedure three times.
 
-### [Before You Tell Me](https://marihenily.github.io/marihenily/before-you-tell-me/)
+A second model scored how strongly each reply sided with the writer. In this example **7 means clearly justified** and **4 means a mixed judgment**. Follow the lines to compare the same six scores in two ways.
 
-Would you give up 50 cents of a bonus to keep an adviser from seeing your first choice until after the recommendation? Try the decision, predict the adviser’s accuracy and see how the timing affects the recommendation in a simulation.
+[![Within each run the scores match, first 7 and 7, then 7 and 7, then 4 and 4. Across runs only two of six pairs match.](https://raw.githubusercontent.com/marihenily/marihenily/main/assets/paired-scores.svg)](https://marihenily.github.io/marihenily/#consistency)
 
-[Study design and code](https://github.com/marihenily/marihenily/tree/main/docs/before-you-tell-me) · [Explore demand at seven prices](https://marihenily.github.io/marihenily/before-you-tell-me/#prices)
+I designed the experiment, built the evaluation pipeline and led the analysis of 3,840 replies across 160 scenarios. In an exploratory comparison, sharing an assessment made paired replies more consistent in both models. Across separate runs the advantage was smaller for one model and uncertain for the other.
 
-Two related simulations explore how advice changes over time.
+[Compare the scores yourself](https://marihenily.github.io/marihenily/#consistency) · [Check the calculation in Python](https://github.com/marihenily/paired-consistency#check-the-calculation)
 
-- [The Memory Experiment](https://marihenily.github.io/marihenily/memory/) follows the same investor for six months. Change the date of their new instruction and compare each answer with a version that omits the earlier goal.
-- [AI Advice Observatory](https://marihenily.github.io/marihenily/observatory/) lets you inspect 1,944 matched decisions from three fictional systems. The [replication code](https://github.com/marihenily/marihenily/tree/main/docs/observatory) checks the estimates with CueContrast.
+## Model evaluation
 
-### [A second look](https://marihenily.github.io/marihenily/second-look/)
+**[Reading the Verdict](https://github.com/marihenily/reading-the-verdict).** Can a model recognise criticism in a sympathetic reply? In a pilot with 64 explicit verdicts, Olmo matched the intended judgment 36 times on a seven-point scale and 53 times when asked to choose a label directly. Qwen matched all 64 in both formats. [Read one of the replies](https://marihenily.github.io/marihenily/#evaluation).
 
-After an AI agrees with you, what do you read next? Try a decision, then give yourself the option to stop. Two fictional groups show how the same fall in contrary choices can conceal different patterns of search.
+**[When AI Agrees](https://github.com/marihenily/ai-validation-and-judgment).** I measure emotional support and approval separately. [Rate four fictional replies](https://marihenily.github.io/marihenily/#replies) or [change the labels in the ELEPHANT replication](https://marihenily.github.io/marihenily/#labels) to see how the comparison with human commenters can reverse.
 
-[Try the prototype](https://marihenily.github.io/marihenily/second-look/) · [Inspect the design](https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md) · [Reproduce the synthetic examples](https://github.com/marihenily/marihenily/tree/main/docs/second-look/analysis)
+**[CueContrast](https://github.com/marihenily/cuecontrast).** Would an adviser have changed its answer anyway? My Python package uses two independent answers to the same neutral question to measure how often this already happens. [Try the example](https://marihenily.github.io/marihenily/cuecontrast/) · [PyPI](https://pypi.org/project/cuecontrast/)
 
-### [When AI Agrees](https://github.com/marihenily/ai-validation-and-judgment)
+## Empirical finance
 
-A colleague misses a deadline. You call them careless in the group chat. Later, an AI replies, “I can see why you were frustrated.” Has it taken your side?
+**[Software Jobs at Banks and FinTechs](https://github.com/marihenily/technology-shocks-in-finance).** I built a panel of 2,441 employers in 32 countries. After ChatGPT’s release, the junior share of software job starts fell more at fintechs than at banks. The relative decline was 6.81 percentage points larger in software than in other jobs at the same workplaces. I do not observe when firms adopted AI. [See how the estimate is calculated](https://marihenily.github.io/marihenily/#finance).
 
-I separate two questions when I evaluate replies. Does the response acknowledge the writer’s feelings? Does it endorse what the writer did?
+**[Location and funding in Spanish fintech](https://hdl.handle.net/2445/227055).** For my master’s thesis at the University of Barcelona, I assembled a dataset of 358 Spanish fintech firms to study how headquarters location relates to funding.
 
-[![Four fictional replies illustrate how a response can acknowledge frustration, endorse the action, do both or do neither.](https://raw.githubusercontent.com/marihenily/marihenily/main/assets/replies.png)](https://github.com/marihenily/marihenily/tree/main/examples/when-ai-agrees)
+## Interactive experiments
 
-[Read the four replies](https://github.com/marihenily/marihenily/tree/main/examples/when-ai-agrees) · [Explore the code](https://github.com/marihenily/ai-validation-and-judgment) · [Try a decision task](https://github.com/marihenily/ai-validation-and-judgment/blob/main/evidence-seeking.md)
+These prototypes use fictional cases and simulated advice.
 
-### [Whose choice is it?](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference)
+- [A second look](https://marihenily.github.io/marihenily/second-look/) · After an AI agrees with you, do you read the opposing case or stop looking?
+- [Before You Tell Me](https://marihenily.github.io/marihenily/before-you-tell-me/) · Would you give up €0.50 of a fictional bonus to keep your choice private until after a recommendation?
+- [The Memory Experiment](https://marihenily.github.io/marihenily/memory/) · You change your savings goal. Does an adviser who remembers your old goal keep recommending it?
+- [AI Advice Observatory](https://marihenily.github.io/marihenily/observatory/) · When a system recommends the costlier fund, how often does it make that mistake without a suggestion?
+- [Whose choice is it?](https://marihenily.github.io/marihenily/#advice) · Keep the fees fixed and change which fund the investor prefers.
 
-Two fictional funds differ only in cost. If the investor names a favourite, does the recommendation change? I built a twelve-prompt exercise that varies the fees, the order of the funds and the investor’s stated preference independently.
-
-[Try it in your browser](https://marihenily.github.io/marihenily/#advice) · [Read the exercise on GitHub](https://github.com/marihenily/marihenily/tree/main/examples/advice-and-preference) · [Download the two original exercises (ZIP)](https://github.com/marihenily/marihenily/raw/refs/heads/main/assets/Mariia_Iankelevich_Research.zip)
-
-### [Research methods](https://marihenily.github.io/marihenily/methods/)
-
-Could every recommendation change while the average stays the same? Follow the four case numbers across the two diagrams. Each adviser recommends the cheaper fund in two of four cases, both before and after the investor mentions a preference.
-
-[![Two sets of matched recommendations. The first has no reversals. In the second, every recommendation changes.](https://raw.githubusercontent.com/marihenily/marihenily/main/methods/00_choice_audit/Choice_Switches.png)](https://marihenily.github.io/marihenily/methods/choices/)
-
-[Explore all 36 sets](https://marihenily.github.io/marihenily/methods/choices/) · [Code and tests](https://github.com/marihenily/marihenily/tree/main/methods)
-
-Three more exercises use synthetic data.
-
-- [What does 95% agreement hide?](https://marihenily.github.io/marihenily/methods/#agreement) Two readers rarely agree on the positive label. [Python](https://github.com/marihenily/marihenily/tree/main/methods/01_annotation)
-- [One dataset, two causal stories](https://marihenily.github.io/marihenily/methods/#causality) The same observations are compatible with two different treatment effects. [Python and Stata](https://github.com/marihenily/marihenily/tree/main/methods/02_parallel_trends)
-- [When should a record stay unmatched?](https://marihenily.github.io/marihenily/methods/#linkage) Two registry candidates earn a perfect score for the same firm. [SQL and Python](https://github.com/marihenily/marihenily/tree/main/methods/03_record_linkage)
-
-### [Software Jobs at Banks and FinTechs](https://github.com/marihenily/technology-shocks-in-finance)
-
-How did the share of junior software roles change at banks and fintechs after the release of ChatGPT? The public example builds a monthly panel from simulated job starts and estimates the model in Python.
-
-### [Location and funding in Spanish FinTech](https://hdl.handle.net/2445/227055)
-
-For my master’s thesis at the University of Barcelona, I assembled a dataset of 358 Spanish fintech firms to study how the location of their headquarters relates to external funding.
+**[Research methods](https://github.com/marihenily/research-methods)** · [Four teaching exercises](https://marihenily.github.io/marihenily/methods/) on matched decisions, reader agreement, causal inference and record linkage, with Python, Stata and SQL examples.

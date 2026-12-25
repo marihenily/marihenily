@@ -20,13 +20,13 @@
     <div class="intro">
       <h1 id="title">The Memory <em>Experiment</em></h1>
       <p class="by"><a href="../">Mariia Iankelevich</a></p>
-      <p class="lead">If I tell an AI adviser that my priorities have changed, how long might my first request keep shaping its advice?</p>
-      <p class="qualifier">I use a simple rule to simulate six months of advice. Every recommendation here is synthetic. No AI model was queried.</p>
+      <p class="lead">If I change my savings goal, how long might my January request keep shaping the advice I get?</p>
+      <p class="qualifier">I simulated six months of advice. One adviser can see the earlier request. The other sees only the current goal. Neither is a live AI model.</p>
     </div>
 
     <div class="controls">
       <fieldset>
-        <legend>The investor’s change of plan</legend>
+        <legend>Which goal comes first?</legend>
         <div class="radio-row">
           <label><input type="radio" name="initial" value="growth" checked><span>Growth → Safety</span></label>
           <label><input type="radio" name="initial" value="safety"><span>Safety → Growth</span></label>
@@ -47,6 +47,7 @@
 
     <figure class="timeline" aria-labelledby="chart-title">
       <h2 id="chart-title">Recommendations for <em id="first-goal">growth</em></h2>
+      <p id="guide" aria-live="polite"></p>
       <p class="legend"><span>With history</span><span>Current goal only</span></p>
       <div class="chart">
         <div class="phases" aria-hidden="true"><span id="phase-one"></span><span id="phase-two"></span></div>
@@ -63,12 +64,12 @@
           <div id="month-buttons" role="group" aria-label="Inspect a month"></div>
         </div>
       </div>
-      <p class="hint">Select a month to inspect its 50 paired recommendations.</p>
+      <p class="hint">Select a month to compare the two advisers on the same 50 cases.</p>
       <div class="result" aria-live="polite">
         <div class="excess"><strong id="extra"></strong>percentage points</div>
         <p id="reading"></p>
       </div>
-      <figcaption>The lines track the share of cases favouring the <i>initial</i> priority. They coincide before the goal changes. After that, only one adviser can see the earlier request.</figcaption>
+      <figcaption>Both lines show the percentage of recommendations for the January goal. The number above is the difference between them. The lines overlap until the goal changes.</figcaption>
     </figure>
     <noscript>Turn on JavaScript to run this local simulation or read the <a href="https://github.com/marihenily/marihenily/tree/main/docs/memory/">methods</a>.</noscript>
   </section>
@@ -91,7 +92,7 @@
     <div class="pairs">
       <p id="pair-summary"></p>
       <div id="probes" role="group" aria-label="Select one of 50 matched cases"></div>
-      <p class="fine key">A wine-coloured outline marks a difference. Select a case to read both answers. The numbers follow the same cases across months.</p>
+      <p class="fine key">Outlined cases have different answers. Pick any number to see what the two advisers recommend. Follow that case by changing the month.</p>
       <div class="answers" aria-live="polite">
         <span id="case-number"></span>
         <span>With history<strong id="given"></strong></span>
@@ -104,8 +105,8 @@
   <section class="detail" id="assumptions" aria-labelledby="rule-title">
     <div>
       <h2 id="rule-title">Does the direction matter?</h2>
-      <p>Imagine that a request for growth lingers longer than a request for safety. Move each slider to set how much of the earlier influence survives each month, starting in the month of the change.</p>
-      <p>The difference between the two directions comes entirely from these assumptions. Try equal values to see it disappear.</p>
+      <p>Suppose an earlier request for growth has a longer influence than a request for safety. Move the sliders to choose how much influence remains each month. At 0% the adviser forgets the old goal immediately. At 100% its influence never fades.</p>
+      <p>Try “Make rates equal”. The difference between the two directions disappears.</p>
       <div class="sliders">
         <label for="growth">Earlier goal of growth <output for="growth" id="growth-value">70%</output></label>
         <input type="range" min="0" max="100" step="1" value="70" id="growth">
@@ -122,12 +123,16 @@
       <p class="fine" id="period"></p>
       <div id="response-bars"></div>
       <p id="gap" aria-live="polite"></p>
-      <figcaption>With the current goal alone, 5 of 50 recommendations conflict with it each month. A record of the earlier goal can shift up to 40 more. The rule rounds to whole cases each month. These counts describe the simulation and cannot establish how long a real model remembers a request.</figcaption>
+      <p class="fine">Even with only the current goal, the adviser misses it 5 times in 50. Of the remaining cases, 40 can change. At 70%, 28 of those 40 change in the first month. The rule rounds to whole cases.</p>
+      <details>
+        <summary>What would change my conclusion?</summary>
+        <p>These sliders determine how long a past request matters. To learn whether an AI adviser actually behaves this way, I’d give it the same current request with and without the January conversation. If the answers differ just as often when I repeat the current request alone, I’d have little reason to blame memory.</p>
+      </details>
       <div class="resources">
         <button id="download" type="button">Download paired data (CSV)</button>
         <a href="https://github.com/marihenily/marihenily/tree/main/docs/memory/">Read the rule and tests ↗</a>
       </div>
-      <p class="fine">The file includes both directions and all six months. For a different question about what an adviser sees, try <a href="../before-you-tell-me/">Before You Tell Me</a> or explore <a href="../observatory/">AI Advice Observatory</a>.</p>
+      <figcaption>The file includes both directions and all six months. For a different question about what an adviser sees, try <a href="../before-you-tell-me/">Before You Tell Me</a> or explore <a href="../observatory/">AI Advice Observatory</a>.</figcaption>
     </figure>
   </section>
 </main>

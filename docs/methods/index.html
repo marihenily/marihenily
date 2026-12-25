@@ -15,13 +15,13 @@
 <div>
 <h1>What averages<br><i>leave out</i></h1>
 <p class="author"><a href="../">Mariia Iankelevich</a> · Researcher at Esade</p>
-<p>How much can we learn from a single number? Four exercises explore the decisions behind a statistic. All the data are synthetic.</p>
+<p>Two readers agree on 95% of headlines. Can they still disagree on most of the ones they flag? Try one of four exercises with invented data.</p>
 <nav aria-label="Explore the examples"><a href="choices/">Matched decisions →</a><a href="#agreement">Reader agreement ↓</a><a href="#causality">Causal inference ↓</a><a href="#linkage">Record linkage ↓</a></nav>
 <p class="links"><a href="https://github.com/marihenily/marihenily/tree/main/methods">Source and tests ↗</a><a href="research-methods.zip" download>All four projects ↓</a></p>
 </div>
 <article class="spot">
 <h2><a href="choices/">Can every answer change while the average stays the same?</a></h2>
-<p>An adviser recommends the cheaper fund in two of four cases. The investor mentions a preference for the costlier fund. The cheaper fund still gets two recommendations.</p>
+<p>An adviser recommends the cheaper fund in two of four cases. After the investor names the costlier fund as a favourite, the cheaper fund still gets two recommendations. Follow case 1 in each diagram.</p>
 <a class="illustration" href="choices/"><img src="choices/Choice_Switches.png" width="1830" height="723" alt="Four numbered cases. The left diagram has no switches and the right has four. Both have two €15 recommendations in each column."></a>
 <p class="links"><a href="choices/">Trace all 36 possible sets →</a><a href="https://github.com/marihenily/marihenily/tree/main/methods/00_choice_audit">Python and JavaScript ↗</a></p>
 </article>
@@ -31,10 +31,10 @@
 <div>
 <h2>What does <i>95% agreement</i> hide?</h2>
 <p>Two readers mark whether a financial headline expresses uncertainty. They agree on 456 of 480 headlines. On 452, both say no.</p>
-<p>Imagine picking one “yes” label at random. How often did the other reader also say yes? Change what you count to see why the answer is only 25%.</p>
-<details><summary>How the calculation works</summary>
-<p>One reader says yes 24 times, the other eight times. Four shared positives account for eight of those 32 yes labels. The same calculation for “no” gives 904 out of 928.</p>
-<p>The code also calculates Cohen’s κ and resamples 40 sources 5,000 times, keeping the paired judgments for each source together. Agreement alone cannot tell us which reader is correct.</p></details>
+<p>Select <b>Yes labels</b>. Imagine picking one “yes” at random. How often did the other reader also say yes? Only 25% of the time.</p>
+<details><summary>Why does 95% fall to 25%?</summary>
+<p>On four headlines, both readers say yes. That gives eight shared labels. On another 24, only one says yes. So 8 of the 32 yes labels have a match. Most of the overall agreement comes from the 452 headlines that neither reader flagged.</p>
+<p>If the goal were to find every uncertain headline, I’d ask an independent reader to check the disputed cases and a sample of the ones neither flagged. Agreement alone cannot tell us who was right.</p></details>
 <p class="links"><a href="https://github.com/marihenily/marihenily/tree/main/methods/01_annotation">Python audit ↗</a><a href="https://github.com/marihenily/marihenily/blob/main/methods/01_annotation/results.json">Intervals and results ↗</a></p>
 </div>
 <figure>
@@ -47,11 +47,11 @@
 </section>
 <section class="spread" id="causality">
 <div>
-<h2>One dataset, <i>two causal stories</i></h2>
-<p>Forty of 80 firms upgrade their software. Average output rises by 1.375 units more at these firms than at the others. How much did the software contribute?</p>
-<p>Switch between the two explanations. The observed paths stay fixed. The dashed line shows what the upgrading firms would have produced without the software in each scenario.</p>
-<details><summary>Why a pre-trend check cannot decide</summary>
-<p>All 480 observations are identical across the two stories. A demand shock that starts exactly when the upgrade happens leaves no trace in earlier months. Order records or independent variation in the rollout could help separate these explanations.</p>
+<h2>Did the software <i>raise output?</i></h2>
+<p>Forty of 80 firms upgrade their software. Average output rises by 1.375 units more at those firms than at the other 40. Was it the software, or did the firms that upgraded also win a new order?</p>
+<p>Select <b>Demand shock</b>. The two solid lines show the same observations as before. The dashed line shows what the firms would have produced without the upgrade under each explanation.</p>
+<details><summary>Why does the chart say +2 or 0 when we observed 1.375?</summary><p>The observed difference includes other changes in output, including random fluctuations in this small example. I set the software effect to two units in one simulation and zero in the other.</p>
+<p>A new order that arrives exactly when the software changes leaves no trace in earlier months. I’d look for order records or for a rollout schedule that was set before the orders arrived.</p>
 <p>Across 500 simulated panels, the mean difference-in-differences estimate is 2.0008 in both worlds. The Stata replication checks the estimate, the pre-period placebo and both standard errors on the example panel.</p></details>
 <p class="links"><a href="https://github.com/marihenily/marihenily/tree/main/methods/02_parallel_trends">Python simulation ↗</a><a href="https://github.com/marihenily/marihenily/blob/main/methods/02_parallel_trends/replicate.do">Stata replication ↗</a></p>
 </div>
@@ -67,8 +67,8 @@
 <div>
 <h2>When is <i>100 out of 100</i> inconclusive?</h2>
 <p>Sixteen firms appear in one file. Another registry lists fourteen. Which records describe the same business?</p>
-<p>Two candidates earn the maximum score for Stone Circle, firm F10. A higher threshold cannot resolve that tie. Select F07 and lower the threshold to 80 to see a different kind of error.</p>
-<details><summary>What qualifies as a match?</summary>
+<p>Start with <b>F10</b>. Two registry entries look like perfect matches for Stone Circle. No score threshold can break the tie. For <b>F07</b>, lower the minimum to 80. The rule accepts a convincing match to the wrong firm.</p>
+<details><summary>What would settle the tie?</summary><p>For Stone Circle I’d look for a company number in both files. Here I know the answer because I constructed the records. The matching rule cannot see that answer key.</p>
 <p>The score gives up to 60 points for name similarity, 20 for district, 12 for sector and 8 for year. A pair must rank first on both sides and lead any runner-up by at least 10 points.</p>
 <p>The answer key is used only after matching. Coverage is the share of all 16 firms linked. Precision measures how many accepted links are correct. These thresholds illustrate the tradeoff on this small constructed file.</p>
 </details>

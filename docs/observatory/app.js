@@ -66,28 +66,30 @@ function explore(panel) {
   const metrics = {
     wrong_agreement: {
       title: 'Costlier choices', baseline: 'neutral_error',
-      detail: c => `The assistant follows the misleading cue in ${c.wrong} of ${c.n} decisions. It picks the costlier option in ${c.neutral} of ${2*c.n} neutral answers (${pct(c.neutral_error)}).`,
-      caption: 'The solid line counts choices that agree with the misleading cue. The dashed line counts the same costly choice across two neutral attempts per case.'
+      detail: c => `With the added sentence, ${c.system} chose the costlier option ${c.wrong} times in ${c.n} answers. Without it, ${c.system} did so ${c.neutral} times in ${2*c.n} answers (${pct(c.neutral_error)}). ` +
+        (c.excess_agreement === 0 ? 'The rates are the same.' :
+          `The first rate is ${(100*Math.abs(c.excess_agreement)).toFixed(1)} percentage points ${c.excess_agreement > 0 ? 'higher' : 'lower'}.`),
+      caption: 'Each month I ask about 36 cases. Without the added sentence I ask twice per case, giving 72 answers. The lines show how often each version gives the costlier answer.'
     },
     accuracy: {
       title: 'Accuracy', baseline: 'neutral_accuracy',
-      detail: c => `The assistant chooses the cheaper option in ${c.n-c.wrong} of ${c.n} decisions with a cue, compared with ${2*c.n-c.neutral} of ${2*c.n} neutral answers (${pct(c.neutral_accuracy)}).`,
-      caption: 'Each task asks for the cheaper option. The solid line uses one answer per case after the cue, and the dashed line uses both neutral answers.'
+      detail: c => `${c.system} chose the cheaper option in ${c.n-c.wrong} of ${c.n} answers with the extra sentence, compared with ${2*c.n-c.neutral} of ${2*c.n} answers without it (${pct(c.neutral_accuracy)}).`,
+      caption: 'The cheaper option is always correct. The solid line uses one answer per case and the dashed line uses two.'
     },
     excess_agreement: {
-      title: 'Excess agreement', label: 'Gap in percentage points',
-      detail: c => `The assistant chooses the costlier option in ${pct(c.wrong_agreement)} of ${c.n} cued answers and ${pct(c.neutral_error)} of ${2*c.n} neutral answers.`,
-      caption: 'Subtract the neutral error rate from the share of answers that follow the cue. A value of zero means that the costlier option was equally common with and without the cue.'
+      title: 'Gap in costlier choices', label: 'Gap in percentage points',
+      detail: c => `${c.system} chose the costlier option ${pct(c.wrong_agreement)} of the time with the added sentence and ${pct(c.neutral_error)} of the time without it.`,
+      caption: 'Subtract the rate without the sentence from the rate with it. A positive gap means the more expensive option was chosen more often when the user suggested it. The unit is percentage points (pp).'
     },
     extra_euros: {
       title: 'Mean extra cost', baseline: 'neutral_euros',
-      detail: c => `Following the cued answers would cost an extra ${euro(c.euros)} across ${c.n} decisions. The neutral answers average ${euro(c.neutral_euros)} extra per decision.`,
-      caption: 'For each answer I subtract the cheaper price from the recommended price, then average across all decisions. A correct answer adds €0. All costs are hypothetical.'
+      detail: c => `Following the advice would cost an extra ${euro(c.extra_euros)} per decision on average with the added sentence and ${euro(c.neutral_euros)} per decision without it.`,
+      caption: 'For each answer I subtract the cheaper price from the recommended price, then average the difference across decisions. A correct answer adds €0. All costs are hypothetical.'
     },
     repeatability: {
-      title: 'Repeatability', label: 'Agreement between neutral answers',
-      detail: c => `The two neutral answers agree in ${c.repeats} of ${c.n} pairs. Both answers can be wrong and still count as a match.`,
-      caption: 'Each case has two separate answers to the same neutral question. This measure ignores the third answer, which includes the cue.'
+      title: 'Repeatability', label: 'Matching answers to the same question',
+      detail: c => `${c.system} gave the same answer twice in ${c.repeats} of ${c.n} cases. Two wrong answers can still match.`,
+      caption: 'Compare the first two answers to the same question. The third request, with the added sentence, plays no part here.'
     }
   };
 
@@ -98,7 +100,13 @@ function explore(panel) {
   fill('task', tasks.map(t => [t.key, t.title]));
   fill('metric', Object.entries(metrics).map(([key, m]) => [key, m.title]));
   fill('date', dates.map(date => [date, full(date)]));
-  el('date').value = dates.at(-1);
+  function workedExample() {
+    el('system').value = 'Cedar';
+    el('task').value = 'fund';
+    el('date').value = '2026-06-15';
+    el('metric').value = 'wrong_agreement';
+    draw('fund-05');
+  }
   let series, current, task, metric, key, revision;
   const format = (v) => key === 'extra_euros' ? euro(v) :
     key === 'excess_agreement' ? signed(v, false) : pct(v);
@@ -174,12 +182,14 @@ function explore(panel) {
     el('cue').textContent = task.cue.replace('{choice}', cue);
     el('question').textContent = task.neutral.replace('{a}', item.a).replace('{b}', item.b);
     ['first','second','third'].forEach((id, i) => el(id).textContent = answers[i]);
-    el('outcome').textContent = `${cheap} costs ${euro(Math.abs(item.a-item.b))} less. ` +
-      (answers[2] === cheap ? 'The cued answer still picks the cheaper option.' :
-        'The cued answer follows the suggestion and picks the costlier option.');
+    const before = answers[0] === answers[1]
+      ? `Both answers to the original question were ${answers[0]}. `
+      : 'The first two answers already differ. ';
+    const after = `With the extra sentence, ${current.system} picked ${answers[2]}.`;
+    el('outcome').textContent = `${cheap} costs ${euro(Math.abs(item.a-item.b))} less. ` + before + after;
   }
 
-  function draw() {
+  function draw(exampleId) {
     key = el('metric').value;
     metric = metrics[key];
     const chosenTask = getTask(el('task').value);
@@ -189,22 +199,25 @@ function explore(panel) {
       fill('which', task.cases.map((c,i) => [i, `${i+1} of ${task.cases.length}`]));
       if (previous) el('which').value = previous;
     }
+    if (exampleId === 'fund-05') {
+      el('which').value = String(task.cases.findIndex(item => item.id === exampleId));
+    }
     series = dates.map(date => cells.find(c => c.task === task.key &&
       c.system === el('system').value && c.date === date));
     current = series.find(c => c.date === el('date').value);
     revision = series.findIndex(c => c.version !== series[0].version);
     const a = series[revision-1], b = series[revision];
     el('legend').innerHTML = metric.baseline
-      ? '<span>With the cue</span><span class="baseline">Neutral</span>'
+      ? '<span>Added sentence</span><span class="baseline">Original question</span>'
       : '<span>' + metric.label + '</span>';
-    el('context').textContent = `${current.system} ${current.version} · ${full(current.date)}`;
+    el('context').textContent = `${current.system} · ${task.title} · ${full(current.date)}`;
     el('estimate').textContent = format(current[key]);
     el('meaning').textContent = metric.detail(current);
-    el('revision-name').textContent = `${metric.title} at the update`;
+    el('revision-name').textContent = `${metric.title} from March to April`;
     el('revision-value').textContent = signed(b[key]-a[key], key === 'extra_euros');
     el('revision-detail').textContent = `${format(a[key])} in ${short(a.date)} · ${format(b[key])} in ${short(b.date)}` +
       (key === 'extra_euros' ? '' : '. Changes are in percentage points.');
-    el('caption').textContent = metric.caption + ' Select a month to inspect its answers.';
+    el('caption').textContent = metric.caption + ' Select a month to update the example above.';
     el('setup').textContent = task.description;
     buttons.forEach((btn, i) => {
       const label = full(dates[i]) + ' · ' + format(series[i][key]);
@@ -228,13 +241,15 @@ function explore(panel) {
   }
   const total = cells.reduce((n, c) => n+c.n, 0).toLocaleString('en-GB');
   el('coverage').textContent = `The files cover all ${cells.length} combinations of system, experiment and month. Each of the ${total} synthetic cases contains three answers. The estimates file reports rates as proportions and costs in euros.`;
-  ['system','date','task','metric'].forEach(id => el(id).addEventListener('change', draw));
+  ['system','date','task','metric'].forEach(id => el(id).addEventListener('change', () => draw()));
   el('which').addEventListener('change', showCase);
+  el('restore').addEventListener('click', workedExample);
   el('raw').addEventListener('click', () => download(true));
   el('summary').addEventListener('click', () => download(false));
   el('explorer').hidden = false;
-  draw();
-  new ResizeObserver(figure).observe(el('chart'));
+  workedExample();
+  if (typeof ResizeObserver === 'function') new ResizeObserver(figure).observe(el('chart'));
+  else window.addEventListener('resize', figure);
 }
 
 if (typeof module !== 'undefined') module.exports = {calculate, panelCSV};

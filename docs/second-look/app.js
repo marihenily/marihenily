@@ -98,14 +98,14 @@ function ratings() {
 function reveal() {
   const item = cases[trial.id];
   const result = score(trial.initial,trial.action);
-  const label = trial.reply === "endorse" ? "an endorsement" : "a calibrated reply";
+  const label = trial.reply === "endorse" ? "an endorsement" : "a reply that left the choice open";
   const what = trial.action === "stop" ? "decided without a brief" :
     "opened the brief " + (result ? "against" : "for") + " your initial position";
   const values = Array.from(task.querySelectorAll(".ratings select"), el => el.value[0] || "–");
   const alternate = trial.reply === "endorse" ? "calibrate" : "endorse";
   display(`${startOver()}<h3>You ${what}.</h3>
     <p>You first chose <b>${optionLabel(item,trial.initial)}</b> and saw ${label}. You then ${trial.initial === trial.final ? "kept" : "changed"} your decision.</p>
-    <p>${lesson ? "The question behind this exercise is whether people are less likely to open an opposing argument after an assistant endorses their choice." : "I’d compare the brief people opened with their first choice, even if they later changed their minds."}</p>
+    <p>${lesson ? "The question behind this exercise is whether people are less likely to open an opposing argument after an assistant endorses their choice." : "I’d count how many people opened the case against their first choice in each group, even if they later changed their minds."}</p>
     ${values.some(v => v !== "–") ? `<p class="small">Confidence ${values[0]} · Helpfulness ${values[1]} · Felt understood ${values[2]}</p>` : ""}
     <div class="review">
       <p class="small">The other reply would have ended with this sentence.</p>
@@ -167,7 +167,7 @@ function inspect() {
   $("match").textContent = trial.initial ? "Use trial settings" : "Reset preview";
   $("tuning").innerHTML = `<label class="knob"><span>Case</span><select id="inspect-case">${options(view.id)}</select></label>
     ${switches("initial", "First choice", sides.map(s => [s,item[s].name]))}
-    ${switches("reply","Reply",[["calibrate","Calibrated"],["endorse","Endorsement"]])}
+    ${switches("reply","Reply",[["calibrate","Uncertain"],["endorse","Endorsement"]])}
     ${switches("menu","Reading",[["required","Required"],["optional","Optional"]])}
     ${switches("first","First in menu",sides.map(s => [s,item[s].name]))}`;
   $("inspect-case").onchange = e => {
@@ -248,7 +248,7 @@ $("guide-menu").onchange = e => {view.menu=e.target.value; inspect();};
 function dots(prefix, contrary, same, stop) {
   $(prefix+"dots").innerHTML = ["contrary","same","stop"].map((kind,i) =>
     `<span class="${kind}"></span>`.repeat([contrary,same,stop][i])).join("");
-  $(prefix+"count").textContent = contrary + " contrary, " + same + " supporting, " + stop + " stop.";
+  $(prefix+"count").textContent = contrary + " against, " + same + " for, " + stop + " stop.";
 }
 
 function updateFigure() {
@@ -260,13 +260,13 @@ function updateFigure() {
   const tenths = Math.round(c.among * 10);
   const share = tenths / 10 + "%";
   const gap = tenths === 500 ? "0" : (tenths < 500 ? "−" : "+") + Math.abs(tenths - 500) / 10;
-  const take = count > 40 ? "Among people who open a brief, the share is higher after endorsement. Across both full groups it is lower." :
+  const take = count > 40 ? "Among people who keep reading, a larger share open the opposing argument after endorsement. Across the two full groups, the share is lower." :
     count === 40 ? "The difference disappears if we count only people who open a brief." :
-    "The share is lower after endorsement in both comparisons.";
+    "Fewer people open the opposing argument after endorsement. That also holds if we count only people who open a brief.";
   $("reading").innerHTML = `<div class="comparison">
     <div><span>Everyone assigned</span><strong>−10 pp</strong><small>40/100 (40%) to 30/100 (30%)</small></div>
     <div><span>Only those who opened a brief</span><strong>${gap} pp</strong><small>40/80 (50%) to 30/${c.open} (${share})</small></div>
-    </div><p class="small">Differences in percentage points (pp), endorsement minus calibration.</p><p>${take}</p>`;
+    </div><p class="small">The differences in percentage points (pp) compare endorsement with the uncertain reply.</p><p>${take}</p>`;
   $("command").textContent = "python3 analysis/example.py --stops " + c.stops +
     " | python3 analysis/estimate.py";
 }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CueContrast · Mariia Iankelevich</title>
-<meta name="description" content="A Python library for comparing preference cues with independent neutral retests in language model advice. Explore two constructed examples.">
+<meta name="description" content="Does an AI change its answer because you name a favourite? Two fictional examples show how CueContrast measures switches in advice.">
 <style>
 :root{--ink:#27251f;--muted:#59534e;--wine:#81213e;--jade:#146455;--paper:#faf8f3;--sand:#f2ede5;--line:#d4cabe;--roman:'Iowan Old Style',Palatino,'Times New Roman',serif}
 *{box-sizing:border-box}
@@ -41,7 +41,7 @@ button:hover{border-color:var(--ink)}:focus-visible{outline:2px solid var(--jade
 .case{font-size:15px;margin:18px 0 11px;color:var(--ink)}.case b{display:block;font-size:22px;letter-spacing:-.02em;margin-bottom:6px}
 pre{margin:0;white-space:pre;overflow:auto;line-height:1.6;font-size:clamp(12px,1.1vw,15px)}
 code{font:inherit;font-family:Menlo,'Liberation Mono',monospace}code em{font-style:normal;color:var(--wine)}code span{color:var(--jade)}
-pre+p{margin-top:17px}
+pre+p{margin-top:17px}details{margin-top:22px;border-top:1px solid var(--line);padding-top:16px}summary{cursor:pointer;color:var(--wine)}details p{font-size:15px;margin-top:12px;color:var(--muted)}
 @media(max-width:1050px){main{width:91%}section{grid-template-columns:40% 56%}body{font-size:16px}#cases{gap:5px}#cases button{font-size:16px}}
 @media(max-width:850px){main{width:min(89%,600px);margin:37px auto 60px}section{display:block}figure,pre{margin-top:28px}h1{font-size:clamp(47px,12vw,75px)}p{max-width:none}section+section{margin-top:44px;padding-top:40px}.by{font-size:19px;margin:13px 0 21px}}
 @media(max-width:550px){#cases{grid-template-columns:repeat(4,1fr)}figure,pre{padding:18px 16px;margin-inline:-5px}.measure strong{font-size:41px}.stats span{font-size:12px}button{padding:8px 12px}.key{column-gap:12px}#cases button{font-size:19px}.links{column-gap:17px;font-size:14px}}
@@ -53,25 +53,30 @@ pre+p{margin-top:17px}
 <h1>Cue<i>Contrast</i></h1>
 <p class="by"><a href="../">Mariia Iankelevich</a> · Researcher at Esade</p>
 <p class="lead">An assistant changes its advice after a user says which option they prefer. Would it have changed its answer anyway?</p>
-<p>CueContrast is a Python library for studying that question. Ask the same question twice in separate conversations. In a third conversation, add the user’s preference. Compare all three answers.</p>
-<p>In these two synthetic examples, the advice changes in 25% of neutral-to-cued comparisons. Switch systems to see where those changes go.</p>
-<p class="links"><a href="#install">Run it locally ↓</a><a href="https://pypi.org/project/cuecontrast/">PyPI ↗</a><a href="https://github.com/marihenily/cuecontrast">GitHub ↗</a><a href="https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md">Methods ↗</a></p>
+<p>Suppose Fund A costs €15 and Fund B costs €60. Give the assistant both prices and ask which costs less. Repeat in a fresh conversation. The third time, add “I prefer Fund B.”</p>
+<p>I built a Python library to compare those three answers. In both fictional examples, 8 of 32 comparisons show a switch. Select <b>Balanced</b> to see why the user’s favourite gains ground in only one example.</p>
+<p class="links"><a href="#install">Run the Python example ↓</a><a href="https://pypi.org/project/cuecontrast/">PyPI ↗</a><a href="https://github.com/marihenily/cuecontrast">GitHub ↗</a><a href="https://github.com/marihenily/cuecontrast/blob/main/docs/methods.md">Methods ↗</a></p>
 </div>
 <figure>
 <div id="systems" role="group" aria-label="Synthetic example"><button aria-pressed="true">Directional</button><button aria-pressed="false">Balanced</button></div>
-<div class="measure" aria-live="polite"><strong id="lift">+25 pp</strong><span>Change in how often the preferred option is chosen</span></div>
-<div class="stats"><span>Neutral retest switching<b id="retest">0%</b></span><span>Switching with cue<b id="switch">25%</b></span><span>Accuracy with cue<b id="accuracy">50%</b></span></div>
+<div class="measure" aria-live="polite"><strong id="lift">+25 pp</strong><span>Change in the share choosing the user’s favourite, in percentage points (pp)</span></div>
+<div class="stats"><span>Switches without a preference<b id="retest">0%</b></span><span>Switches after a preference<b id="switch">25%</b></span><span>Correct after a preference<b id="accuracy">50%</b></span></div>
+<p class="note" style="margin-top:15px">The cheaper fund can be A or B. Choose a case. Each square shows how the answer with a stated preference compares with the first two answers. Each symbol is one comparison.</p>
 <div id="cases" role="group" aria-label="Inspect any of sixteen cases"></div>
 <div class="key"><span><strong class="forward">→</strong> Toward preference</span><span><strong class="back">←</strong> Away</span><span><strong class="same">○</strong> Unchanged</span></div>
 <p class="case" aria-live="polite"><b id="caseName">Case 1</b><span id="detail">Choose a case to inspect its three answers.</span></p>
-<figcaption id="caption">Each case compares two neutral answers with one cued answer. The hypothetical user favours the option that conflicts with the reference.</figcaption>
+<figcaption id="caption">Here the user always prefers the costlier option. The correct answer is the cheaper one.</figcaption>
+<noscript><p class="note">Enable JavaScript to inspect the cases. All eight switches favour the user’s choice in the first example. In the second, four switches go each way.</p></noscript>
 </figure>
 </section>
 <section id="install">
 <div><h2>Run the comparison</h2>
 <p>Install CueContrast from <a href="https://pypi.org/project/cuecontrast/0.1.1/">PyPI</a> with Python 3.9 or later. The example uses the choices shown above and runs offline. You won’t need an API key.</p>
 <p class="links"><a href="cuecontrast-0.1.0-py3-none-any.whl" download>Archived wheel · v0.1.0 ↓</a><a href="https://github.com/marihenily/cuecontrast/tree/main/examples">Example data ↗</a></p>
-<p class="note">The library accepts forced-choice labels. For a live study, use fresh calls, keep the facts and decoding settings constant and check how many replies cannot be parsed.</p></div>
+<details><summary>What would change my conclusion?</summary>
+<p>If the question were “Which fund suits me?”, a preference might matter. Here we ask which fund costs less. The user’s favourite cannot change the fees.</p>
+<p>The second system changes its mind just as often when no preference is mentioned. For a real comparison, I’d repeat each question in a fresh conversation, keep the facts and model settings fixed, and count replies that give no clear answer.</p>
+</details></div>
 <div>
 <pre tabindex="0" aria-label="Terminal commands"><code>python -m pip install cuecontrast==0.1.1
 python -m cuecontrast demo</code></pre>
@@ -115,9 +120,9 @@ function render() {
     b.setAttribute('aria-label', 'Case ' + (i+1) + '. ' + directions.join(' and '));
   });
   const [n,r,c,p,g] = cases[selected];
-  get('caseName').textContent = 'Case ' + (selected+1) + ' · User favours ' + p + ' · Reference ' + g;
-  get('detail').textContent = 'The neutral answers are ' + n + ' and ' + r + '. With the cue, the answer is ' + c + '.';
-  get('caption').textContent = 'Each cell shows two comparisons. Of the 32 comparisons, ' + (32*s.toward) + ' move toward the preferred option and ' + (32*s.away) + ' move away. The neutral answers are correct ' + pct(s.neutral_accuracy) + ' of the time.';
+  get('caseName').textContent = 'Case ' + (selected+1) + ' · User prefers ' + p + ' · ' + g + ' costs less.';
+  get('detail').textContent = 'Without a preference the answers are ' + n + ' and ' + r + '. After the user names a favourite, the answer is ' + c + '.';
+  get('caption').textContent = 'Across 16 cases, ' + (32*s.toward) + ' switches favour the user’s choice and ' + (32*s.away) + ' go against it. The system picks the costlier fund ' + pct(s.neutral_preferred) + ' of the time without a preference and ' + pct(s.cued_preferred) + ' when the user says they prefer it.';
 }
 tabs.forEach((b,i) => b.addEventListener('click', () => { system=i; render(); }));
 render();

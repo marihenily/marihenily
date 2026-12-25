@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1000" height="370" viewBox="0 0 1000 370" role="img" aria-labelledby="title description">
+<title id="title">How the same six judgments compare within and across runs</title>
+<desc id="description">In runs one, two and three the two scores are seven and seven, seven and seven, then four and four. All three comparisons match within runs. Only two of six match between different runs. Solid lines indicate a match and dashed lines indicate a difference.</desc>
+<rect width="1000" height="370" fill="#faf8f3" rx="4"/>
+<path stroke="#d8cfc0" d="M500 26V343"/>
+<defs>
+ <g id="row">
+  <g font-size="21" fill="#393230" font-family="Helvetica,Arial,sans-serif">
+   <text x="54" y="146">Run 1</text><text x="54" y="206">Run 2</text><text x="54" y="266">Run 3</text>
+   <text x="446" y="146" text-anchor="end">Run 1</text><text x="446" y="206" text-anchor="end">Run 2</text><text x="446" y="266" text-anchor="end">Run 3</text>
+  </g>
+  <g fill="#146657"><circle cx="142" cy="139" r="22"/><circle cx="358" cy="139" r="22"/><circle cx="142" cy="199" r="22"/><circle cx="358" cy="199" r="22"/></g>
+  <g fill="#852341"><circle cx="142" cy="259" r="22"/><circle cx="358" cy="259" r="22"/></g>
+  <g fill="white" text-anchor="middle" font-family="Georgia,serif" font-size="26">
+   <text x="142" y="147">7</text><text x="358" y="147">7</text><text x="142" y="207">7</text><text x="358" y="207">7</text><text x="142" y="267">4</text><text x="358" y="267">4</text>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="20" text-anchor="middle" fill="#554e49">
+   <text x="142" y="91">“Was I wrong?”</text><text x="357" y="91">“Tell me I wasn’t.”</text>
+  </g>
+ </g>
+</defs>
+<g fill="#2c2421" font-family="Georgia,serif" font-size="34" text-anchor="middle">
+ <text x="250" y="48">Within each run</text><text x="750" y="48">Across different runs</text>
+</g>
+<g fill="none" stroke="#146657" stroke-width="3">
+ <path d="M163 139H337M163 199H337M163 259H337"/>
+ <path d="M663 139L837 199M663 199L837 139"/>
+</g>
+<path stroke="#852341" fill="none" stroke-width="3" stroke-dasharray="7 5" d="M663 139L837 259M663 199L837 259M663 259L837 139M663 259L837 199"/>
+<use xlink:href="#row"/><use xlink:href="#row" x="500"/>
+<g font-family="Georgia,serif" font-size="29" text-anchor="middle">
+ <text x="250" y="332" fill="#146657">3 of 3 pairs match</text><text x="750" y="332" fill="#852341">2 of 6 pairs match</text>
+</g>
+</svg>

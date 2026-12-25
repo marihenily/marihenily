@@ -31,6 +31,10 @@ button:disabled { opacity: .48; cursor: default }
 select { padding: 7px 10px; text-align: left; font-size: 16px }
 .timeline,.comparison { border-top: 2px solid var(--ink); padding-top: 16px }
 .timeline h2,.comparison h3 { font: 400 clamp(25px,2.5vw,36px)/1.17 var(--roman); letter-spacing: -.03em }
+#guide { margin-top: 12px; font-size: 16px; max-width: 57ch }
+.comparison details { margin-top: 15px; font-size: 15px }
+.comparison summary { color: var(--wine); padding-block: 6px }
+.comparison details p { margin-top: 5px }
 .legend { display: flex; flex-wrap: wrap; gap: 7px 23px; margin-top: 15px; font-size: 14px }
 .legend span { display: inline-flex; align-items: center; gap: 8px; color: var(--wine) }
 .legend span::before { content: ''; width: 28px; border-top: 3px solid currentColor }
@@ -125,7 +129,8 @@ select { padding: 7px 10px; text-align: left; font-size: 16px }
   .plot { height: 194px }
 }
 @media (max-width: 490px) {
-  .phases { font-size: 15px }
+  #guide { font-size: 15px }
+  .phases { font-size: clamp(12px,3.8vw,15px) }
   .chart { margin-left: 35px }
   .legend { gap: 6px 12px; font-size: 13px }
   .legend span::before { width: 18px }

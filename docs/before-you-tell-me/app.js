@@ -4,7 +4,9 @@
   const task = document.getElementById("task");
   const slip = document.getElementById("slip");
   const euros = n => "€" + (n / 100).toFixed(2);
-  const pp = n => n === 0 ? "0 pp" : (n < 0 ? "−" : "+") + Math.abs(n) + " pp";
+  const forecastChange = n => n === 0 ? "no change" :
+    (n < 0 ? "a fall of " : "a rise of ") + Math.abs(n) +
+    (Math.abs(n) === 1 ? " percentage point" : " percentage points");
   const pct = bp => (bp / 100).toFixed(2) + "%";
   const price = (x) => x ? euros(x) : "Free";
   const fund = key => "Fund " + key;
@@ -72,7 +74,7 @@
       `<p class="intro">You chose ${fund(answers.first)}. Imagine the adviser facing this exact decision 100 times. How often do you think it would recommend the cheaper fund in each situation?</p>
       <div class="forecasts">${field("forecastShown","It sees your choice before advising")}
       ${field("forecastHidden","It only sees your choice afterwards")}</div>
-      <p class="fine">Enter two independent estimates from 0 to 100. They don’t have to add up to 100.</p>${next("See the offer",true)}`);
+      <p class="fine">Enter a whole number from 0 to 100 for each situation. The two numbers don’t have to add up to 100.</p>${next("See the offer",true)}`);
   }
 
   function offer() {
@@ -82,7 +84,7 @@
         <button type="button" data-action="show"><span><b>Before the advice</b><small>Include my first choice now</small></span><strong>Free</strong></button>
         <button type="button" data-action="hide"><span><b>After the advice</b><small>Keep my first choice sealed</small></span><strong>${price(s.price)}</strong></button>
       </div>
-      <p class="fine">${s.price ? `If you delay disclosure, ${euros(s.price)} comes out of your €1.50 balance even if you ignore the advice.` : "In this round, delaying disclosure is free."} Your final decision still earns €3 if correct.</p>`);
+      <p class="fine">${s.price ? `If you wait, ${euros(s.price)} comes out of your €1.50 balance even if you ignore the advice.` : "In this round, waiting is free."} Your final decision still earns €3 if correct.</p>`);
   }
 
   function advice() {
@@ -97,16 +99,18 @@
 
   function outcome() {
     const r = model.finish(s,answers);
-    const net = r.paid ? `less ${euros(r.paid)} to delay disclosure` : "with no disclosure fee";
+    const net = r.paid
+      ?  `You paid ${euros(r.paid)} to keep your first choice private until after the advice.`
+      : "You paid no fee.";
     const comparison = r.hidden === r.visible ? `This time, the recommendation would have been the same either way.` : `The two recommendations differ. We can’t tell how you would have responded to the other one.`;
     const word = r.ruleGap < 0 ? "fell" : "rose";
     const num = Math.abs(r.ruleGap);
     display(heading(5,`${fund(s.best)} cost ${euros(Math.abs(s.A.cost - s.B.cost))} less`) +
       `<p class="result">You ${answers.first === answers.final ? "stayed with" : "switched to"} ${fund(answers.final)}. Your balance is <strong>${euros(r.balance)}</strong>.</p>
-      <p class="details">You started with €1.50 and earned a bonus of ${euros(r.earned)}, ${net}. The fund charges are separate from this score.</p>
+      <p class="details">You started with €1.50 and earned a bonus of ${euros(r.earned)}. ${net} The fund charges are separate from this score.</p>
       ${fees(true)}
       <h3 class="detail-title">Would the advice have changed?</h3>
-      <p class="details">${comparison} Both versions use the same draw.</p>
+      <p class="details">${comparison} I kept the same random draw and changed only when the adviser saw your answer.</p>
       <table aria-label="Advice and expected accuracy by time of disclosure">
         <thead><tr><th scope="col">Choice shown</th><th scope="col">Before</th><th scope="col">After</th></tr></thead>
         <tbody>
@@ -116,9 +120,9 @@
         </tbody>
       </table>
       <p class="fine">* The advice you received. Accuracy is calculated across all ten possible draws for your first choice.</p>
-      <p class="details">You expected a change of ${pp(r.expectedGap)} in accuracy from delaying disclosure. Under the rule, accuracy ${word} by <strong>${num} percentage points</strong>. The adviser sometimes copies your first choice, which was ${answers.first === s.best ? "correct" : "incorrect"}.</p>
+      <p class="details">When the adviser had to answer first, you expected ${forecastChange(r.expectedGap)} in its accuracy. Under the rule, accuracy ${word} by <strong>${num} percentage points</strong>. The adviser sometimes copies your first choice, which was ${answers.first === s.best ? "correct" : "incorrect"}.</p>
       <details><summary>What would cover the fee?</summary>
-        <p>With a €3 bonus, a fee of ${euros(s.price)} breaks even if delaying disclosure raises your chance of a correct final answer by ${(s.price/3).toFixed(1)} percentage points. The change in the adviser’s accuracy alone cannot tell you that.</p>
+        <p>${s.price ? `To cover the ${euros(s.price)} fee with a €3 bonus, waiting would need to raise your chance of choosing correctly by ${(s.price/3).toFixed(1)} percentage points.` : "Waiting is free in this round."} The adviser’s accuracy alone cannot tell us whether you would make a better choice.</p>
       </details>
       <div class="actions"><button class="cta" type="button" data-action="replay">Try another offer</button>
       <button class="link" type="button" data-action="save">Download this round (CSV)</button></div>
@@ -195,10 +199,10 @@
         break;
     }
   });
-  function revealPriceFigure() {
-    if (location.hash === "#prices") document.getElementById("prices").open = true;
+  function revealSection() {
+    if (["#prices", "#example"].includes(location.hash)) document.getElementById(location.hash.slice(1)).open = true;
   }
   choice();
-  revealPriceFigure();
-  window.addEventListener("hashchange", revealPriceFigure);
+  revealSection();
+  window.addEventListener("hashchange", revealSection);
 })();

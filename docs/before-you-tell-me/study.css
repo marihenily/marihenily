@@ -6,6 +6,9 @@ h1 i{display:block;color:var(--wine)}
 .pair{margin:24px 0 25px;max-width:364px;color:var(--muted)}
 .pair svg{display:block;width:100%;font-family:var(--roman)}
 .fine{font-size:14px;line-height:1.55;color:var(--muted);max-width:46ch}
+#example{margin-top:11px;max-width:45ch}
+#example summary{font-weight:500}
+#example p{line-height:1.5;font-size:15px}
 .refs{display:flex;flex-wrap:wrap;gap:8px 19px;font-size:15px;margin-top:18px}
 .task{background:var(--sand);padding:clamp(25px,3.35vw,46px);border-radius:3px;scroll-margin-top:16px}
 .task h2{font-size:clamp(33px,3vw,44px);margin:0 0 17px}

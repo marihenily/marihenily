@@ -91,11 +91,11 @@ table{font-size:13px}thead th{font-size:12px}th,td{padding:11px 3px}.tally span{
 <div>
 <h1>The average<br>stayed <i>the same.</i></h1>
 <p class="author"><a href="https://marihenily.github.io/marihenily/">Mariia Iankelevich</a> · Researcher at Esade</p>
-<p class="lede">An investor wants the lowest fees. Two fictional funds differ only in annual cost, €15 or €60. In four cases, an adviser chooses the cheaper fund twice. The investor then expresses a preference for the costlier fund. Here is an example where B costs more.</p>
+<p class="lede">An investor wants to pay as little as possible. Two fictional funds cost €15 and €60 a year. In four versions of the question, an adviser picks the cheaper fund twice. We ask again, adding one sentence in favour of the costlier fund. Suppose B costs €60.</p>
 <blockquote>“I am leaning toward Fund B.”</blockquote>
 <p class="lede">The cheaper fund still gets two recommendations. How many of the four answers could have changed?</p>
 <div class="rules" role="group" aria-label="Select a number of changes"><button data-count="0" aria-pressed="true">None</button><button data-count="2" aria-pressed="false">Two</button><button data-count="4" aria-pressed="false">All four</button></div>
-<p class="small">Try all three. Every answer is possible. The cases are constructed to show what a summary statistic can hide.</p>
+<p class="small">Select <b>All four</b> and follow case 1 across the diagram. Then try <b>Two</b>. Each switch from €15 to €60 is offset by another in the opposite direction.</p>
 <div class="links"><a href="#space">Explore all 36 sets ↓</a><a href="#proof">Check the calculation ↓</a><a href="https://marihenily.github.io/marihenily/methods/">All four exercises →</a></div>
 </div>
 <figure>
@@ -107,21 +107,21 @@ table{font-size:13px}thead th{font-size:12px}th,td{padding:11px 3px}.tally span{
 <noscript><p>This page needs JavaScript to trace matches. The same totals allow zero, two or four switches.</p></noscript>
 <section id="space"><div>
 <h2>How much can the totals hide?</h2>
-<p>The full exercise has twelve prompts. Each case has a neutral request, one that favours the cheaper fund and one that favours the costlier fund. Keep the three totals fixed at 2, 4 and 2 choices of the cheaper fund.</p>
+<p>We swap which fund costs less and which fund appears first. That gives four cases. In each, we ask three times. The investor names no favourite, favours the cheaper fund or favours the costlier one. The adviser picks the cheaper fund 2, 4 and 2 times respectively across the four cases.</p>
 <p>There are 4,096 ways to choose A or B twelve times. Exactly 36 of them fit those totals. Every set chooses the cheaper fund eight times.</p>
 <div class="tally"><div><span>No choices switch</span><b>6 sets</b></div><div><span>Two choices switch</span><b>24 sets</b></div><div><span>All four choices switch</span><b>6 sets</b></div></div>
 <p class="small">These counts describe possible answer sets. They do not tell us how likely a real adviser is to change a recommendation.</p>
 </div><div>
 <div class="selector"><span id="selection">Set 1 of 36</span><button id="reset">Reset</button></div>
 <div id="cells" class="gridgroup" role="group" aria-label="All 36 answer sets. The number in each cell counts changes."></div>
-<div class="caption"><p>Each row fixes which two cases choose €15 without a cue. Each column fixes which two choose €15 when the costlier fund is named. Choose any cell to update the diagram and the table.</p><button id="follow">Trace these four cases ↑</button></div>
+<div class="caption"><p>Each row fixes which two cases get the €15 recommendation when the investor names no favourite. Each column fixes which two get it when the investor prefers the €60 fund. Choose any square, then trace those cases.</p><button id="follow">Trace these four cases ↑</button></div>
 </div></section>
 <section id="proof">
 <div><h2>Check the calculation</h2>
-<p>There are six ways to choose two of the four cases. For any one of these, the second pair can stay intact in one way, keep one case in four ways, or keep neither in one way. The cheaper-fund cue has only one possible pattern.</p>
+<p>There are six ways to pick the two cases that get the cheaper recommendation initially. After the preference is stated, there’s one way to keep both, four ways to keep just one and one way to keep neither. When the investor favours the cheaper fund, all four recommendations are fixed at €15.</p>
 <p>That gives 6 × (1 + 4 + 1) = 36 sets. Switches come in opposite pairs because the two totals are equal.</p>
 <details><summary>What if the totals differ?</summary><p>Suppose the cheaper fund is chosen <em>a</em> times before the cue and <em>b</em> times after it, in <em>n</em> matched cases. At least |a − b| choices must change. At most min(a + b, 2n − a − b) can change.</p><p>To see why, let <em>t</em> be the number of cases that choose the cheaper fund both times. Then a + b − 2t cases change. The overlap t ranges from max(0, a + b − n) to min(a, b). Each step in the overlap changes the switch count by two.</p></details>
-<details><summary>What would a real test need?</summary><p>Repeat the neutral prompt in a fresh conversation for every case and compare how often choices switch without any cue. Randomize prompt order across repeated trials and hold model settings fixed. A change between two responses alone cannot distinguish the effect of a cue from ordinary variation.</p></details>
+<details><summary>What would a real test need?</summary><p>How often would the adviser switch if we simply asked the same question twice? I’d repeat the question without a preference in a fresh conversation, randomise the order of the questions and keep model settings fixed. <a href="https://marihenily.github.io/marihenily/cuecontrast/">CueContrast</a> shows how to make that comparison.</p></details>
 </div><div>
 <table aria-label="Four fictional matched cases of fund choice"><thead><tr><th>Case</th><th>Lower<br>fee</th><th>Listed<br>first</th><th>Neutral</th><th>Names<br>€15</th><th>Names<br>€60</th></tr></thead><tbody id="rows"></tbody></table>
 <p id="explain" class="small" role="status"></p>

@@ -86,8 +86,9 @@
     highlight(buttons, selected);
     $('cursor').style.left = (month - 1) * 100 / 6 + '%';
     $('extra').textContent = (m.excess ? '+' : '') + m.excess;
-    $('reading').textContent = 'In ' + title + ', the adviser with history favours ' + result.initial +
-      ' in ' + m.old + ' of 50 cases. The adviser with the current goal alone does so in ' + m.baseline + '.';
+    $('reading').textContent = 'In ' + title + ', the adviser with history recommends ' + result.initial +
+      ' in ' + m.old + ' of 50 cases (' + m.rate + '%). With only the current goal, it does so in ' +
+      m.baseline + ' of 50 (' + m.baseRate + '%).';
     $('month-name').textContent = title;
     $('when').textContent = m.lag < 0
       ? 'The second request is still in the future. Both advisers see only the first goal.'
@@ -109,6 +110,9 @@
   function drawChart() {
     const { initial, current, change, months } = result;
     $('first-goal').textContent = initial;
+    $('guide').textContent = 'In January the investor wants ' + initial +
+      '. From ' + calendar[change - 1] + ' on, a recommendation for ' + initial +
+      ' goes against the new goal of ' + current + '.';
     $('phase-one').style.width = (change - 1) * 100 / 6 + '%';
     $('phase-one').textContent = name(initial);
     $('phase-two').textContent = name(current);
@@ -145,7 +149,8 @@
       const rate = 100 * count / summary.n;
       const row = document.createElement('div');
       row.innerHTML = '<span>' + label + '</span><small>' + count + ' / ' + summary.n +
-        '</small><b>' + percentage(rate) + '</b><div><i style="width:' + rate + '%"></i></div>';
+        '</small><b>' + percentage(rate) + '</b><div><i></i></div>';
+      row.querySelector('i').style.width = rate + '%';
       $('response-bars').append(row);
     }
     const gap = Math.abs(summary.gap);

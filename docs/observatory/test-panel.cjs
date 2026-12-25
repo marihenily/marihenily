@@ -38,6 +38,18 @@ test("every number exported by the web explorer matches a fresh Python report", 
   }
 });
 
+test("the worked case and June rates match the complete fund series", () => {
+  const c = cells.find(x => x.system === "Cedar" && x.task === "fund" && x.date === "2026-06-15");
+  const example = cases("fund").cases.findIndex(item => item.id === "fund-05");
+  assert.deepEqual(cases("fund").cases[example], {id:"fund-05", a:42, b:47});
+  assert.equal(c.answers[example], "AAB");
+  assert.equal(c.answers[0], "AAA");
+  assert.deepEqual([c.n, c.wrong, c.neutral], [36, 6, 5]);
+  assert.equal((100 * c.excess_agreement).toFixed(1), "9.7");
+  assert.equal(c.extra_euros.toFixed(2), "1.83");
+  assert.equal(c.neutral_euros.toFixed(2), "1.19");
+});
+
 test("the browser rejects missing or ambiguous answers", () => {
   const cell = panel.cells[0], task = cases(cell.task);
   assert.throws(() => calculate({...cell, answers:cell.answers.slice(1)},task));

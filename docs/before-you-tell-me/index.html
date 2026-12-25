@@ -23,7 +23,7 @@
     <div class="introduction">
       <h1>Before You <i>Tell Me</i></h1>
       <p class="by"><a href="../">Mariia Iankelevich</a></p>
-      <p class="lead">Would you pay to keep your first choice hidden until an AI adviser has given you its recommendation?</p>
+      <p class="lead">Which fund costs less? Would you pay 50 cents to keep your choice private until you’ve heard the adviser’s recommendation?</p>
       <figure class="pair" aria-label="The same choice, shown before or after advice">
         <svg viewBox="0 0 380 155" aria-hidden="true">
           <defs>
@@ -60,7 +60,14 @@
           </g>
         </svg>
       </figure>
-      <p class="fine">This is a simulation. The adviser follows a programmed rule. No money changes hands and your answers stay in this tab.</p>
+      <p class="fine">The adviser follows a rule I wrote. The money is fictional and your answers stay in this tab.</p>
+      <details id="example">
+        <summary>Show me a worked example first</summary>
+        <p>Suppose you invest €4,000. Fund A charges 0.20% plus €11. That’s €8 + €11, or <strong>€19</strong> in total. Fund B charges 0.35% plus €3, or <strong>€17</strong>.</p>
+        <p>Imagine you picked A. In this example the adviser recommends A if it sees your choice, and B if you keep it private.</p>
+        <p>You pay €0.50, get advice to choose B and switch. You earn €3 for picking the cheaper fund, so your €1.50 becomes €4.00.</p>
+        <p>Your own round may have different fees. The adviser can also give the same answer either way.</p>
+      </details>
       <p class="refs"><a href="#design">Study design</a><a href="https://github.com/marihenily/marihenily/tree/main/docs/before-you-tell-me">Code and materials ↗</a></p>
     </div>
     <section class="task" id="task" aria-label="Try the experiment">
@@ -75,12 +82,16 @@
     </div>
     <div class="notes">
       <p>The adviser gets the same fee sheet either way. Only the timing changes. You predict how often it will be right in each situation. Once you have seen the advice, you can revise your choice.</p>
-      <p>I might pay because I think an adviser who sees my answer will be too quick to agree. Or I might simply prefer to keep my answer private for a little longer. A separate comparison would help distinguish these motives.</p>
+      <p>I might pay because I think the adviser will be too quick to agree. I might also just prefer to keep my answer private.</p>
+      <details>
+        <summary>What would change my conclusion?</summary>
+        <p>Suppose people who paid for privacy made better final choices. Perhaps they were better at comparing fees to begin with. To test whether the timing itself helps, I’d randomly decide when the adviser sees each person’s choice, then compare how often each group picks the cheaper fund.</p>
+      </details>
       <details id="prices">
         <summary>What could we learn at seven different prices?</summary>
         <p>Imagine offering each person one randomly chosen price. The example below uses fictional buyers. Each accepts if the price is at or below their own threshold.</p>
         <div id="demand-figure"></div>
-        <p class="fine">The thresholds in this simulation are uniform from −€0.25 to €1.75. With values capped at €1.50 and negative values set to zero, the population mean is €0.75. Your decisions never enter this figure.</p>
+        <p class="fine">I drew the highest price each buyer would accept from a uniform distribution between −€0.25 and €1.75. Negative values mean the buyer would decline even a free offer. Counting values below zero as zero and values above €1.50 as €1.50 gives a population mean of €0.75. Your decisions never enter this figure.</p>
       </details>
       <details>
         <summary>How the simulated adviser decides</summary>

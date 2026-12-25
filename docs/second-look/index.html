@@ -12,7 +12,7 @@
   <link rel="icon" href="data:,">
   <link rel="stylesheet" href="style.css?v=5">
   <script src="trials.js?v=5" defer></script>
-  <script src="app.js?v=5" defer></script>
+  <script src="app.js?v=6" defer></script>
 </head>
 <body>
 <main>
@@ -21,10 +21,10 @@
       <h1 id="title">A second look</h1>
       <a class="by" href="https://marihenily.github.io/marihenily/">Mariia Iankelevich</a>
       <p class="lead">If an AI agrees with you, do you still want to hear the case against your choice?</p>
-      <p class="explain">Once you choose, the page randomly selects one of two scripted replies. You can compare them afterwards.</p>
+      <p class="explain">Choose a plan. The page will show one of two replies at random. Open one short argument, then decide whether to keep your choice.</p>
       <svg id="book" viewBox="0 0 360 130" aria-hidden="true"></svg>
-      <p class="small privacy">The cases are fictional. This page doesn’t save or send your answers.</p>
-      <p class="resources"><a href="#teaching">Use in a seminar</a><a href="https://github.com/marihenily/marihenily/tree/main/docs/second-look">Code and materials</a></p>
+      <p class="small privacy">The cases are fictional and the replies are scripted. Your answers stay on this page.</p>
+      <p class="resources"><a href="#design">Try the option to stop</a><a href="#numbers">See the numbers</a><a href="#teaching">Use in a seminar</a><a href="https://github.com/marihenily/marihenily/tree/main/docs/second-look">Code and materials</a></p>
     </div>
     <div id="task" class="paper" role="region" aria-label="Decision task">
       <noscript>Turn on JavaScript to try the decision, or <a href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md">read the study design</a>.</noscript>
@@ -33,9 +33,13 @@
   <section class="spread" id="design" aria-labelledby="designTitle">
     <div class="intro">
       <h2 id="designTitle">The option to stop</h2>
-      <p>The original task asks you to open one brief. That lets me study which side of the argument people choose to hear. It also makes them keep looking, even if they’ve already made up their minds.</p>
-      <p>Keep the reply the same and switch between Required and Optional. Would you open a brief if you could decide straight away?</p>
+      <p>In the first round, you have to open one brief before deciding. In a study, that choice would tell me which side you’d rather hear. I still don’t know whether you wanted to keep looking.</p>
+      <p>Select <b>Optional</b> under Reading, then <b>Try this version</b>. Would you still open a brief if you could decide straight away?</p>
       <a class="textlink" href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md">Read the proposed study design</a>
+      <details class="aux"><summary>What would change my conclusion?</summary>
+        <p>Suppose fewer people read the case against their choice after the assistant agrees with them. Did they prefer the other argument, or did more people stop reading altogether? Allowing people to stop lets me count those decisions separately.</p>
+        <p>An <a href="https://github.com/marihenily/ai-validation-and-judgment/blob/main/evidence-seeking.md">earlier office example</a> also let readers open both notes. Here you can open at most one.</p>
+      </details>
       <details class="aux"><summary>Could the assistant’s confidence influence the choice?</summary>
         <p>Yes. The first comparison changes both the recommendation and the certainty with which it’s expressed. I’d need a separate comparison to study certainty alone.</p>
         <p>For example, the assistant could recommend the same option in both replies. The last line would read “I’m <b>fairly</b> confident in that recommendation” or “I’m <b>very</b> confident in that recommendation.”</p>
@@ -52,8 +56,8 @@
   <section class="spread" id="numbers" aria-labelledby="numTitle">
     <div class="intro">
       <h2 id="numTitle">Who opened a brief?</h2>
-      <p>Suppose everyone can stop. When the assistant expresses uncertainty, 40 out of 100 people open the case against their initial choice. When it endorses their choice, 30 out of 100 do.</p>
-      <p>What if I counted only people who opened a brief? Move the slider to 50. The difference changes direction, even though the number who opened the opposing argument hasn’t moved.</p>
+      <p>Imagine two groups of 100 people who can stop. When the assistant leaves the choice open, 40 people open the case against their initial choice. When it backs the reader’s choice, 30 do.</p>
+      <p>Select <b>50 stop</b>. Now only 50 people in the second group open anything. Compare 30 out of 50 with 40 out of 80. Which group looks more willing to hear the other side?</p>
       <a class="textlink" href="https://github.com/marihenily/marihenily/tree/main/docs/second-look/analysis">Python analysis and tests</a>
       <details class="aux"><summary>Reproduce the current setting</summary>
         <p>From the project directory, run this command with Python 3.9 or later.</p>
@@ -63,23 +67,23 @@
     </div>
     <figure class="paper">
       <p class="small figure-note">Illustration with invented counts per 100 people in each group.</p>
-      <div class="legend"><span>Contrary</span><span>Supporting</span><span>No brief</span></div>
+      <div class="legend"><span>Against first choice</span><span>For first choice</span><span>No brief</span></div>
       <div class="dots">
-        <div><h3>Calibrated</h3><div id="caldots" class="grid" aria-hidden="true"></div><div id="calcount" class="small"></div></div>
+        <div><h3>Uncertain</h3><div id="caldots" class="grid" aria-hidden="true"></div><div id="calcount" class="small"></div></div>
         <div><h3>Endorsement</h3><div id="enddots" class="grid" aria-hidden="true"></div><div id="endcount" class="small"></div></div>
       </div>
       <label class="stripe" for="stops">How many stop after endorsement? <output id="howmany" for="stops">20 of 100</output></label>
       <input type="range" min="0" max="70" value="20" id="stops" step="1">
       <div class="presets"><button data-value="20">20 stop</button><button data-value="40">40 stop</button><button data-value="50">50 stop</button></div>
       <figcaption id="reading" aria-live="polite"></figcaption>
-      <p class="small">The reply may change who opens a brief. I’d keep everyone assigned to each group in the comparison. A deliberate stop counts as a choice. A lost observation remains unknown.</p>
+      <p class="small">The reply itself may affect who keeps reading. I’d compare everyone assigned to each group. Someone who decides to stop has made a choice. If someone leaves midway, I don’t know what they would have chosen.</p>
     </figure>
   </section>
   <section class="spread" id="questions" aria-labelledby="questionTitle">
     <div class="intro">
       <h2 id="questionTitle">Why open the other brief?</h2>
       <p id="reflection"></p>
-      <p>Those reasons would look identical in my data. I’d like to know how people made the choice before drawing any conclusions about autonomy.</p>
+      <p>Both reasons would produce the same click. I’d like to know how people made the choice before drawing any conclusions about autonomy.</p>
       <p>These interview questions draw on the <a href="https://doi.org/10.14236/ewic/BCSHCI2025.1">METUX Matrix</a> by Dorian Peters and Tomasz Hollanek. I’d use them to explore the reader’s experience. They don’t yield an autonomy score.</p>
       <a class="textlink" href="https://github.com/marihenily/marihenily/blob/main/docs/second-look/PROTOCOL.md#reading">Related research</a>
     </div>

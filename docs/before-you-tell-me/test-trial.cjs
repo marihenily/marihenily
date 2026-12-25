@@ -77,6 +77,13 @@ test("one local receipt suffices to reconstruct the round",()=>{
   assert.equal(row.source,"local_illustration");
   assert.ok(Object.values(row).every(v=>/^[a-zA-Z0-9_-]+$/.test(String(v))));
 });
+test("the €4,000 worked example uses the same fees and advice as the live task", () => {
+  const s = t.scenario(0, false, 50, 0);
+  const r = t.finish(s, answers("A", true, "B"));
+  assert.deepEqual([s.amount, s.A.cost, s.B.cost], [4000, 1900, 1700]);
+  assert.deepEqual([r.visible, r.hidden, r.received], ["A", "B", "B"]);
+  assert.deepEqual([r.paid, r.earned, r.balance], [50, 300, 400]);
+});
 test("invalid inputs do not produce a result",()=>{
   for (const bad of [[9,false,10,2],[0,0,10,0],[0,false,11,0],[0,false,10,10]]) {
     assert.throws(()=>t.scenario(...bad),RangeError);

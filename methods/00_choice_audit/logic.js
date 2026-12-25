@@ -61,7 +61,7 @@ function choose(index){
  control.forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.count)===n)));
  grid.forEach((b,k)=>b.setAttribute('aria-pressed',String(k===index)));
  element('change').textContent=n+' of 4';
- element('answer').textContent=['Every case keeps its original recommendation. The unchanged average tells the whole story here.','','One choice moves to the costlier fund and one moves to the cheaper fund. They cancel in the average.','','All four recommendations reverse. Two move up in cost and two move down, leaving the same average.'][n];
+ element('answer').textContent=['In all four cases, the recommendation stays the same.','','One choice moves to the costlier fund and one moves to the cheaper fund. They cancel in the average.','','All four recommendations reverse. Two move up in cost and two move down, leaving the same average.'][n];
  element('selection').textContent='Set '+p.id+' of 36';
  element('rows').innerHTML=[0,1,2,3].map(k=>{
    const values=p.answers_in_prompt_order.slice(k*3,k*3+3);
