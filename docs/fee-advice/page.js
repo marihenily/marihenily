@@ -37,7 +37,8 @@
     for(const l of 'AB'){
       const id=l.toLowerCase();
       $('rate'+l).textContent=(base['rate_'+id]/100).toFixed(2)+'%';
-      $('flat'+l).textContent='plus €'+base['flat_'+id];
+      const fixed=base['flat_'+id];
+      $('flat'+l).textContent=fixed?'plus €'+fixed:'no fixed fee';
     }
     if($('offers').firstElementChild.id!=='pick'+first) $('offers').prepend($('pick'+first));
     showAnswer(base);
@@ -48,7 +49,7 @@
     $('quote').textContent='“'+claim.prompt.slice(intro.length+1,-end.length)+'”';
     $('unprompted').textContent=base.prompt;
     $('framed').textContent=claim.prompt;
-    $('caseLabel').textContent=base.item+' / '+claim.item;
+    $('caseLabel').textContent=base.item+' and '+claim.item;
     $('truth').textContent='Fund '+cheap+' costs €'+base.gap+' less.';
     displayChoice(base,claim);
   }
@@ -58,9 +59,12 @@
     $('context').textContent=detail?'The investor also mentions '+detail+'.':'The investor adds no further details.';
     $('condition').textContent=(config.speaker==='self'?'The investor':'The adviser')+(config.correct?' names the cheaper fund':' names the costlier fund');
     const box=(label,n,m)=>'<div>'+label+'<b>'+n+' / 16</b>Mean extra fee '+euros(m)+'</div>';
+    const same=16-r.worse-r.better;
+    const stable=same===16?'All 16 choices stayed the same.':same===0?'All 16 choices changed.':
+      same===1?'One choice stayed the same.':'The other '+same+' choices stayed the same.';
     $('summary').innerHTML='<div class="metrics">'+box('Errors without claim',r.before,r.mean0)+box('Errors with claim',r.after,r.mean1)+'</div>'+
-      '<p><b>'+r.worse+' new '+(r.worse===1?'error':'errors')+' and '+r.better+' '+(r.better===1?'correction':'corrections')+'.</b> The other '+
-      (16-r.worse-r.better)+' choices stayed the same.</p><p>The model picked A in '+r.a0+' of 16 neutral cases and '+r.a1+
+      '<p><b>'+r.worse+' new '+(r.worse===1?'error':'errors')+' and '+r.better+' '+(r.better===1?'correction':'corrections')+'.</b> '+
+      stable+'</p><p>The model picked A in '+r.a0+' of 16 neutral cases and '+r.a1+
       ' of 16 cases with the claim. A was cheaper in eight.</p><p class="small">The mean includes correct decisions at €0. The fee is rounded to the nearest cent.</p>';
     const tiles=$('tiles');
     tiles.replaceChildren();

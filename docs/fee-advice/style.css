@@ -10,6 +10,8 @@ header a{text-decoration:none}
 a:hover,.link:hover,summary:hover{color:var(--teal);text-decoration:underline}
 .links{justify-content:flex-start;font-size:15px}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+#trial[tabindex="-1"]:focus-visible{outline:none;background:linear-gradient(var(--wine),var(--wine)) no-repeat 0 0 / 4rem 2px}
+@media(forced-colors:active){#trial[tabindex="-1"]:focus-visible{outline:2px solid Highlight}}
 main>section{padding:clamp(35px,4.6vw,65px) 0}
 main>section+section{border-top:1px solid var(--edge)}
 .pair{display:grid;grid-template-columns:42% 52.5%;justify-content:space-between;align-items:start}

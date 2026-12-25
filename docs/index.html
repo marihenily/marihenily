@@ -223,6 +223,16 @@ footer{padding:24px 0 42px;border-top:1px solid var(--ink);font-size:14px}
 button{cursor:pointer;color:inherit;font:inherit}
 button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 #profile:focus,#replies:focus,#advice:focus{outline:none}
+/* A fragment link focuses an entire section for screen readers. */
+#profile :is(header,section)[tabindex="-1"]:focus-visible{
+  outline:none;
+  background-image:linear-gradient(var(--wine),var(--wine));
+  background-repeat:no-repeat;
+  background-size:4rem 2px;
+}
+@media(forced-colors:active){
+  #profile :is(header,section)[tabindex="-1"]:focus-visible{outline:2px solid Highlight;outline-offset:4px}
+}
 #replies{width:min(90%,1080px);margin:clamp(35px,6vw,85px) auto}
 #replies>.text{padding:10px 0}
 #replies .answer{min-height:4.4em;font-size:23px;margin-bottom:16px}
@@ -358,7 +368,7 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 #profile .list{margin-top:35px}
 #profile .methods h3{margin-top:8px}
 #profile .links,#profile .reproRow{row-gap:11px}
-#profile .links a,#profile .reprorow a{line-height:1.45}
+#profile .links a,#profile .reproRow a{line-height:1.45}
 #profile #evaluation{padding-bottom:0}
 #profile #mix{margin-top:36px;border-color:var(--line);padding-top:38px}
 #profile #mix .text>h2{max-width:21ch}
@@ -543,7 +553,7 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <section class="chapter duo" id="finance" aria-labelledby="finTitle">
 <div class="text">
 
-<h2 id="finTitle">Where did the junior share fall more, <em>banks or fintechs?</em></h2>
+<h2 id="finTitle">Did the junior share of software job starts fall more at <em>banks or fintechs?</em></h2>
 <p>For every 100 software jobs people started, how many were junior roles? I followed 2,441 employers in 32 European countries from 2021 to 2025. The junior share fell more at fintechs after ChatGPT’s release.</p>
 <p>A fintech facing tighter financing might cut junior roles across departments. Compare software with other jobs at the same workplaces to see how much of the difference remains.</p>
 <p class="small">A start can be a new hire, an internal move or a profile update. I observe the release date of ChatGPT. I cannot tell when each employer began using AI.</p>
