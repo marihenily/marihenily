@@ -5,31 +5,19 @@ on:
     branches: [main]
     paths:
       - ".github/workflows/advice.yml"
-      - "docs/advice.css"
-      - "docs/index.html"
-      - "docs/mixture.js"
-      - "docs/fee-advice/**"
+      - "docs/**"
+      - "scripts/check_site.py"
       - "scripts/test-*.cjs"
-      - "docs/second-look/**"
       - "examples/**"
       - "methods/**"
-      - "docs/before-you-tell-me/**"
-      - "docs/memory/**"
-      - "docs/observatory/**"
   pull_request:
     paths:
       - ".github/workflows/advice.yml"
-      - "docs/advice.css"
-      - "docs/index.html"
-      - "docs/mixture.js"
-      - "docs/fee-advice/**"
+      - "docs/**"
+      - "scripts/check_site.py"
       - "scripts/test-*.cjs"
-      - "docs/second-look/**"
       - "examples/**"
       - "methods/**"
-      - "docs/before-you-tell-me/**"
-      - "docs/memory/**"
-      - "docs/observatory/**"
   workflow_dispatch:
 
 permissions:
@@ -46,6 +34,14 @@ jobs:
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: "3.12"
+      - name: Check page links, section anchors and inline scripts
+        run: python scripts/check_site.py
+      - name: Check census readings against the printed totals
+        working-directory: docs/church-ledger
+        run: |
+          python -B -m unittest discover -s methods -v
+          python -B methods/score.py
+          git diff --exit-code -- results
       - name: Install the published CueContrast wheel for independent scoring
         run: |
           echo 'cuecontrast==0.1.1 --hash=sha256:0a2cfc3c085e6c8a38e1167f3614930ed7a52d7903361eb24c19847eee652f07' > "$RUNNER_TEMP/requirements.txt"
