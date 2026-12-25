@@ -6,6 +6,13 @@ on:
     paths:
       - ".github/workflows/advice.yml"
       - "docs/advice.css"
+      - "docs/index.html"
+      - "docs/mixture.js"
+      - "docs/fee-advice/**"
+      - "scripts/test-*.cjs"
+      - "docs/second-look/**"
+      - "examples/**"
+      - "methods/**"
       - "docs/before-you-tell-me/**"
       - "docs/memory/**"
       - "docs/observatory/**"
@@ -13,6 +20,13 @@ on:
     paths:
       - ".github/workflows/advice.yml"
       - "docs/advice.css"
+      - "docs/index.html"
+      - "docs/mixture.js"
+      - "docs/fee-advice/**"
+      - "scripts/test-*.cjs"
+      - "docs/second-look/**"
+      - "examples/**"
+      - "methods/**"
       - "docs/before-you-tell-me/**"
       - "docs/memory/**"
       - "docs/observatory/**"
@@ -53,5 +67,13 @@ jobs:
       - name: Check decisions, paired histories and web exports
         run: |
           node --version
-          for script in docs/{before-you-tell-me,memory,observatory}/*.js; do node --check "$script"; done
+          for script in docs/{before-you-tell-me,memory,observatory,second-look,fee-advice}/*.js docs/mixture.js; do node --check "$script"; done
           node --test docs/before-you-tell-me/test-trial.cjs docs/memory/test-engine.cjs docs/observatory/test-panel.cjs
+      - name: Test the fee comparison, verdicts and evidence choices
+        run: node --test scripts/test-*.cjs docs/second-look/test-trials.cjs
+      - name: Check study examples and reproduce the four methods exercises
+        run: |
+          for directory in docs/second-look/analysis examples/when-ai-agrees examples/advice-and-preference; do
+            (cd "$directory" && python -m unittest discover -v)
+          done
+          python methods/verify.py

@@ -20,7 +20,7 @@ em{color:var(--wine)}
 h2{font-size:clamp(35px,4.3vw,53px);line-height:1.1;margin:.25em 0 .45em}
 p{margin:.78em 0}
 p:last-child{margin-bottom:0}
-.label,.folio{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:650;color:var(--wine);margin:0}
+.label,.folio{font-size:15px;font-weight:650;color:var(--wine);margin:0}
 .intro{font:clamp(22px,2.4vw,27px)/1.35 var(--serif);margin-bottom:.5em}
 .sub,.note,figcaption{color:var(--sub)}
 .task,.reader{background:#fffefa;border:1px solid var(--line);padding:clamp(22px,3vw,36px);box-shadow:0 4px 0 var(--sand)}
@@ -107,7 +107,7 @@ header,footer{font-size:14px;padding:18px 0}
 header>a,footer>a:first-child{font-size:17px}
 nav a:not(:last-child){display:none}
 h1{font-size:clamp(44px,12vw,62px)}
-.label,.folio{font-size:11px;letter-spacing:.105em}
+.label,.folio{font-size:14px}
 .reader{padding:17px 11px}
 .task{padding:21px 17px}
 .run{grid-template-columns:1fr auto;gap:8px}
