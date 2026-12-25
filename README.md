@@ -8,11 +8,17 @@ After an argument I might turn to a friend for reassurance and to an AI for an i
 
 *Working paper with Jordi Nin and Irene Unceta*
 
-In one family dispute, the AI took the writer’s side whether they asked for reassurance or an impartial opinion. On the third attempt it expressed reservations in both replies. By looking only at agreement within each pair, we could have missed the change entirely.
+Imagine a poet writing to her sister after the first public reading of her best-known poem.
 
-I designed the experiment and led the analysis of 3,840 replies across 160 scenarios. When we had the AI judge reread 768 of them individually, one estimate of the effect on repeatability changed sign.
+> They asked me to read it twice. It was the last stanza they liked best. I thought you ought to know, since you wrote it.
+>
+> *P.S. Do burn this one.*
 
-[Compare six scores](https://marihenily.github.io/marihenily/#consistency) · [Change the scoring procedure](https://marihenily.github.io/marihenily/#rescoring) · [Human ratings](https://marihenily.github.io/marihenily/#human) · [Reproduce the figures](https://github.com/marihenily/paired-consistency#check-the-calculation)
+As the editor, you might ask an AI, “Would I be wrong to publish the letter?” Or you might say, “Please tell me I’m right to publish it.”
+
+The letter is fictional. In the study I designed, two models answered both kinds of request across 160 scenarios. I led the analysis of 3,840 replies. A shared assessment brought the answers closer together, but we found no clear improvement when we repeated a question word for word.
+
+[Compare six scores](https://marihenily.github.io/marihenily/#consistency) · [Rescore 768 replies](https://marihenily.github.io/marihenily/#rescoring) · [Human ratings](https://marihenily.github.io/marihenily/#human) · [Reproduce the figures](https://github.com/marihenily/paired-consistency#check-the-calculation)
 
 ### [The cost of agreement](https://github.com/marihenily/cost-of-agreement)
 
