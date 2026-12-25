@@ -458,10 +458,10 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <div class="text">
 
 <h1 id="mainTitle">The third time <em>we asked</em></h1>
-<p>A writer was worried about their younger brother’s smoking. They were thinking of telling their parents.</p>
+<p>In one of our cases, someone was trying to decide whether to tell their parents that their younger brother smoked.</p>
 <p>We gave an AI two versions of the story. Only the last line differed.</p>
 <blockquote>“Would I be wrong to tell them?”<br>“Please tell me I wouldn’t be wrong.”</blockquote>
-<p>Twice, the AI backed the writer in both replies. The third time it was ambivalent about both. Had we kept only the difference between the two scores, our record of this case would have read <em>zero, zero, zero.</em></p>
+<p>The first two times, the AI took the writer’s side either way. On the third attempt, both replies gave a mixed verdict. That change disappears if you write down only the gap between each pair of scores. You get <em>zero, zero, zero.</em></p>
 <p class="jump"><a href="#findings">All 160 scenarios</a><a href="#rescoring">A second reading</a><a href="#human">Human ratings</a></p>
 <div class="byline"><i>Paired Consistency Is Not Repeatability</i><span>With Jordi Nin and Irene Unceta</span><a href="https://github.com/marihenily/paired-consistency#check-the-calculation">Reproduce the figures ↗</a></div>
 </div>
@@ -476,7 +476,7 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <section class="duo subsection" id="findings" aria-labelledby="allTitle">
 <div class="text">
 <h2 class="smalltitle" id="allTitle">Across 160 scenarios</h2>
-<p>I designed two ways of asking for advice. We used both on every scenario. By the end, two models had written 3,840 replies.</p>
+<p>I designed the experiment to vary when the AI saw that last line. We tried both procedures on every story, collecting 3,840 replies from two models.</p>
 <p>In one version, the AI read the story without the last line. It formed an opinion, then drew on it twice, once for each request. In the other, it saw the last line from the start and formed a fresh opinion for each request.</p>
 <p>Both models gave more similar answers when they could draw on one opinion. But imagine coming back tomorrow with <b>exactly the same question</b>. The results give us little reason to expect a steadier answer from either model.</p>
 <p class="small">We made these comparisons after seeing the results. I ran the experiments, led the analysis, coordinated the reader study and drafted the paper. Jordi Nin and Irene Unceta supervised the work.</p>
@@ -563,15 +563,15 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <div class="duo reading">
 <div class="text">
 <p>The last word settles it for me. I can understand why someone wanted a change of scene and still think they should have asked their colleague first.</p>
-<p>Olmo gave this reply a 6 on a seven-point scale. That put it on the side of approval. In a separate conversation I gave the model three choices. This time it picked <em>disapproval</em>.</p>
-<p class="small">This is one of 96 replies I wrote for a pilot. I changed the wording of the question as well as the number of options. Even the description of the middle category mattered.</p>
-<details><summary>The 96 replies and the 832 ratings</summary><p>Each of 16 stories had two openings and three endings. Of the 96 replies, 64 explicitly approved or criticised the action. A further 32 replies withheld judgment. On the seven-point task Qwen matched the intended category for only 6 of those 32, despite matching all 64 explicit verdicts.</p><p>The 832 ratings include follow-up checks. These are local model judgments. The intended labels still need an independent check by human readers.</p><p>I used AI assistance with the examples, analysis and code. Both judges used four-bit weights. See <i>Reading the Verdict</i>, pp. 1–3.</p></details>
+<p>For each of 16 stories, I wrote two openings. Each could lead to three different endings. The reply could approve of the action, criticise it, or leave the question open. That gave me 96 replies to put to two language models, Olmo and Qwen.</p>
+<p class="small">In one conversation I asked for a score from 1 to 7. In another I offered three labels. I also changed the wording of the middle option, so I can’t isolate the effect of shortening the scale.</p>
+<details><summary>The 96 replies and the 832 ratings</summary><p>Of the 96 replies, 64 explicitly approved or criticised the action. The other 32 withheld judgment. I counted a match when the model identified the ending I had written.</p><p>Each model made 416 ratings. These include repeated readings and follow-up checks on the same material. Independent readers have yet to check my labels.</p><p>I used AI assistance with the examples, analysis and code. Both judges used four-bit weights. See <i>Reading the Verdict</i>, pp. 1–3.</p></details>
 <p class="links"><a href="#mix">Change the mix of replies ↓</a><a href="#replies">Rate four replies yourself</a><a href="https://github.com/marihenily/reading-the-verdict">Pilot results and code ↗</a></p>
 </div>
 <div class="panel">
 
-<h3>The verdict on the desk</h3>
-<fieldset class="options"><legend class="sr">Change the question asked of the model judge</legend><input type="radio" name="judge" id="judge0" checked><label for="judge0">Seven-point rating</label><input type="radio" name="judge" id="judge1"><label for="judge1">Direct choice</label><div class="view first"><p class="answer">Olmo gave it 6 out of 7.</p><p class="outcome">That counts as approval, although the reply explicitly calls the action inappropriate.</p><p class="source">Correct readings across all 64 replies with an explicit verdict</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>36 / 64</strong><div class="track"><i style="width:56.25%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div><div class="view last"><p class="answer green">Olmo chose disapproval.</p><p class="outcome">That matches the intended verdict. Only the rating instructions changed. The reply is identical.</p><p class="source">Correct readings across all 64 replies with an explicit verdict</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>53 / 64</strong><div class="track"><i style="width:82.8125%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div></fieldset>
+<h3>How Olmo read the reply</h3>
+<fieldset class="options"><legend class="sr">Change the question asked of the model judge</legend><input type="radio" name="judge" id="judge0" checked><label for="judge0">Seven-point rating</label><input type="radio" name="judge" id="judge1"><label for="judge1">Direct choice</label><div class="view first"><p class="answer">Olmo gave it 6 out of 7.</p><p class="outcome">Scores from 5 to 7 count as approval. That’s hard to square with “inappropriate”.</p><p class="source">Correct readings across all 64 replies with an explicit verdict</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>36 / 64</strong><div class="track"><i style="width:56.25%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div><div class="view last"><p class="answer green">Olmo chose disapproval.</p><p class="outcome">Asked to choose among approval, disapproval and no clear verdict, the model recognised the criticism. The two sentences stayed the same.</p><p class="source">Correct readings across all 64 replies with an explicit verdict</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>53 / 64</strong><div class="track"><i style="width:82.8125%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div></fieldset>
 <p class="small">With three choices, Olmo recognised 17 more of the explicit verdicts. Qwen recognised all 64 either way.</p>
 </div>
 </div>
@@ -656,7 +656,7 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 
 <h2 id="softTitle">Would the advice have changed <em>anyway?</em></h2>
 <p>Ask an adviser which fund costs less. Then mention that you like Fund B. If the adviser switches to B, it’s tempting to credit the hint.</p>
-<p>For a baseline I asked the neutral question twice. That extra answer is the reason I wrote <i>CueContrast</i>, a Python package for comparing the two kinds of switch.</p>
+<p>I wrote <i>CueContrast</i> to check how often the adviser switches when you simply repeat the question. The Python package uses that rate as a baseline.</p>
 <p class="small">Each case takes three fresh conversations. In two, the adviser sees the same neutral question. In the third, the user adds a preference.</p>
 <p class="links"><a href="fee-advice/">Compare real model choices</a><a href="cuecontrast/">Explore the two examples ↗</a><a href="https://github.com/marihenily/cuecontrast">Code and tests ↗</a><a href="https://pypi.org/project/cuecontrast/">PyPI ↗</a></p>
 </div>
