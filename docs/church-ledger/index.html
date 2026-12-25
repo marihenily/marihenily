@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One digit in the 1860 census · Mariia Iankelevich</title>
+<meta name="description" content="Read a scanned property value, compare three vision models and inspect 102 entries in the 1860 US census. A historical data exercise by Mariia Iankelevich.">
+<link rel="stylesheet" href="style.css">
+<script defer src="results/readings.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><a href="../">← &nbsp; Mariia Iankelevich</a><nav><a href="#evidence">Results</a><a href="#inspect">Inspect a row</a><a href="https://github.com/marihenily/marihenily/tree/main/docs/church-ledger">Code ↗</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<p class="label">Economic history &nbsp; / &nbsp; Data collection</p>
+<h1>One digit in the <em>1860 census</em></h1>
+<p class="intro">How much was Baptist church property worth in Texas? Three models read the same page. One gave a different answer.</p>
+<p class="sub">I compared the readings across 34 states and checked five property values by hand. Try the Texas entry first.</p>
+</div>
+<div class="task">
+<div class="folio"><span>Texas &nbsp; · &nbsp; Baptist</span><span>p. 497</span></div>
+<div class="snippet"><img src="inputs/check.png" alt="Enlarged scan of the Texas property value, the last entry on the five-item check sheet."></div>
+<form id="guess" autocomplete="off">
+<label for="amount">What dollar amount do you read?</label>
+<div class="formline"><span>$</span><input id="amount" type="text" inputmode="numeric" maxlength="24" placeholder="Enter digits" aria-describedby="hint"><button type="submit">Compare</button></div>
+<p class="note" id="hint">Your answer stays in this tab.</p>
+<button type="button" class="link" id="skip">Show the readings without guessing ↓</button>
+</form>
+</div>
+</section>
+<noscript><p>JavaScript powers the comparison. You can also <a href="https://github.com/marihenily/marihenily/tree/main/docs/church-ledger">read the analysis and data on GitHub</a>.</p></noscript>
+<section id="answer" hidden tabindex="-1">
+<p class="label" id="verdict"></p>
+<h2>Two readings, <em>$6,000 apart</em></h2>
+<div class="split">
+<div>
+<p>GPT-6 read <strong>$222,030</strong>. LightOnOCR and PaddleOCR-VL read <strong>$228,030</strong>. My reading on the unlabelled check sheet was $228,030.</p>
+<p>The census prints a total for Texas again, at the end of the county table. It gives the same figure as my reading.</p>
+<figure><img src="inputs/p473.png" alt="Printed Texas total, 280 churches, 77,435 seats and 228,030 dollars."><figcaption><a href="https://www2.census.gov/library/publications/decennial/1860/statistics/1860d-17.pdf#page=14">Texas, p. 473 ↗</a> &nbsp; · &nbsp; Baptist totals</figcaption></figure>
+</div>
+<div class="effect">
+<p class="label">Value per church in Texas</p>
+<p class="big">$792.96 <span>→</span> $814.39</p>
+<p>Divide each amount by the 280 churches in the Texas row. The first reading understates property per church by <strong>$21.43</strong>, or <strong>2.63%</strong>.</p>
+<p>Across all 34 states, the same error reduces the total by just <strong>0.030%</strong>.</p>
+</div>
+</div>
+</section>
+<section id="evidence">
+<p class="label">01 &nbsp; / &nbsp; Results</p>
+<h2>What survived extraction?</h2>
+<p class="lead">The census lists the number of churches, how many people they could seat and the value of their property. That gives 102 numbers in the Baptist columns. A missing value and a wrong number can have quite different consequences for an analysis.</p>
+<div class="toolbar">
+<div role="group" aria-label="Select fields" id="scope">
+<button aria-pressed="true" data-scope="all">All 102</button><button aria-pressed="false" data-scope="manual">Five hand checks</button>
+</div>
+<div class="legend"><span>Match</span><span>Different</span><span>Missing</span></div>
+</div>
+<div id="bars" aria-live="polite"></div>
+<p id="basis" class="note"></p>
+<details id="formats"><summary>Why did some rows disappear?</summary>
+<p>The first LightOnOCR response mixed two table formats and stopped mid-number in Pennsylvania. A strict HTML reader could use only 22 states. A fresh run with a larger output allowance returned all 34. Sampling was on, so this comparison cannot isolate the effect of the allowance.</p>
+<p>In the PaddleOCR-VL export, some tags between dollar signs appeared as escaped text. Four states ran together. Decoding only the affected row and cell tags recovered 12 fields without changing a digit. I cannot tell whether the model or the interface introduced the escaping.</p>
+<div class="example"><button data-jump="Connecticut" type="button">Inspect Connecticut ↓</button><a href="data/paddle.txt">Original export ↗</a></div>
+</details>
+<details><summary>How reliable is the reference?</summary>
+<p>A separate GPT-6 session read enlarged pieces of the page without access to the predictions or totals. Its three column sums match the printed totals. Two errors could cancel, and two runs of the same model can share a mistake.</p>
+<figure><img class="totals" src="inputs/total.png" alt="Published state totals of 11,210 churches, 3,745,261 seats and 19,745,978 dollars."><figcaption>State totals on <a href="https://www2.census.gov/library/publications/decennial/1860/statistics/1860d-18.pdf#page=1">page 497 ↗</a>, withheld during extraction.</figcaption></figure>
+<p>I transcribed five selected amounts from <a href="inputs/check.png">unlabelled crops A–E</a> without seeing model answers. The selection covered three uncertain readings, one formatting failure and the disagreement in Texas. All five matched the provisional reference. For these states the three fields were also compared with printed totals on the county pages of the same volume.</p>
+<p>The other 97 fields have no human transcription here. The five selected fields cannot tell us the error rate on other pages. These results describe specific runs on a single page.</p>
+</details>
+</section>
+<section id="inspect">
+<p class="label">02 &nbsp; / &nbsp; The source</p>
+<h2>Check a row against the scan</h2>
+<p class="lead">Choose a state to see the three printed entries. The five states with a second printed total have an additional scan below.</p>
+<div class="picker">
+<button id="prev" aria-label="Previous state">←</button><select id="state" aria-label="State"></select><button id="next" aria-label="Next state">→</button>
+<span class="note" id="counter"></span>
+</div>
+<div class="shortcuts" id="shortcuts"></div>
+<div class="reader" aria-live="polite">
+<figure>
+<div id="strip"><img src="inputs/page497.png" id="rowimage" alt="Selected Baptist row enlarged from the state table."></div>
+<figcaption><span id="caption"></span> &nbsp; · &nbsp; <a href="inputs/page497.png">Full model input ↗</a></figcaption>
+</figure>
+<div id="matrix"></div>
+<p class="note" id="rowNote"></p>
+<div class="secondary" id="second" hidden>
+<figure><img id="countyImg" alt="Baptist entries on the county table’s total line."><figcaption><a id="countyLink">County table ↗</a></figcaption></figure>
+<p id="manual"></p>
+</div>
+</div>
+<p class="note">Figures are in printed order. Seats measure capacity. Property is in nominal dollars. An em dash marks a value the parser could not use.</p>
+</section>
+<section class="split" id="background">
+<div>
+<p class="label">03 &nbsp; / &nbsp; Research context</p>
+<h2>When to leave a record open</h2>
+<p>As a research assistant to Francesco Ferlenga at the Barcelona School of Economics, I worked on linking Italian church and artwork records. A similar name could suggest more than one building. We kept unresolved pairs separate from rejected ones.</p>
+</div>
+<div class="noteBox">
+<p>Of <strong>219</strong> candidate church pairs in one review, <strong>130</strong> were accepted, <strong>20</strong> rejected and <strong>69</strong> left unresolved. A binary decision would have hidden that last group.</p>
+<p>That distinction shaped this separate census exercise. If the reader loses a row, I record a missing value. If it returns a legible but different number, I can measure the effect on the estimate.</p>
+<a href="data/linkage_counts.csv">Three aggregate counts from the review ↗</a>
+</div>
+</section>
+<section class="end">
+<h2>Sources and replication</h2>
+<p>U.S. Census Office, <cite>Statistics of the United States in 1860</cite>, published in 1866. The exercise covers the 34 state rows on <a href="https://www2.census.gov/library/publications/decennial/1860/statistics/1860d-18.pdf#page=1">page 497</a> under “Baptist”. The archive includes the scan, model outputs, parsing rules, checks and a Python script that reproduces the comparisons offline.</p>
+<div class="links"><a href="https://github.com/marihenily/marihenily/tree/main/docs/church-ledger">Methods and code ↗</a><a href="results/cells.csv" download>All readings ↓</a><a href="data/manual.csv" download>Hand checks ↓</a><a href="data/county.csv" download>County sources ↓</a></div>
+</section>
+</main>
+<footer><a href="../">Mariia Iankelevich</a><a href="#">Back to top ↑</a></footer>
+</body></html>

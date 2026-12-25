@@ -26,6 +26,8 @@ I designed the experiment, built the evaluation pipeline and led the analysis of
 
 **[CueContrast](https://github.com/marihenily/cuecontrast).** Would an adviser have changed its answer anyway? My Python package uses two independent answers to the same neutral question to measure how often this already happens. [Try the example](https://marihenily.github.io/marihenily/cuecontrast/) · [PyPI](https://pypi.org/project/cuecontrast/)
 
+**[One digit in the 1860 census](https://marihenily.github.io/marihenily/church-ledger/).** I compared three vision models on 102 entries in a historical property table and checked five amounts by hand. A single digit changed the estimated value per church in Texas by 2.63%. [Read the scan](https://marihenily.github.io/marihenily/church-ledger/) · [Data and Python code](https://github.com/marihenily/marihenily/tree/main/docs/church-ledger)
+
 ## Empirical finance
 
 **[Software Jobs at Banks and FinTechs](https://github.com/marihenily/technology-shocks-in-finance).** I built a panel of 2,441 employers in 32 countries. After ChatGPT’s release, the junior share of software job starts fell more at fintechs than at banks. The relative decline was 6.81 percentage points larger in software than in other jobs at the same workplaces. I do not observe when firms adopted AI. [See how the estimate is calculated](https://marihenily.github.io/marihenily/#finance).

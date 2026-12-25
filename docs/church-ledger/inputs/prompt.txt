@@ -1,0 +1,1 @@
+Read the BAPTIST block only (the rightmost three columns). Transcribe all state rows from Alabama to Wisconsin, in printed order. Columns are state, churches, seats, property_usd. Return plain CSV with this header. For numbers, remove currency signs and thousands separators. Leave an unreadable field empty. Do not infer missing digits. No totals, explanations or code fences.

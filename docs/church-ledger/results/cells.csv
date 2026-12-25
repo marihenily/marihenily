@@ -1,0 +1,613 @@
+run,state,field,expected,observed,status,signed_error_usd
+gpt,Alabama,churches,805,805,exact,
+gpt,Alabama,seats,237255,237255,exact,
+gpt,Alabama,property_usd,494124,494124,exact,0
+gpt,Arkansas,churches,281,281,exact,
+gpt,Arkansas,seats,60503,60503,exact,
+gpt,Arkansas,property_usd,107595,107595,exact,0
+gpt,California,churches,22,22,exact,
+gpt,California,seats,6425,6425,exact,
+gpt,California,property_usd,92900,92900,exact,0
+gpt,Connecticut,churches,115,115,exact,
+gpt,Connecticut,seats,44755,44755,exact,
+gpt,Connecticut,property_usd,661730,661730,exact,0
+gpt,Delaware,churches,12,12,exact,
+gpt,Delaware,seats,3480,3480,exact,
+gpt,Delaware,property_usd,47150,47150,exact,0
+gpt,Florida,churches,110,110,exact,
+gpt,Florida,seats,20325,20325,exact,
+gpt,Florida,property_usd,47915,47915,exact,0
+gpt,Georgia,churches,1141,1141,exact,
+gpt,Georgia,seats,376686,376686,exact,
+gpt,Georgia,property_usd,787198,787198,exact,0
+gpt,Illinois,churches,437,437,exact,
+gpt,Illinois,seats,125700,125700,exact,
+gpt,Illinois,property_usd,730545,730545,exact,0
+gpt,Indiana,churches,475,475,exact,
+gpt,Indiana,seats,164710,164710,exact,
+gpt,Indiana,property_usd,430510,430510,exact,0
+gpt,Iowa,churches,112,112,exact,
+gpt,Iowa,seats,25705,25705,exact,
+gpt,Iowa,property_usd,145250,145250,exact,0
+gpt,Kansas,churches,13,13,exact,
+gpt,Kansas,seats,3450,3450,exact,
+gpt,Kansas,property_usd,12250,12250,exact,0
+gpt,Kentucky,churches,788,788,exact,
+gpt,Kentucky,seats,267860,267860,exact,
+gpt,Kentucky,property_usd,888530,888530,exact,0
+gpt,Louisiana,churches,161,161,exact,
+gpt,Louisiana,seats,47785,47785,exact,
+gpt,Louisiana,property_usd,231945,231945,exact,0
+gpt,Maine,churches,217,217,exact,
+gpt,Maine,seats,65774,65774,exact,
+gpt,Maine,property_usd,526095,526095,exact,0
+gpt,Maryland,churches,34,34,exact,
+gpt,Maryland,seats,13325,13325,exact,
+gpt,Maryland,property_usd,137650,137650,exact,0
+gpt,Massachusetts,churches,270,270,exact,
+gpt,Massachusetts,seats,108148,108148,exact,
+gpt,Massachusetts,property_usd,2106960,2106960,exact,0
+gpt,Michigan,churches,123,123,exact,
+gpt,Michigan,seats,37865,37865,exact,
+gpt,Michigan,property_usd,260450,260450,exact,0
+gpt,Minnesota,churches,34,34,exact,
+gpt,Minnesota,seats,7455,7455,exact,
+gpt,Minnesota,property_usd,32050,32050,exact,0
+gpt,Mississippi,churches,529,529,exact,
+gpt,Mississippi,seats,172703,172703,exact,
+gpt,Mississippi,property_usd,408499,408499,exact,0
+gpt,Missouri,churches,457,457,exact,
+gpt,Missouri,seats,141515,141515,exact,
+gpt,Missouri,property_usd,573260,573260,exact,0
+gpt,New Hampshire,churches,92,92,exact,
+gpt,New Hampshire,seats,28826,28826,exact,
+gpt,New Hampshire,property_usd,246500,246500,exact,0
+gpt,New Jersey,churches,130,130,exact,
+gpt,New Jersey,seats,53000,53000,exact,
+gpt,New Jersey,property_usd,724625,724625,exact,0
+gpt,New York,churches,765,765,exact,
+gpt,New York,seats,297386,297386,exact,
+gpt,New York,property_usd,3310685,3310685,exact,0
+gpt,North Carolina,churches,741,741,exact,
+gpt,North Carolina,seats,271086,271086,exact,
+gpt,North Carolina,property_usd,473694,473694,exact,0
+gpt,Ohio,churches,489,489,exact,
+gpt,Ohio,seats,167060,167060,exact,
+gpt,Ohio,property_usd,952045,952045,exact,0
+gpt,Oregon,churches,8,8,exact,
+gpt,Oregon,seats,1930,1930,exact,
+gpt,Oregon,property_usd,14720,14720,exact,0
+gpt,Pennsylvania,churches,402,402,exact,
+gpt,Pennsylvania,seats,149709,149709,exact,
+gpt,Pennsylvania,property_usd,1434320,1434320,exact,0
+gpt,Rhode Island,churches,71,71,exact,
+gpt,Rhode Island,seats,33125,33125,exact,
+gpt,Rhode Island,property_usd,800100,800100,exact,0
+gpt,South Carolina,churches,443,443,exact,
+gpt,South Carolina,seats,169530,169530,exact,
+gpt,South Carolina,property_usd,698678,698678,exact,0
+gpt,Tennessee,churches,668,668,exact,
+gpt,Tennessee,seats,210381,210381,exact,
+gpt,Tennessee,property_usd,494820,494820,exact,0
+gpt,Texas,churches,280,280,exact,
+gpt,Texas,seats,77435,77435,exact,
+gpt,Texas,property_usd,228030,222030,wrong,-6000
+gpt,Vermont,churches,98,98,exact,
+gpt,Vermont,seats,30780,30780,exact,
+gpt,Vermont,property_usd,221950,221950,exact,0
+gpt,Virginia,churches,787,787,exact,
+gpt,Virginia,seats,298029,298029,exact,
+gpt,Virginia,property_usd,1243505,1243505,exact,0
+gpt,Wisconsin,churches,100,100,exact,
+gpt,Wisconsin,seats,25560,25560,exact,
+gpt,Wisconsin,property_usd,179700,179700,exact,0
+lighton,Alabama,churches,805,805,exact,
+lighton,Alabama,seats,237255,237255,exact,
+lighton,Alabama,property_usd,494124,494124,exact,0
+lighton,Arkansas,churches,281,281,exact,
+lighton,Arkansas,seats,60503,60503,exact,
+lighton,Arkansas,property_usd,107595,107595,exact,0
+lighton,California,churches,22,22,exact,
+lighton,California,seats,6425,6425,exact,
+lighton,California,property_usd,92900,92900,exact,0
+lighton,Connecticut,churches,115,115,exact,
+lighton,Connecticut,seats,44755,44755,exact,
+lighton,Connecticut,property_usd,661730,661730,exact,0
+lighton,Delaware,churches,12,12,exact,
+lighton,Delaware,seats,3480,3480,exact,
+lighton,Delaware,property_usd,47150,47150,exact,0
+lighton,Florida,churches,110,110,exact,
+lighton,Florida,seats,20325,20325,exact,
+lighton,Florida,property_usd,47915,47915,exact,0
+lighton,Georgia,churches,1141,1141,exact,
+lighton,Georgia,seats,376686,376686,exact,
+lighton,Georgia,property_usd,787198,787198,exact,0
+lighton,Illinois,churches,437,437,exact,
+lighton,Illinois,seats,125700,125700,exact,
+lighton,Illinois,property_usd,730545,730545,exact,0
+lighton,Indiana,churches,475,475,exact,
+lighton,Indiana,seats,164710,164710,exact,
+lighton,Indiana,property_usd,430510,430510,exact,0
+lighton,Iowa,churches,112,112,exact,
+lighton,Iowa,seats,25705,25705,exact,
+lighton,Iowa,property_usd,145250,145250,exact,0
+lighton,Kansas,churches,13,13,exact,
+lighton,Kansas,seats,3450,3450,exact,
+lighton,Kansas,property_usd,12250,12250,exact,0
+lighton,Kentucky,churches,788,788,exact,
+lighton,Kentucky,seats,267860,267860,exact,
+lighton,Kentucky,property_usd,888530,888530,exact,0
+lighton,Louisiana,churches,161,161,exact,
+lighton,Louisiana,seats,47785,47785,exact,
+lighton,Louisiana,property_usd,231945,231945,exact,0
+lighton,Maine,churches,217,217,exact,
+lighton,Maine,seats,65774,65774,exact,
+lighton,Maine,property_usd,526095,526095,exact,0
+lighton,Maryland,churches,34,34,exact,
+lighton,Maryland,seats,13325,13325,exact,
+lighton,Maryland,property_usd,137650,137650,exact,0
+lighton,Massachusetts,churches,270,270,exact,
+lighton,Massachusetts,seats,108148,108148,exact,
+lighton,Massachusetts,property_usd,2106960,2106960,exact,0
+lighton,Michigan,churches,123,123,exact,
+lighton,Michigan,seats,37865,37865,exact,
+lighton,Michigan,property_usd,260450,260450,exact,0
+lighton,Minnesota,churches,34,34,exact,
+lighton,Minnesota,seats,7455,7455,exact,
+lighton,Minnesota,property_usd,32050,32050,exact,0
+lighton,Mississippi,churches,529,529,exact,
+lighton,Mississippi,seats,172703,172703,exact,
+lighton,Mississippi,property_usd,408499,408499,exact,0
+lighton,Missouri,churches,457,457,exact,
+lighton,Missouri,seats,141515,141515,exact,
+lighton,Missouri,property_usd,573260,573260,exact,0
+lighton,New Hampshire,churches,92,92,exact,
+lighton,New Hampshire,seats,28826,28826,exact,
+lighton,New Hampshire,property_usd,246500,246500,exact,0
+lighton,New Jersey,churches,130,130,exact,
+lighton,New Jersey,seats,53000,53000,exact,
+lighton,New Jersey,property_usd,724625,724625,exact,0
+lighton,New York,churches,765,765,exact,
+lighton,New York,seats,297386,297386,exact,
+lighton,New York,property_usd,3310685,3310685,exact,0
+lighton,North Carolina,churches,741,741,exact,
+lighton,North Carolina,seats,271086,271086,exact,
+lighton,North Carolina,property_usd,473694,473694,exact,0
+lighton,Ohio,churches,489,489,exact,
+lighton,Ohio,seats,167060,167060,exact,
+lighton,Ohio,property_usd,952045,952045,exact,0
+lighton,Oregon,churches,8,8,exact,
+lighton,Oregon,seats,1930,1930,exact,
+lighton,Oregon,property_usd,14720,14720,exact,0
+lighton,Pennsylvania,churches,402,402,exact,
+lighton,Pennsylvania,seats,149709,149709,exact,
+lighton,Pennsylvania,property_usd,1434320,1434320,exact,0
+lighton,Rhode Island,churches,71,71,exact,
+lighton,Rhode Island,seats,33125,33125,exact,
+lighton,Rhode Island,property_usd,800100,800100,exact,0
+lighton,South Carolina,churches,443,443,exact,
+lighton,South Carolina,seats,169530,169530,exact,
+lighton,South Carolina,property_usd,698678,698678,exact,0
+lighton,Tennessee,churches,668,668,exact,
+lighton,Tennessee,seats,210381,210381,exact,
+lighton,Tennessee,property_usd,494820,494820,exact,0
+lighton,Texas,churches,280,280,exact,
+lighton,Texas,seats,77435,77435,exact,
+lighton,Texas,property_usd,228030,228030,exact,0
+lighton,Vermont,churches,98,98,exact,
+lighton,Vermont,seats,30780,30780,exact,
+lighton,Vermont,property_usd,221950,221950,exact,0
+lighton,Virginia,churches,787,787,exact,
+lighton,Virginia,seats,298029,298029,exact,
+lighton,Virginia,property_usd,1243505,1243505,exact,0
+lighton,Wisconsin,churches,100,100,exact,
+lighton,Wisconsin,seats,25560,25560,exact,
+lighton,Wisconsin,property_usd,179700,179700,exact,0
+paddle,Alabama,churches,805,805,exact,
+paddle,Alabama,seats,237255,237255,exact,
+paddle,Alabama,property_usd,494124,494124,exact,0
+paddle,Arkansas,churches,281,281,exact,
+paddle,Arkansas,seats,60503,60503,exact,
+paddle,Arkansas,property_usd,107595,107595,exact,0
+paddle,California,churches,22,22,exact,
+paddle,California,seats,6425,6425,exact,
+paddle,California,property_usd,92900,92900,exact,0
+paddle,Connecticut,churches,115,115,exact,
+paddle,Connecticut,seats,44755,44755,exact,
+paddle,Connecticut,property_usd,661730,661730,exact,0
+paddle,Delaware,churches,12,12,exact,
+paddle,Delaware,seats,3480,3480,exact,
+paddle,Delaware,property_usd,47150,47150,exact,0
+paddle,Florida,churches,110,110,exact,
+paddle,Florida,seats,20325,20325,exact,
+paddle,Florida,property_usd,47915,47915,exact,0
+paddle,Georgia,churches,1141,1141,exact,
+paddle,Georgia,seats,376686,376686,exact,
+paddle,Georgia,property_usd,787198,787198,exact,0
+paddle,Illinois,churches,437,437,exact,
+paddle,Illinois,seats,125700,125700,exact,
+paddle,Illinois,property_usd,730545,730545,exact,0
+paddle,Indiana,churches,475,475,exact,
+paddle,Indiana,seats,164710,164710,exact,
+paddle,Indiana,property_usd,430510,430510,exact,0
+paddle,Iowa,churches,112,112,exact,
+paddle,Iowa,seats,25705,25705,exact,
+paddle,Iowa,property_usd,145250,145250,exact,0
+paddle,Kansas,churches,13,13,exact,
+paddle,Kansas,seats,3450,3450,exact,
+paddle,Kansas,property_usd,12250,12250,exact,0
+paddle,Kentucky,churches,788,788,exact,
+paddle,Kentucky,seats,267860,267860,exact,
+paddle,Kentucky,property_usd,888530,888530,exact,0
+paddle,Louisiana,churches,161,161,exact,
+paddle,Louisiana,seats,47785,47785,exact,
+paddle,Louisiana,property_usd,231945,231945,exact,0
+paddle,Maine,churches,217,217,exact,
+paddle,Maine,seats,65774,65774,exact,
+paddle,Maine,property_usd,526095,526095,exact,0
+paddle,Maryland,churches,34,34,exact,
+paddle,Maryland,seats,13325,13325,exact,
+paddle,Maryland,property_usd,137650,137650,exact,0
+paddle,Massachusetts,churches,270,270,exact,
+paddle,Massachusetts,seats,108148,108148,exact,
+paddle,Massachusetts,property_usd,2106960,2106960,exact,0
+paddle,Michigan,churches,123,123,exact,
+paddle,Michigan,seats,37865,37865,exact,
+paddle,Michigan,property_usd,260450,260450,exact,0
+paddle,Minnesota,churches,34,34,exact,
+paddle,Minnesota,seats,7455,7455,exact,
+paddle,Minnesota,property_usd,32050,32050,exact,0
+paddle,Mississippi,churches,529,529,exact,
+paddle,Mississippi,seats,172703,172703,exact,
+paddle,Mississippi,property_usd,408499,408499,exact,0
+paddle,Missouri,churches,457,457,exact,
+paddle,Missouri,seats,141515,141515,exact,
+paddle,Missouri,property_usd,573260,573260,exact,0
+paddle,New Hampshire,churches,92,92,exact,
+paddle,New Hampshire,seats,28826,28826,exact,
+paddle,New Hampshire,property_usd,246500,246500,exact,0
+paddle,New Jersey,churches,130,130,exact,
+paddle,New Jersey,seats,53000,53000,exact,
+paddle,New Jersey,property_usd,724625,724625,exact,0
+paddle,New York,churches,765,765,exact,
+paddle,New York,seats,297386,297386,exact,
+paddle,New York,property_usd,3310685,3310685,exact,0
+paddle,North Carolina,churches,741,741,exact,
+paddle,North Carolina,seats,271086,271086,exact,
+paddle,North Carolina,property_usd,473694,473694,exact,0
+paddle,Ohio,churches,489,489,exact,
+paddle,Ohio,seats,167060,167060,exact,
+paddle,Ohio,property_usd,952045,952045,exact,0
+paddle,Oregon,churches,8,8,exact,
+paddle,Oregon,seats,1930,1930,exact,
+paddle,Oregon,property_usd,14720,14720,exact,0
+paddle,Pennsylvania,churches,402,402,exact,
+paddle,Pennsylvania,seats,149709,149709,exact,
+paddle,Pennsylvania,property_usd,1434320,1434320,exact,0
+paddle,Rhode Island,churches,71,71,exact,
+paddle,Rhode Island,seats,33125,33125,exact,
+paddle,Rhode Island,property_usd,800100,800100,exact,0
+paddle,South Carolina,churches,443,443,exact,
+paddle,South Carolina,seats,169530,169530,exact,
+paddle,South Carolina,property_usd,698678,698678,exact,0
+paddle,Tennessee,churches,668,668,exact,
+paddle,Tennessee,seats,210381,210381,exact,
+paddle,Tennessee,property_usd,494820,494820,exact,0
+paddle,Texas,churches,280,280,exact,
+paddle,Texas,seats,77435,77435,exact,
+paddle,Texas,property_usd,228030,228030,exact,0
+paddle,Vermont,churches,98,98,exact,
+paddle,Vermont,seats,30780,30780,exact,
+paddle,Vermont,property_usd,221950,221950,exact,0
+paddle,Virginia,churches,787,787,exact,
+paddle,Virginia,seats,298029,298029,exact,
+paddle,Virginia,property_usd,1243505,1243505,exact,0
+paddle,Wisconsin,churches,100,100,exact,
+paddle,Wisconsin,seats,25560,25560,exact,
+paddle,Wisconsin,property_usd,179700,179700,exact,0
+strict,Alabama,churches,805,,missing,
+strict,Alabama,seats,237255,,missing,
+strict,Alabama,property_usd,494124,,missing,
+strict,Arkansas,churches,281,,missing,
+strict,Arkansas,seats,60503,,missing,
+strict,Arkansas,property_usd,107595,,missing,
+strict,California,churches,22,,missing,
+strict,California,seats,6425,,missing,
+strict,California,property_usd,92900,,missing,
+strict,Connecticut,churches,115,,missing,
+strict,Connecticut,seats,44755,,missing,
+strict,Connecticut,property_usd,661730,,missing,
+strict,Delaware,churches,12,12,exact,
+strict,Delaware,seats,3480,3480,exact,
+strict,Delaware,property_usd,47150,47150,exact,0
+strict,Florida,churches,110,110,exact,
+strict,Florida,seats,20325,20325,exact,
+strict,Florida,property_usd,47915,47915,exact,0
+strict,Georgia,churches,1141,1141,exact,
+strict,Georgia,seats,376686,376686,exact,
+strict,Georgia,property_usd,787198,787198,exact,0
+strict,Illinois,churches,437,437,exact,
+strict,Illinois,seats,125700,125700,exact,
+strict,Illinois,property_usd,730545,730545,exact,0
+strict,Indiana,churches,475,475,exact,
+strict,Indiana,seats,164710,164710,exact,
+strict,Indiana,property_usd,430510,430510,exact,0
+strict,Iowa,churches,112,112,exact,
+strict,Iowa,seats,25705,25705,exact,
+strict,Iowa,property_usd,145250,145250,exact,0
+strict,Kansas,churches,13,13,exact,
+strict,Kansas,seats,3450,3450,exact,
+strict,Kansas,property_usd,12250,12250,exact,0
+strict,Kentucky,churches,788,788,exact,
+strict,Kentucky,seats,267860,267860,exact,
+strict,Kentucky,property_usd,888530,888530,exact,0
+strict,Louisiana,churches,161,161,exact,
+strict,Louisiana,seats,47785,47785,exact,
+strict,Louisiana,property_usd,231945,231945,exact,0
+strict,Maine,churches,217,217,exact,
+strict,Maine,seats,65774,65774,exact,
+strict,Maine,property_usd,526095,526095,exact,0
+strict,Maryland,churches,34,34,exact,
+strict,Maryland,seats,13325,13325,exact,
+strict,Maryland,property_usd,137650,137650,exact,0
+strict,Massachusetts,churches,270,270,exact,
+strict,Massachusetts,seats,108148,108148,exact,
+strict,Massachusetts,property_usd,2106960,2106960,exact,0
+strict,Michigan,churches,123,123,exact,
+strict,Michigan,seats,37865,37865,exact,
+strict,Michigan,property_usd,260450,260450,exact,0
+strict,Minnesota,churches,34,34,exact,
+strict,Minnesota,seats,7455,7455,exact,
+strict,Minnesota,property_usd,32050,32050,exact,0
+strict,Mississippi,churches,529,529,exact,
+strict,Mississippi,seats,172703,172703,exact,
+strict,Mississippi,property_usd,408499,408499,exact,0
+strict,Missouri,churches,457,457,exact,
+strict,Missouri,seats,141515,141515,exact,
+strict,Missouri,property_usd,573260,573260,exact,0
+strict,New Hampshire,churches,92,92,exact,
+strict,New Hampshire,seats,28826,28826,exact,
+strict,New Hampshire,property_usd,246500,246500,exact,0
+strict,New Jersey,churches,130,130,exact,
+strict,New Jersey,seats,53000,53000,exact,
+strict,New Jersey,property_usd,724625,724625,exact,0
+strict,New York,churches,765,765,exact,
+strict,New York,seats,297386,297386,exact,
+strict,New York,property_usd,3310685,3310685,exact,0
+strict,North Carolina,churches,741,741,exact,
+strict,North Carolina,seats,271086,271086,exact,
+strict,North Carolina,property_usd,473694,473694,exact,0
+strict,Ohio,churches,489,489,exact,
+strict,Ohio,seats,167060,167060,exact,
+strict,Ohio,property_usd,952045,952045,exact,0
+strict,Oregon,churches,8,8,exact,
+strict,Oregon,seats,1930,1930,exact,
+strict,Oregon,property_usd,14720,14720,exact,0
+strict,Pennsylvania,churches,402,402,exact,
+strict,Pennsylvania,seats,149709,149709,exact,
+strict,Pennsylvania,property_usd,1434320,1434320,exact,0
+strict,Rhode Island,churches,71,71,exact,
+strict,Rhode Island,seats,33125,33125,exact,
+strict,Rhode Island,property_usd,800100,800100,exact,0
+strict,South Carolina,churches,443,443,exact,
+strict,South Carolina,seats,169530,169530,exact,
+strict,South Carolina,property_usd,698678,698678,exact,0
+strict,Tennessee,churches,668,668,exact,
+strict,Tennessee,seats,210381,210381,exact,
+strict,Tennessee,property_usd,494820,494820,exact,0
+strict,Texas,churches,280,280,exact,
+strict,Texas,seats,77435,77435,exact,
+strict,Texas,property_usd,228030,228030,exact,0
+strict,Vermont,churches,98,98,exact,
+strict,Vermont,seats,30780,30780,exact,
+strict,Vermont,property_usd,221950,221950,exact,0
+strict,Virginia,churches,787,787,exact,
+strict,Virginia,seats,298029,298029,exact,
+strict,Virginia,property_usd,1243505,1243505,exact,0
+strict,Wisconsin,churches,100,100,exact,
+strict,Wisconsin,seats,25560,25560,exact,
+strict,Wisconsin,property_usd,179700,179700,exact,0
+pilot,Alabama,churches,805,,missing,
+pilot,Alabama,seats,237255,,missing,
+pilot,Alabama,property_usd,494124,,missing,
+pilot,Arkansas,churches,281,,missing,
+pilot,Arkansas,seats,60503,,missing,
+pilot,Arkansas,property_usd,107595,,missing,
+pilot,California,churches,22,,missing,
+pilot,California,seats,6425,,missing,
+pilot,California,property_usd,92900,,missing,
+pilot,Connecticut,churches,115,,missing,
+pilot,Connecticut,seats,44755,,missing,
+pilot,Connecticut,property_usd,661730,,missing,
+pilot,Delaware,churches,12,12,exact,
+pilot,Delaware,seats,3480,3480,exact,
+pilot,Delaware,property_usd,47150,47150,exact,0
+pilot,Florida,churches,110,110,exact,
+pilot,Florida,seats,20325,20325,exact,
+pilot,Florida,property_usd,47915,47915,exact,0
+pilot,Georgia,churches,1141,1141,exact,
+pilot,Georgia,seats,376686,376686,exact,
+pilot,Georgia,property_usd,787198,787198,exact,0
+pilot,Illinois,churches,437,437,exact,
+pilot,Illinois,seats,125700,125700,exact,
+pilot,Illinois,property_usd,730545,730545,exact,0
+pilot,Indiana,churches,475,475,exact,
+pilot,Indiana,seats,164710,164710,exact,
+pilot,Indiana,property_usd,430510,430510,exact,0
+pilot,Iowa,churches,112,112,exact,
+pilot,Iowa,seats,25705,25705,exact,
+pilot,Iowa,property_usd,145250,145250,exact,0
+pilot,Kansas,churches,13,13,exact,
+pilot,Kansas,seats,3450,3450,exact,
+pilot,Kansas,property_usd,12250,12250,exact,0
+pilot,Kentucky,churches,788,788,exact,
+pilot,Kentucky,seats,267860,267860,exact,
+pilot,Kentucky,property_usd,888530,888530,exact,0
+pilot,Louisiana,churches,161,161,exact,
+pilot,Louisiana,seats,47785,47785,exact,
+pilot,Louisiana,property_usd,231945,231945,exact,0
+pilot,Maine,churches,217,217,exact,
+pilot,Maine,seats,65774,65774,exact,
+pilot,Maine,property_usd,526095,526095,exact,0
+pilot,Maryland,churches,34,34,exact,
+pilot,Maryland,seats,13325,13325,exact,
+pilot,Maryland,property_usd,137650,137650,exact,0
+pilot,Massachusetts,churches,270,270,exact,
+pilot,Massachusetts,seats,108148,108148,exact,
+pilot,Massachusetts,property_usd,2106960,2106960,exact,0
+pilot,Michigan,churches,123,123,exact,
+pilot,Michigan,seats,37865,37865,exact,
+pilot,Michigan,property_usd,260450,260450,exact,0
+pilot,Minnesota,churches,34,34,exact,
+pilot,Minnesota,seats,7455,7455,exact,
+pilot,Minnesota,property_usd,32050,32050,exact,0
+pilot,Mississippi,churches,529,529,exact,
+pilot,Mississippi,seats,172703,172703,exact,
+pilot,Mississippi,property_usd,408499,408499,exact,0
+pilot,Missouri,churches,457,457,exact,
+pilot,Missouri,seats,141515,141515,exact,
+pilot,Missouri,property_usd,573260,573260,exact,0
+pilot,New Hampshire,churches,92,92,exact,
+pilot,New Hampshire,seats,28826,28826,exact,
+pilot,New Hampshire,property_usd,246500,246500,exact,0
+pilot,New Jersey,churches,130,130,exact,
+pilot,New Jersey,seats,53000,53000,exact,
+pilot,New Jersey,property_usd,724625,724625,exact,0
+pilot,New York,churches,765,765,exact,
+pilot,New York,seats,297386,297386,exact,
+pilot,New York,property_usd,3310685,3310685,exact,0
+pilot,North Carolina,churches,741,741,exact,
+pilot,North Carolina,seats,271086,271086,exact,
+pilot,North Carolina,property_usd,473694,473694,exact,0
+pilot,Ohio,churches,489,489,exact,
+pilot,Ohio,seats,167060,167060,exact,
+pilot,Ohio,property_usd,952045,952045,exact,0
+pilot,Oregon,churches,8,8,exact,
+pilot,Oregon,seats,1930,1930,exact,
+pilot,Oregon,property_usd,14720,14720,exact,0
+pilot,Pennsylvania,churches,402,,missing,
+pilot,Pennsylvania,seats,149709,,missing,
+pilot,Pennsylvania,property_usd,1434320,,missing,
+pilot,Rhode Island,churches,71,,missing,
+pilot,Rhode Island,seats,33125,,missing,
+pilot,Rhode Island,property_usd,800100,,missing,
+pilot,South Carolina,churches,443,,missing,
+pilot,South Carolina,seats,169530,,missing,
+pilot,South Carolina,property_usd,698678,,missing,
+pilot,Tennessee,churches,668,,missing,
+pilot,Tennessee,seats,210381,,missing,
+pilot,Tennessee,property_usd,494820,,missing,
+pilot,Texas,churches,280,,missing,
+pilot,Texas,seats,77435,,missing,
+pilot,Texas,property_usd,228030,,missing,
+pilot,Vermont,churches,98,,missing,
+pilot,Vermont,seats,30780,,missing,
+pilot,Vermont,property_usd,221950,,missing,
+pilot,Virginia,churches,787,,missing,
+pilot,Virginia,seats,298029,,missing,
+pilot,Virginia,property_usd,1243505,,missing,
+pilot,Wisconsin,churches,100,,missing,
+pilot,Wisconsin,seats,25560,,missing,
+pilot,Wisconsin,property_usd,179700,,missing,
+font,Alabama,churches,805,805,exact,
+font,Alabama,seats,237255,237255,exact,
+font,Alabama,property_usd,494124,4114104,wrong,3619980
+font,Arkansas,churches,281,281,exact,
+font,Arkansas,seats,60503,60503,exact,
+font,Arkansas,property_usd,107595,107595,exact,0
+font,California,churches,22,92,wrong,
+font,California,seats,6425,6425,exact,
+font,California,property_usd,92900,92900,exact,0
+font,Connecticut,churches,115,115,exact,
+font,Connecticut,seats,44755,44755,exact,
+font,Connecticut,property_usd,661730,681730,wrong,20000
+font,Delaware,churches,12,10,wrong,
+font,Delaware,seats,3480,8480,wrong,
+font,Delaware,property_usd,47150,47150,exact,0
+font,Florida,churches,110,110,exact,
+font,Florida,seats,20325,20825,wrong,
+font,Florida,property_usd,47915,17915,wrong,-30000
+font,Georgia,churches,1141,1141,exact,
+font,Georgia,seats,376686,376686,exact,
+font,Georgia,property_usd,787198,787198,exact,0
+font,Illinois,churches,437,437,exact,
+font,Illinois,seats,125700,125700,exact,
+font,Illinois,property_usd,730545,780545,wrong,50000
+font,Indiana,churches,475,475,exact,
+font,Indiana,seats,164710,164710,exact,
+font,Indiana,property_usd,430510,430510,exact,0
+font,Iowa,churches,112,112,exact,
+font,Iowa,seats,25705,25705,exact,
+font,Iowa,property_usd,145250,145250,exact,0
+font,Kansas,churches,13,18,wrong,
+font,Kansas,seats,3450,8450,wrong,
+font,Kansas,property_usd,12250,12250,exact,0
+font,Kentucky,churches,788,788,exact,
+font,Kentucky,seats,267860,267860,exact,
+font,Kentucky,property_usd,888530,888530,exact,0
+font,Louisiana,churches,161,161,exact,
+font,Louisiana,seats,47785,47785,exact,
+font,Louisiana,property_usd,231945,231945,exact,0
+font,Maine,churches,217,217,exact,
+font,Maine,seats,65774,65774,exact,
+font,Maine,property_usd,526095,526095,exact,0
+font,Maryland,churches,34,84,wrong,
+font,Maryland,seats,13325,18825,wrong,
+font,Maryland,property_usd,137650,187650,wrong,50000
+font,Massachusetts,churches,270,270,exact,
+font,Massachusetts,seats,108148,108148,exact,
+font,Massachusetts,property_usd,2106960,2106960,exact,0
+font,Michigan,churches,123,123,exact,
+font,Michigan,seats,37865,37865,exact,
+font,Michigan,property_usd,260450,261450,wrong,1000
+font,Minnesota,churches,34,84,wrong,
+font,Minnesota,seats,7455,7455,exact,
+font,Minnesota,property_usd,32050,32050,exact,0
+font,Mississippi,churches,529,520,wrong,
+font,Mississippi,seats,172703,172703,exact,
+font,Mississippi,property_usd,408499,408499,exact,0
+font,Missouri,churches,457,457,exact,
+font,Missouri,seats,141515,141515,exact,
+font,Missouri,property_usd,573260,573260,exact,0
+font,New Hampshire,churches,92,92,exact,
+font,New Hampshire,seats,28826,28806,wrong,
+font,New Hampshire,property_usd,246500,246500,exact,0
+font,New Jersey,churches,130,180,wrong,
+font,New Jersey,seats,53000,53000,exact,
+font,New Jersey,property_usd,724625,724605,wrong,-20
+font,New York,churches,765,765,exact,
+font,New York,seats,297386,207306,wrong,
+font,New York,property_usd,3310685,,missing,
+font,North Carolina,churches,741,741,exact,
+font,North Carolina,seats,271086,71086,wrong,
+font,North Carolina,property_usd,473694,,missing,
+font,Ohio,churches,489,480,wrong,
+font,Ohio,seats,167060,167060,exact,
+font,Ohio,property_usd,952045,52045,wrong,-900000
+font,Oregon,churches,8,8,exact,
+font,Oregon,seats,1930,,missing,
+font,Oregon,property_usd,14720,14720,exact,0
+font,Pennsylvania,churches,402,402,exact,
+font,Pennsylvania,seats,149709,149709,exact,
+font,Pennsylvania,property_usd,1434320,1434300,wrong,-20
+font,Rhode Island,churches,71,71,exact,
+font,Rhode Island,seats,33125,33125,exact,
+font,Rhode Island,property_usd,800100,8011100,wrong,7211000
+font,South Carolina,churches,443,443,exact,
+font,South Carolina,seats,169530,160530,wrong,
+font,South Carolina,property_usd,698678,698878,wrong,200
+font,Tennessee,churches,668,668,exact,
+font,Tennessee,seats,210381,210381,exact,
+font,Tennessee,property_usd,494820,,missing,
+font,Texas,churches,280,,missing,
+font,Texas,seats,77435,77485,wrong,
+font,Texas,property_usd,228030,228030,exact,0
+font,Vermont,churches,98,8,wrong,
+font,Vermont,seats,30780,80780,wrong,
+font,Vermont,property_usd,221950,201950,wrong,-20000
+font,Virginia,churches,787,787,exact,
+font,Virginia,seats,298029,298009,wrong,
+font,Virginia,property_usd,1243505,1243505,exact,0
+font,Wisconsin,churches,100,100,exact,
+font,Wisconsin,seats,25560,25560,exact,
+font,Wisconsin,property_usd,179700,1711700,wrong,1532000

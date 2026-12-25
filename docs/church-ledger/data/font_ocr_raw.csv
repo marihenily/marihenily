@@ -1,0 +1,103 @@
+state,field,x,y,width,height,raw_text,parsed
+Alabama,churches,810,345,86,35,805,805
+Alabama,seats,911,345,116,35,237255,237255
+Alabama,property_usd,1043,345,141,35,$4114104,4114104
+Arkansas,churches,810,380,86,33,281,281
+Arkansas,seats,911,380,116,33,60503,60503
+Arkansas,property_usd,1043,380,141,33,107595,107595
+California,churches,810,413,86,34,92,92
+California,seats,911,413,116,34,6425,6425
+California,property_usd,1043,413,141,34,92900,92900
+Connecticut,churches,810,447,86,34,115,115
+Connecticut,seats,911,447,116,34,44755,44755
+Connecticut,property_usd,1043,447,141,34,681730,681730
+Delaware,churches,810,481,86,34,10,10
+Delaware,seats,911,481,116,34,8480,8480
+Delaware,property_usd,1043,481,141,34,47150,47150
+Florida,churches,810,515,86,33,110,110
+Florida,seats,911,515,116,33,20825,20825
+Florida,property_usd,1043,515,141,33,17915,17915
+Georgia,churches,810,548,86,34,1141,1141
+Georgia,seats,911,548,116,34,376686,376686
+Georgia,property_usd,1043,548,141,34,787198,787198
+Illinois,churches,810,582,86,34,437,437
+Illinois,seats,911,582,116,34,125700,125700
+Illinois,property_usd,1043,582,141,34,780545,780545
+Indiana,churches,810,616,86,35,475,475
+Indiana,seats,911,616,116,35,164710,164710
+Indiana,property_usd,1043,616,141,35,430510,430510
+Iowa,churches,810,651,86,34,112,112
+Iowa,seats,911,651,116,34,25705,25705
+Iowa,property_usd,1043,651,141,34,145250,145250
+Kansas,churches,810,685,86,33,18,18
+Kansas,seats,911,685,116,33,8450,8450
+Kansas,property_usd,1043,685,141,33,12250,12250
+Kentucky,churches,810,718,86,35,788,788
+Kentucky,seats,911,718,116,35,267860,267860
+Kentucky,property_usd,1043,718,141,35,888530,888530
+Louisiana,churches,810,753,86,34,161,161
+Louisiana,seats,911,753,116,34,47785,47785
+Louisiana,property_usd,1043,753,141,34,231945,231945
+Maine,churches,810,787,86,34,217,217
+Maine,seats,911,787,116,34,65774,65774
+Maine,property_usd,1043,787,141,34,526095,526095
+Maryland,churches,810,821,86,33,84,84
+Maryland,seats,911,821,116,33,18825,18825
+Maryland,property_usd,1043,821,141,33,187650,187650
+Massachusetts,churches,810,854,86,34,270,270
+Massachusetts,seats,911,854,116,34,108148,108148
+Massachusetts,property_usd,1043,854,141,34,2106960,2106960
+Michigan,churches,810,888,86,33,123,123
+Michigan,seats,911,888,116,33,37865,37865
+Michigan,property_usd,1043,888,141,33,261450,261450
+Minnesota,churches,810,921,86,33,84,84
+Minnesota,seats,911,921,116,33,7455,7455
+Minnesota,property_usd,1043,921,141,33,32050,32050
+Mississippi,churches,810,954,86,33,520,520
+Mississippi,seats,911,954,116,33,172703,172703
+Mississippi,property_usd,1043,954,141,33,408499,408499
+Missouri,churches,810,987,86,32,457,457
+Missouri,seats,911,987,116,32,141515,141515
+Missouri,property_usd,1043,987,141,32,573260,573260
+New Hampshire,churches,810,1019,86,34,92,92
+New Hampshire,seats,911,1019,116,34,28806,28806
+New Hampshire,property_usd,1043,1019,141,34,246500,246500
+New Jersey,churches,810,1053,86,34,180,180
+New Jersey,seats,911,1053,116,34,53000,53000
+New Jersey,property_usd,1043,1053,141,34,724605,724605
+New York,churches,810,1087,86,33,765,765
+New York,seats,911,1087,116,33,207306,207306
+New York,property_usd,1043,1087,141,33,83106$5,
+North Carolina,churches,810,1120,86,33,741,741
+North Carolina,seats,911,1120,116,33,$71086,71086
+North Carolina,property_usd,1043,1120,141,33,47$694,
+Ohio,churches,810,1153,86,34,480,480
+Ohio,seats,911,1153,116,34,167060,167060
+Ohio,property_usd,1043,1153,141,34,052045,52045
+Oregon,churches,810,1187,86,34,8,8
+Oregon,seats,911,1187,116,34,1$30,
+Oregon,property_usd,1043,1187,141,34,14720,14720
+Pennsylvania,churches,810,1221,86,35,402,402
+Pennsylvania,seats,911,1221,116,35,149709,149709
+Pennsylvania,property_usd,1043,1221,141,35,1434300,1434300
+Rhode Island,churches,810,1256,86,33,71,71
+Rhode Island,seats,911,1256,116,33,33125,33125
+Rhode Island,property_usd,1043,1256,141,33,8011100,8011100
+South Carolina,churches,810,1289,86,33,443,443
+South Carolina,seats,911,1289,116,33,160530,160530
+South Carolina,property_usd,1043,1289,141,33,698878,698878
+Tennessee,churches,810,1322,86,35,668,668
+Tennessee,seats,911,1322,116,35,210381,210381
+Tennessee,property_usd,1043,1322,141,35,4114$20,
+Texas,churches,810,1357,86,32,2$0,
+Texas,seats,911,1357,116,32,77485,77485
+Texas,property_usd,1043,1357,141,32,228030,228030
+Vermont,churches,810,1389,86,34,08,8
+Vermont,seats,911,1389,116,34,80780,80780
+Vermont,property_usd,1043,1389,141,34,201950,201950
+Virginia,churches,810,1423,86,35,787,787
+Virginia,seats,911,1423,116,35,298009,298009
+Virginia,property_usd,1043,1423,141,35,1243505,1243505
+Wisconsin,churches,810,1458,86,36,100,100
+Wisconsin,seats,911,1458,116,36,25560,25560
+Wisconsin,property_usd,1043,1458,141,36,1711700,1711700
