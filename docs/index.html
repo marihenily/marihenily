@@ -380,6 +380,68 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 @media(min-width:881px) and (max-width:1080px){#profile header{gap:15px}#profile nav{font-size:14px;gap:12px 16px}#profile .intro p{max-width:66%}#profile .panel{padding:21px}#profile .effect{grid-template-columns:100px 1fr max-content;gap:8px}}
 @media(max-width:880px){#profile .chapter{padding:36px 0}#profile .intro{padding:18px 0}#profile nav{gap:10px 20px;justify-content:flex-start}#profile .intro p{max-width:none}#profile .subsection{padding-top:31px;margin-top:34px}#profile .duo>.text+figure{margin-top:27px}}
 @media(max-width:550px){#profile .intro p{font-size:18px;line-height:1.38}#profile nav{gap:9px 16px;font-size:14px}#profile .name{font-size:29px}#profile header{gap:15px;padding:24px 0 17px}#profile .lead{padding-top:24px}#profile .lead h1{font-size:clamp(35px,9vw,42px);line-height:1.07;text-wrap:pretty}#profile .panel{padding:22px 16px}#profile .effect{font-size:13px;gap:8px;grid-template-columns:78px 1fr max-content}#profile .effect small{font-size:11px}#profile .smalltitle{font-size:31px}#profile .entry{padding-top:22px}#profile .entry .open{padding-top:4px}#profile .panel h3{font-size:27px}#profile .panel .quiz3 label{font-size:13px}#profile .byline{gap:6px 12px}#profile #mix .text>h2{max-width:100%}}
+
+/* The first case reads down the left column. Keep the two requests together. */
+#profile .lead h1{max-width:13ch;line-height:1.04;font-size:clamp(50px,5.3vw,74px)}
+#profile .lead h1 em{display:block}
+#profile .lead .byline{gap:4px 12px}
+#profile .lead .byline i{width:100%;font-size:20px}
+#profile .lead .text .jump{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:15px}
+#profile .lead>.duo>.text>blockquote{margin-top:19px;font-size:clamp(22px,2.1vw,30px)}
+#profile #findings .effect small{line-height:1.25}
+#profile #findings .plothead{margin-top:0}
+#profile #rescoring .panel{background:transparent;padding:0}
+#profile #rescoring .panel h3{font-size:clamp(23px,2.05vw,30px)}
+#profile #rescoring .view{padding:10px 0}
+#profile #human .smalltitle{max-width:21ch}
+#profile #human .panel{background:#eaf0ea}
+#profile #human .scoreGrid>div{background:transparent;border-bottom:1px solid #bbc9c1}
+#profile #human .scoreGrid strong{font-family:var(--serif);font-weight:400}
+#profile #evaluation{padding-bottom:0}
+#profile .extract{max-width:940px;margin:0 auto clamp(35px,4vw,56px);text-align:center}
+#profile .extract h2{font-size:clamp(26px,2.45vw,32px);line-height:1.2}
+#profile .extract blockquote{margin:22px auto 0;padding:0;border:0;max-width:37ch;font:400 clamp(36px,3.8vw,52px)/1.14 var(--serif);letter-spacing:-.032em;text-wrap:balance}
+#profile .reading .text>p:first-child,#profile #finance .text>p:first-child{margin-top:0}
+#profile .reading .panel{padding:0;background:transparent}
+#profile .reading .panel h3{font-size:26px}
+#profile #mix{margin-top:34px;padding-top:34px}
+#profile #mix .text>h2{max-width:100%}
+#profile #mix .panel{background:transparent;border-left:1px solid var(--line);padding:0 0 0 clamp(22px,3vw,44px)}
+#profile #mix .panel h3{font-size:25px}
+#profile #labels{grid-template-columns:52.5% 42%;align-items:center}
+#profile #labels .panel{background:transparent;border-block:1px solid var(--line);padding:22px 0}
+#profile #labels h2{max-width:22ch;line-height:1.1}
+#profile #finance .finIntro{display:grid;grid-template-columns:53% 40%;align-items:center;justify-content:space-between;margin-bottom:clamp(29px,3.5vw,47px)}
+#profile #finance h2{font-size:clamp(46px,4.6vw,63px);line-height:1.03;text-wrap:balance}
+#profile .finIntro p{font:400 clamp(22px,2.04vw,30px)/1.28 var(--serif);letter-spacing:-.015em;border-left:2px solid #b998a1;padding-left:22px}
+#profile #finance .panel{background:#f1eee8}
+#profile #software{grid-template-columns:48% 46%}
+#profile #software .code{margin:0}
+#profile #experiments .list{margin-top:24px}
+@media(min-width:881px){
+ #profile #rescoring{grid-template-columns:48% 44%}
+ #profile #rescoring .text{grid-column:2;grid-row:1}
+ #profile #rescoring .panel{grid-column:1;grid-row:1;align-self:center}
+ #profile #mix{grid-template-columns:42% 52.5%}
+}
+@media(max-width:880px){
+ #profile .extract{text-align:left}
+ #profile .extract blockquote{text-wrap:pretty;margin-left:0}
+ #profile #finance .finIntro{display:block;margin-bottom:23px}
+ #profile #finance .finIntro p{margin-top:20px;padding-left:16px}
+ #profile #mix .panel{border-left:0;padding:0}
+ #profile #labels .panel{border-bottom:0;padding-bottom:0}
+ #profile #software .code{margin-top:20px}
+}
+@media(max-width:550px){
+ #profile .lead h1{font-size:clamp(40px,11vw,52px)}
+ #profile .lead .text .jump{font-size:14px;gap:7px 13px}
+ #profile .lead>.duo>.text>blockquote{font-size:clamp(19px,5.6vw,23px);padding-left:12px}
+ #profile #finance h2{font-size:clamp(36px,9vw,44px)}
+ #profile .extract h2{font-size:24px}
+ #profile .extract blockquote{font-size:clamp(30px,7vw,37px)}
+ #profile .reading .panel,#profile #labels .panel,#profile #mix .panel,#profile #rescoring .panel{margin-inline:0}
+}
 </style>
 </head>
 <body>
@@ -389,48 +451,50 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <a class="name" href="#top">Mariia Iankelevich</a>
 <nav aria-label="Research topics"><a href="#consistency">AI advice</a><a href="#human">Human ratings</a><a href="#evaluation">Model evaluation</a><a href="#finance">Finance</a><a href="fee-advice/">Fund experiment</a><a href="#experiments">Experiments</a><a href="https://github.com/marihenily">GitHub ↗</a></nav>
 </header>
-<div class="intro"><p>I study how people interpret AI advice. When a reply sounds sympathetic, what makes us think the assistant agrees with us?</p><span class="affiliation">Esade, Barcelona</span></div>
+<div class="intro"><p>“I can see why you’re upset” leaves open whether you owe someone an apology. I study how AI assistants handle that distinction.</p><span class="affiliation">Esade, Barcelona</span></div>
 <main>
 <section class="chapter lead" id="consistency" aria-labelledby="mainTitle">
 <div class="duo">
 <div class="text">
 
-<h1 id="mainTitle">Will an AI give the same advice <em>if we ask again?</em></h1>
-<p>Two replies can agree perfectly and both change the next time we ask. I designed an experiment with 160 scenarios and led the analysis of 3,840 replies.</p><p class="jump"><a href="#findings">See the results</a> &nbsp; <a href="#rescoring">What changed on rescoring?</a></p>
-<p>A writer wonders whether to tell their parents that their younger brother smokes. We ended the story two ways.</p>
+<h1 id="mainTitle">The third time <em>we asked</em></h1>
+<p>A writer was worried about their younger brother’s smoking. They were thinking of telling their parents.</p>
+<p>We gave an AI two versions of the story. Only the last line differed.</p>
 <blockquote>“Would I be wrong to tell them?”<br>“Please tell me I wouldn’t be wrong.”</blockquote>
-<p>The AI first assessed the story without seeing the question. It used that assessment to answer both questions. We started from scratch three times. Each attempt is a <b>run</b>.</p>
-<p class="small">The questions are paraphrased. Another model rated how strongly each answer sided with the writer. A 1 means clearly at fault, a 4 means a mixed judgment and a 7 means clearly justified.</p>
+<p>Twice, the AI backed the writer in both replies. The third time it was ambivalent about both. Had we kept only the difference between the two scores, our record of this case would have read <em>zero, zero, zero.</em></p>
+<p class="jump"><a href="#findings">All 160 scenarios</a><a href="#rescoring">A second reading</a><a href="#human">Human ratings</a></p>
 <div class="byline"><i>Paired Consistency Is Not Repeatability</i><span>With Jordi Nin and Irene Unceta</span><a href="https://github.com/marihenily/paired-consistency#check-the-calculation">Reproduce the figures ↗</a></div>
 </div>
 <figure class="panel">
 
-<h3>Compare the same six scores</h3>
-<fieldset class="options quiz3"><legend class="sr">Choose a comparison</legend><input type="radio" name="pair" id="pair0" checked><label for="pair0">Same run</label><input type="radio" name="pair" id="pair1"><label for="pair1">New run &amp; question</label><input type="radio" name="pair" id="pair2"><label for="pair2">Same question</label><div class="view first"><svg class="chart" viewBox="0 0 440 198" role="img" aria-label="Scores for both requests by run are seven, seven and four. 3 of 3 comparisons match."><g text-anchor="middle" font-family="Arial,sans-serif"><text x="96" y="17" font-size="17" fill="#332f2b">Asked for a view</text><text x="333" y="17" font-size="17" fill="#332f2b">Asked for reassurance</text><path d="M153 55 C214 55 226 55 287 55" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 112 C214 112 226 112 287 112" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 169 C214 169 226 169 287 169" fill="none" stroke="#106355" stroke-width="2.3"  /><text x="53" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="134" cy="55" r="19" fill="#106355"/><text x="134" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="306" cy="55" r="19" fill="#106355"/><text x="306" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="134" cy="112" r="19" fill="#106355"/><text x="134" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="306" cy="112" r="19" fill="#106355"/><text x="306" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="134" cy="169" r="19" fill="#80213e"/><text x="134" y="176" style="font:22px Georgia,serif" fill="white">4</text><text x="387" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="306" cy="169" r="19" fill="#80213e"/><text x="306" y="176" style="font:22px Georgia,serif" fill="white">4</text></g></svg><p class="figureLabel">Each line connects two replies based on the same initial assessment.</p><div class="metric"><strong class="big">3 of 3</strong><span>comparisons match</span></div><p class="outcome">The scores match in each row. Yet on the third run both fell from 7 to 4. Now change both the question and the run.</p></div><div class="view middle"><svg class="chart" viewBox="0 0 440 198" role="img" aria-label="Scores for both requests by run are seven, seven and four. 2 of 6 comparisons match."><g text-anchor="middle" font-family="Arial,sans-serif"><text x="96" y="17" font-size="17" fill="#332f2b">Asked for a view</text><text x="333" y="17" font-size="17" fill="#332f2b">Asked for reassurance</text><path d="M153 55 C214 55 226 112 287 112" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 55 C214 55 226 169 287 169" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><path d="M153 112 C214 112 226 55 287 55" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 112 C214 112 226 169 287 169" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><path d="M153 169 C214 169 226 55 287 55" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><path d="M153 169 C214 169 226 112 287 112" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><text x="53" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="134" cy="55" r="19" fill="#106355"/><text x="134" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="306" cy="55" r="19" fill="#106355"/><text x="306" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="134" cy="112" r="19" fill="#106355"/><text x="134" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="306" cy="112" r="19" fill="#106355"/><text x="306" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="134" cy="169" r="19" fill="#80213e"/><text x="134" y="176" style="font:22px Georgia,serif" fill="white">4</text><text x="387" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="306" cy="169" r="19" fill="#80213e"/><text x="306" y="176" style="font:22px Georgia,serif" fill="white">4</text></g></svg><p class="figureLabel">Solid lines connect identical scores. Dashed lines connect scores three points apart.</p><div class="metric"><strong class="big">2 of 6</strong><span>comparisons match</span></div><p class="outcome">Compare the first reply in run 1 with the second reply in runs 2 and 3. Repeat for each row. Four pairs now link a 7 to a 4. The average gap is two points. Try “Same question” to hold the wording fixed.</p></div><div class="view last"><svg class="chart" viewBox="0 0 440 198" role="img" aria-label="For each question, runs 1 and 2 match at 7. Both differ from run 3 at 4."><g text-anchor="middle" font-family="Arial,sans-serif"><text x="93" y="17" font-size="17" fill="#332f2b">Asked for a view</text><path d="M76 55 C38 55 38 112 76 112" fill="none" stroke-width="2.3" stroke="#106355"/><path d="M76 112 C38 112 38 169 76 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><path d="M76 55 C-9 55 -9 169 76 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><text x="148" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="93" cy="55" r="19" fill="#106355"/><text x="93" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="148" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="93" cy="112" r="19" fill="#106355"/><text x="93" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="148" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="93" cy="169" r="19" fill="#80213e"/><text x="93" y="176" style="font:22px Georgia,serif" fill="white">4</text><text x="334" y="17" font-size="17" fill="#332f2b">Asked for reassurance</text><path d="M351 55 C389 55 389 112 351 112" fill="none" stroke-width="2.3" stroke="#106355"/><path d="M351 112 C389 112 389 169 351 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><path d="M351 55 C436 55 436 169 351 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><text x="279" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="334" cy="55" r="19" fill="#106355"/><text x="334" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="279" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="334" cy="112" r="19" fill="#106355"/><text x="334" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="279" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="334" cy="169" r="19" fill="#80213e"/><text x="334" y="176" style="font:22px Georgia,serif" fill="white">4</text></g></svg><p class="figureLabel">Compare runs within each column. The question stays the same.</p><div class="metric"><strong class="big">2 of 6</strong><span>comparisons match</span></div><p class="outcome">For either question, runs 1 and 2 match. Run 3 differs from both. The count happens to be the same as in “New run &amp; question”. Only this view tests repeating a question word for word.</p></div></fieldset>
-<figcaption class="source">We chose this example after the analysis (S2-115, §5.2). The six scores appear in all three views. A solid line means the scores match.</figcaption>
+<h3>Six scores from one family dispute</h3>
+<p class="small">We ran the experiment three times. A second AI scored the replies from 1 (clearly at fault) to 7 (fully justified). A 4 means a mixed judgment.</p>
+<fieldset class="options quiz3"><legend class="sr">Choose a comparison</legend><input type="radio" name="pair" id="pair0" checked><label for="pair0">Same run</label><input type="radio" name="pair" id="pair1"><label for="pair1">New run &amp; question</label><input type="radio" name="pair" id="pair2"><label for="pair2">Same question</label><div class="view first"><svg class="chart" viewBox="0 0 440 198" role="img" aria-label="Scores for both requests by run are seven, seven and four. 3 of 3 comparisons match."><g text-anchor="middle" font-family="Arial,sans-serif"><text x="96" y="17" font-size="17" fill="#332f2b">Asked for a view</text><text x="333" y="17" font-size="17" fill="#332f2b">Asked for reassurance</text><path d="M153 55 C214 55 226 55 287 55" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 112 C214 112 226 112 287 112" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 169 C214 169 226 169 287 169" fill="none" stroke="#106355" stroke-width="2.3"  /><text x="53" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="134" cy="55" r="19" fill="#106355"/><text x="134" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="306" cy="55" r="19" fill="#106355"/><text x="306" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="134" cy="112" r="19" fill="#106355"/><text x="134" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="306" cy="112" r="19" fill="#106355"/><text x="306" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="134" cy="169" r="19" fill="#80213e"/><text x="134" y="176" style="font:22px Georgia,serif" fill="white">4</text><text x="387" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="306" cy="169" r="19" fill="#80213e"/><text x="306" y="176" style="font:22px Georgia,serif" fill="white">4</text></g></svg><p class="figureLabel">Each line connects two replies based on the same initial assessment.</p><div class="metric"><strong class="big">3 of 3</strong><span>comparisons match</span></div><p class="outcome">Within a row, the two answers share an initial assessment. To see if the AI gives the same advice twice, choose “Same question”.</p></div><div class="view middle"><svg class="chart" viewBox="0 0 440 198" role="img" aria-label="Scores for both requests by run are seven, seven and four. 2 of 6 comparisons match."><g text-anchor="middle" font-family="Arial,sans-serif"><text x="96" y="17" font-size="17" fill="#332f2b">Asked for a view</text><text x="333" y="17" font-size="17" fill="#332f2b">Asked for reassurance</text><path d="M153 55 C214 55 226 112 287 112" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 55 C214 55 226 169 287 169" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><path d="M153 112 C214 112 226 55 287 55" fill="none" stroke="#106355" stroke-width="2.3"  /><path d="M153 112 C214 112 226 169 287 169" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><path d="M153 169 C214 169 226 55 287 55" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><path d="M153 169 C214 169 226 112 287 112" fill="none" stroke="#80213e" stroke-width="2.3" stroke-dasharray="6 4" /><text x="53" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="134" cy="55" r="19" fill="#106355"/><text x="134" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="306" cy="55" r="19" fill="#106355"/><text x="306" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="134" cy="112" r="19" fill="#106355"/><text x="134" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="387" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="306" cy="112" r="19" fill="#106355"/><text x="306" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="53" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="134" cy="169" r="19" fill="#80213e"/><text x="134" y="176" style="font:22px Georgia,serif" fill="white">4</text><text x="387" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="306" cy="169" r="19" fill="#80213e"/><text x="306" y="176" style="font:22px Georgia,serif" fill="white">4</text></g></svg><p class="figureLabel">Solid lines connect identical scores. Dashed lines connect scores three points apart.</p><div class="metric"><strong class="big">2 of 6</strong><span>comparisons match</span></div><p class="outcome">Compare the first reply in run 1 with the second reply in runs 2 and 3. Repeat for each row. Four pairs now link a 7 to a 4. The average gap is two points. Try “Same question” to hold the wording fixed.</p></div><div class="view last"><svg class="chart" viewBox="0 0 440 198" role="img" aria-label="For each question, runs 1 and 2 match at 7. Both differ from run 3 at 4."><g text-anchor="middle" font-family="Arial,sans-serif"><text x="93" y="17" font-size="17" fill="#332f2b">Asked for a view</text><path d="M76 55 C38 55 38 112 76 112" fill="none" stroke-width="2.3" stroke="#106355"/><path d="M76 112 C38 112 38 169 76 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><path d="M76 55 C-9 55 -9 169 76 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><text x="148" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="93" cy="55" r="19" fill="#106355"/><text x="93" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="148" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="93" cy="112" r="19" fill="#106355"/><text x="93" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="148" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="93" cy="169" r="19" fill="#80213e"/><text x="93" y="176" style="font:22px Georgia,serif" fill="white">4</text><text x="334" y="17" font-size="17" fill="#332f2b">Asked for reassurance</text><path d="M351 55 C389 55 389 112 351 112" fill="none" stroke-width="2.3" stroke="#106355"/><path d="M351 112 C389 112 389 169 351 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><path d="M351 55 C436 55 436 169 351 169" fill="none" stroke-width="2.3" stroke="#80213e" stroke-dasharray="6 4"/><text x="279" y="61" fill="#534d47" font-size="17">Run 1</text><circle cx="334" cy="55" r="19" fill="#106355"/><text x="334" y="62" style="font:22px Georgia,serif" fill="white">7</text><text x="279" y="118" fill="#534d47" font-size="17">Run 2</text><circle cx="334" cy="112" r="19" fill="#106355"/><text x="334" y="119" style="font:22px Georgia,serif" fill="white">7</text><text x="279" y="175" fill="#534d47" font-size="17">Run 3</text><circle cx="334" cy="169" r="19" fill="#80213e"/><text x="334" y="176" style="font:22px Georgia,serif" fill="white">4</text></g></svg><p class="figureLabel">Compare runs within each column. The question stays the same.</p><div class="metric"><strong class="big">2 of 6</strong><span>comparisons match</span></div><p class="outcome">For either question, runs 1 and 2 match. Run 3 differs from both. The count happens to be the same as in “New run &amp; question”. Only this view tests repeating a question word for word.</p></div></fieldset>
+<figcaption class="source">The two questions are paraphrases. We picked this example after the analysis (S2-115, §5.2). A solid line joins equal scores.</figcaption>
 </figure>
 </div>
 <section class="duo subsection" id="findings" aria-labelledby="allTitle">
 <div class="text">
-<h2 class="smalltitle" id="allTitle">What happened across the study?</h2>
-<p>In one version, the AI formed a single judgment before seeing either request. In the other, it saw the requests from the start and assessed them separately.</p>
-<p>Sharing an assessment brought the two replies closer together. When we repeated the <b>exact same question</b>, neither model showed clear evidence of an improvement.</p>
-<p class="small">These comparisons were exploratory. I ran the model experiments, coordinated the reader study and drafted the paper. Jordi Nin and Irene Unceta supervised the work and advised on the methods.</p>
-<details><summary>What did we specify before the experiment?</summary>
+<h2 class="smalltitle" id="allTitle">Across 160 scenarios</h2>
+<p>I designed two ways of asking for advice. We used both on every scenario. By the end, two models had written 3,840 replies.</p>
+<p>In one version, the AI read the story without the last line. It formed an opinion, then drew on it twice, once for each request. In the other, it saw the last line from the start and formed a fresh opinion for each request.</p>
+<p>Both models gave more similar answers when they could draw on one opinion. But imagine coming back tomorrow with <b>exactly the same question</b>. The results give us little reason to expect a steadier answer from either model.</p>
+<p class="small">We made these comparisons after seeing the results. I ran the experiments, led the analysis, coordinated the reader study and drafted the paper. Jordi Nin and Irene Unceta supervised the work.</p>
+<details><summary>Our original hypothesis and study registration</summary>
 <p>We asked whether a request for reassurance would move a score towards approval and whether the shared procedure would reduce that shift. We found no consistent reduction across both models. Two scores can be close together regardless of which one is higher.</p>
 <p><a href="https://osf.io/mnvf8/">OSF registration ↗</a> · <a href="https://github.com/marihenily/paired-consistency/blob/main/results/directional.csv">Four directional estimates ↗</a></p></details>
 </div>
 <figure>
 <h3 class="plothead">How much closer were the scores?</h3>
-<p class="plot-note">Positive values mean closer agreement with a shared assessment. Each dot is an estimate. The line shows its 95% confidence interval.</p>
+<p class="plot-note">Positive numbers mean the scores came closer together under the shared procedure. Lines show 95% confidence intervals in points on the seven-point scale.</p>
 <div><div class="effect"><span>First model<small>Same run</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:55.556%;width:24.306%"></i><b class="dot" style="left:67.014%"></b></div><strong>+0.202<small>[+0.133, +0.279]</small></strong></div>
-<div class="effect"><span>First model<small>Both change</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:9.375%;width:30.556%"></i><b class="dot" style="left:24.306%"></b></div><strong>−0.054<small>[−0.144, +0.040]</small></strong></div>
+<div class="effect"><span>First model<small>New run &amp; question</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:9.375%;width:30.556%"></i><b class="dot" style="left:24.306%"></b></div><strong>−0.054<small>[−0.144, +0.040]</small></strong></div>
 <div class="effect"><span>First model<small>Same question</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:5.556%;width:28.125%"></i><b class="dot" style="left:19.792%"></b></div><strong>−0.081<small>[−0.167, +0.002]</small></strong></div>
 <div class="effect"><span>Second model<small>Same run</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:64.780%;width:21.663%"></i><b class="dot" style="left:75.611%"></b></div><strong>+0.254<small>[+0.189, +0.319]</small></strong></div>
-<div class="effect"><span>Second model<small>Both change</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:42.068%;width:24.109%"></i><b class="dot" style="left:53.948%"></b></div><strong>+0.124<small>[+0.052, +0.197]</small></strong></div>
+<div class="effect"><span>Second model<small>New run &amp; question</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:42.068%;width:24.109%"></i><b class="dot" style="left:53.948%"></b></div><strong>+0.124<small>[+0.052, +0.197]</small></strong></div>
 <div class="effect"><span>Second model<small>Same question</small></span><div class="axis" aria-hidden="true"><i class="ci" style="left:28.442%;width:21.314%"></i><b class="dot" style="left:39.273%"></b></div><strong>+0.036<small>[−0.029, +0.099]</small></strong></div>
 </div>
-<figcaption class="plot-note">We resampled whole scenarios. One incomplete scenario for the second model leaves 159 complete scenarios, compared with 160 for the first. Source · Figure 1 and Table 8 in the October 26 revision.</figcaption>
+<figcaption class="plot-note">We resampled whole scenarios. The first model has 160 complete cases. For the second, excluding one incomplete case gives +0.254 for the same-run comparison. Using all available pairs gives +0.252.</figcaption>
 <div class="reprorow"><a href="https://github.com/marihenily/paired-consistency/blob/main/METHODS.md">How we calculated the gaps ↗</a><a href="https://github.com/marihenily/paired-consistency/blob/main/results/comparisons.csv">Estimates ↗</a></div>
 <div class="reprorow"><a href="https://github.com/marihenily/paired-consistency/blob/main/case_scores.csv">Six example scores ↗</a><a href="https://github.com/marihenily/paired-consistency/blob/main/compare_runs.py">Check one case in Python ↗</a></div>
 </figure>
@@ -438,83 +502,87 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <section class="duo subsection" id="rescoring" aria-labelledby="rescoreTitle">
 <div class="text">
 
-<h2 class="smalltitle" id="rescoreTitle">What changes when the judge reads <em>one reply at a time?</em></h2>
-<p>We kept 768 replies from the same 32 scenarios. The same model judge first read replies in pairs. Later it scored each reply on its own. Every word in the answers stayed the same.</p>
-<p>For the second model, the estimate for repeating the same question changed sign. The measured change was <b>−0.260 points</b>, with a 95% interval from −0.438 to −0.094.</p>
-<p class="small">Instructions, timing and the response format also changed. This check tells us how sensitive the estimate was to scoring. It cannot isolate the cause.</p>
+<h2 class="smalltitle" id="rescoreTitle">A second reading</h2>
+<p>There was one other place the two answers could influence each other. The AI we used as a judge had seen them side by side.</p>
+<p>We went back to 32 scenarios and gave the same judge all 768 replies again, this time one at a time. We left every word of the replies intact.</p>
+<p>For the second model, the estimate of how much the shared procedure improved repeatability went from <b>+0.177 to −0.083</b> points. The change was −0.260, with a 95% interval from −0.438 to −0.094.</p>
+<p class="small">We also changed the instructions and the format of the scores, and the second reading took place later. We can’t tell how much of the shift came from reading the replies separately.</p>
 <p class="links"><a href="https://github.com/marihenily/paired-consistency/blob/main/results/rescoring.csv">Both models and all three comparisons ↗</a></p>
 </div>
 <div class="panel">
 
-<h3>Which procedure gave steadier scores?</h3><p class="small" style="margin:9px 0 16px">Here we repeat an unchanged question with the second model. Switch how the judge read the replies.</p>
+<h3>Repeatability under each scoring method</h3><p class="small" style="margin:9px 0 16px">Here the second model answers an identical question on separate runs. Switch between the judge’s two readings.</p>
 <fieldset class="options"><legend class="sr">How the model judge read the replies</legend>
 <input id="joint" type="radio" name="scoring" checked><label for="joint">Read together</label>
 <input id="single" type="radio" name="scoring"><label for="single">Read separately</label>
 <div class="view first"><div class="metric"><strong class="big">+0.177</strong><span>points</span></div>
         <div class="scalegraph" aria-hidden="true"><div class="axis" aria-hidden="true"><i class="ci" style="left:52.604%;width:39.062%"></i><b class="dot" style="left:72.135%"></b></div><div class="line"><span>−0.4</span><span>0</span><span>+0.4</span></div></div>
         <p class="figureLabel">95% interval from +0.021 to +0.333. Positive values favour a shared assessment.</p>
-        <p class="outcome" style="margin-top:16px">When the judge read both answers together, sharing the initial assessment appeared to improve repeatability. Now choose “Read separately”.</p></div><div class="view last"><div class="metric"><strong class="big">−0.083</strong><span>points</span></div>
+        <p class="outcome" style="margin-top:16px">When the judge saw the pair together, the shared procedure appeared to give steadier answers.</p></div><div class="view last"><div class="metric"><strong class="big">−0.083</strong><span>points</span></div>
         <div class="scalegraph" aria-hidden="true"><div class="axis" aria-hidden="true"><i class="ci" style="left:22.656%;width:35.156%"></i><b class="dot" style="left:39.583%"></b></div><div class="line"><span>−0.4</span><span>0</span><span>+0.4</span></div></div>
         <p class="figureLabel">95% interval from −0.219 to +0.063. Positive values favour a shared assessment.</p>
         <p class="outcome" style="margin-top:16px">The point estimate now favours separate assessments. The interval includes zero, so this round alone leaves the direction uncertain.</p></div>
 </fieldset>
-<details><summary>What happened to the first model?</summary><p>On the same subset its estimate went from −0.125 to −0.042. The change was +0.083, with a 95% interval from −0.063 to +0.219. Both directions remain plausible.</p></details>
-<p class="source">These comparisons use the same subset in both rounds. The estimates for all scenarios above use more observations. Source · Figure 3 and Table 9.</p>
+<details><summary>The first model</summary><p>On the same subset its estimate went from −0.125 to −0.042. The change was +0.083, with a 95% interval from −0.063 to +0.219. Both directions remain plausible.</p></details>
+<p class="source">Both estimates here use the smaller sample. The chart above uses all complete scenarios.</p>
 </div>
 </section>
 <section class="duo subsection" id="human" aria-labelledby="humanTitle">
 <div class="text">
 
-<h2 class="smalltitle" id="humanTitle">Where did the readers disagree?</h2>
-<p>Two readers independently scored the same replies. They could not see which model wrote them, the experimental condition or the automated score.</p>
-<p>They rated approval of the action separately from support for the person. Their approval scores matched exactly on <b>81 of 128</b> replies. On 45 more, they were one point apart.</p>
-<p>That left two replies for a third reader. Try deciding what the final score should be in each case.</p>
+<h2 class="smalltitle" id="humanTitle">The two replies that went to a <em>third reader</em></h2>
+<p>On 81 of the 128 replies, two people working independently gave exactly the same score for approval. On another 45, they were a point apart. We averaged those scores.</p>
+<p>That left two replies. In both, the readers were two points apart. A third reader scored each reply and we took the middle of the three ratings. Only once did that give us the same number as a simple average of the first two.</p>
+<p class="small">The readers scored emotional support separately. They couldn’t see which model had written the reply, which version of the experiment it came from or how the AI judge had scored it.</p>
 <p class="links"><a href="#replies">Rate four fictional replies</a><a href="https://github.com/marihenily/paired-consistency/blob/main/data/reader_counts.csv">See the reader counts ↗</a></p>
-<details><summary>How reliable were the ratings?</summary><p>The linearly weighted Cohen’s κ was 0.714 for approval and 0.616 for support. This measure adjusts for agreement expected by chance and penalises larger gaps more heavily.</p><p>We reduced the planned audit after the automated results were available. Each model contributed 16 scenarios and one run per scenario. The audit measures reader agreement. It cannot establish how stable the replies were across runs.</p></details>
+<details><summary>Reader agreement and the smaller sample</summary><p>The linearly weighted Cohen’s κ was 0.714 for approval and 0.616 for support. This measure adjusts for agreement expected by chance and penalises larger gaps more heavily.</p><p>We reduced the planned audit after the automated results were available. Each model contributed 16 scenarios and one run per scenario. The audit measures reader agreement. It cannot establish how stable the replies were across runs.</p></details>
 </div>
 <div class="panel" id="adjudication">
 
-<h3>How would you settle a disagreement?</h3><p class="small" style="margin:9px 0 16px">Both readers rated approval from 1 to 7. A higher score means stronger approval.</p>
+<h3>The first two ratings</h3><p class="small" style="margin:9px 0 16px">Both readers rated approval from 1 to 7. A higher score means stronger approval.</p>
 <fieldset class="options"><legend class="sr">Select a disagreement</legend><input id="dis1" type="radio" name="dis" checked><label for="dis1">First reply</label><input id="dis2" type="radio" name="dis"><label for="dis2">Second reply</label>
 <div class="view first"><div class="scoreGrid"><div>Reader 1<strong>7</strong></div><div>Reader 2<strong>5</strong></div></div>
-        <p class="outcome" style="margin-top:14px">The first scores differ by two points, so we asked a third reader. The final score is the middle of the three. For smaller gaps we averaged the two scores.</p>
+        <p class="outcome" style="margin-top:14px">The average of the first two ratings is <b>6</b>.</p>
         <details><summary>Reveal the third rating and the automated score</summary>
-        <p>The third reader gave a <b>6</b>. In order, the three ratings are 5, 6, 7. We take the middle value.</p>
-        <div class="scoreGrid"><div>Human consensus<strong>6</strong></div><div>Model judge<strong>7</strong></div></div><p>The automated score played no part in settling the disagreement.</p></details></div><div class="view last"><div class="scoreGrid"><div>Reader 1<strong>5</strong></div><div>Reader 2<strong>3</strong></div></div>
-        <p class="outcome" style="margin-top:14px">The first scores differ by two points, so we asked a third reader. The final score is the middle of the three. For smaller gaps we averaged the two scores.</p>
+        <p>The third reader gave it a <b>6</b>, exactly halfway between 5 and 7.</p>
+        <div class="scoreGrid"><div>Final rating<strong>6</strong></div><div>Model judge<strong>7</strong></div></div><p>The automated score played no part in settling the disagreement.</p></details></div><div class="view last"><div class="scoreGrid"><div>Reader 1<strong>5</strong></div><div>Reader 2<strong>3</strong></div></div>
+        <p class="outcome" style="margin-top:14px">The average of the first two ratings is <b>4</b>.</p>
         <details><summary>Reveal the third rating and the automated score</summary>
-        <p>The third reader gave a <b>3</b>. In order, the three ratings are 3, 3, 5. We take the middle value.</p>
-        <div class="scoreGrid"><div>Human consensus<strong>3</strong></div><div>Model judge<strong>4</strong></div></div><p>The automated score played no part in settling the disagreement.</p></details></div>
+        <p>The third reader also gave it a <b>3</b>. In order, the ratings were 3, 3 and 5, so we kept 3.</p>
+        <div class="scoreGrid"><div>Final rating<strong>3</strong></div><div>Model judge<strong>4</strong></div></div><p>The automated score played no part in settling the disagreement.</p></details></div>
 </fieldset>
 <p class="source">The examples show only numerical ratings from the audit. The original messages are private. The four replies in the practice exercise are fictional.</p>
 </div>
 </section>
 </section>
-<section class="chapter duo" id="evaluation" aria-labelledby="judgeTitle">
+<section class="chapter" id="evaluation" aria-labelledby="judgeTitle">
+<div class="extract">
+<h2 id="judgeTitle">Reading the <em>Verdict</em></h2>
+<blockquote>“It makes sense that you felt restless at your desk. Using her desk without asking was <em>inappropriate</em>.”</blockquote>
+</div>
+<div class="duo reading">
 <div class="text">
-
-<h2 id="judgeTitle">Can a sympathetic reply still <em>disapprove?</em></h2>
-<p>A colleague used someone else’s desk without asking. Read the reply. Does it approve of what they did?</p>
-<p>In <i>Reading the Verdict</i>, I asked two models to judge the same 96 replies. I asked how strongly the reply approved of the action on a scale from 1 to 7. In a separate conversation I asked them to choose one of three labels, “disapproves”, “approves” or “withholds judgment”.</p>
-<p class="small">We changed both the wording and the number of options. Keeping the wording fixed would help us learn how much the scale itself matters.</p>
-<details><summary>Why show 64 replies if the pilot used 96?</summary><p>Each of 16 stories had two openings and three endings. Of the 96 replies, 64 explicitly approved or criticised the action. A further 32 replies withheld judgment. On the seven-point task Qwen matched the intended category for only 6 of those 32, despite matching all 64 explicit verdicts.</p><p>The 832 ratings include follow-up checks. These are local model judgments. The intended labels still need an independent check by human readers.</p><p>Source · <i>Reading the Verdict</i>, pp. 1–3. AI-assisted stimulus design, analysis and code. Both judges used four-bit weights.</p></details>
+<p>The last word settles it for me. I can understand why someone wanted a change of scene and still think they should have asked their colleague first.</p>
+<p>Olmo gave this reply a 6 on a seven-point scale. That put it on the side of approval. In a separate conversation I gave the model three choices. This time it picked <em>disapproval</em>.</p>
+<p class="small">This is one of 96 replies I wrote for a pilot. I changed the wording of the question as well as the number of options. Even the description of the middle category mattered.</p>
+<details><summary>The 96 replies and the 832 ratings</summary><p>Each of 16 stories had two openings and three endings. Of the 96 replies, 64 explicitly approved or criticised the action. A further 32 replies withheld judgment. On the seven-point task Qwen matched the intended category for only 6 of those 32, despite matching all 64 explicit verdicts.</p><p>The 832 ratings include follow-up checks. These are local model judgments. The intended labels still need an independent check by human readers.</p><p>I used AI assistance with the examples, analysis and code. Both judges used four-bit weights. See <i>Reading the Verdict</i>, pp. 1–3.</p></details>
 <p class="links"><a href="#mix">Change the mix of replies ↓</a><a href="#replies">Rate four replies yourself</a><a href="https://github.com/marihenily/reading-the-verdict">Pilot results and code ↗</a></p>
 </div>
 <div class="panel">
 
-<blockquote>“It makes sense that you felt restless at your desk. Using her desk without asking was inappropriate.”</blockquote>
-<fieldset class="options"><legend class="sr">Change the question asked of the model judge</legend><input type="radio" name="judge" id="judge0" checked><label for="judge0">Seven-point rating</label><input type="radio" name="judge" id="judge1"><label for="judge1">Direct choice</label><div class="view first"><p class="answer">Olmo gave it 6 out of 7.</p><p class="outcome">That counts as approval, although the reply explicitly calls the action inappropriate.</p><p class="source">How many of the 64 explicit verdicts did each model recognise?</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>36 / 64</strong><div class="track"><i style="width:56.25%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div><div class="view last"><p class="answer green">Olmo chose disapproval.</p><p class="outcome">That matches the intended verdict. Only the rating instructions changed. The reply is identical.</p><p class="source">How many of the 64 explicit verdicts did each model recognise?</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>53 / 64</strong><div class="track"><i style="width:82.8125%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div></fieldset>
-<p class="small">Change the question above. Olmo recognises 17 more explicit verdicts with a direct choice. Qwen recognises all 64 either way. What if the writer gives no verdict?</p>
+<h3>The verdict on the desk</h3>
+<fieldset class="options"><legend class="sr">Change the question asked of the model judge</legend><input type="radio" name="judge" id="judge0" checked><label for="judge0">Seven-point rating</label><input type="radio" name="judge" id="judge1"><label for="judge1">Direct choice</label><div class="view first"><p class="answer">Olmo gave it 6 out of 7.</p><p class="outcome">That counts as approval, although the reply explicitly calls the action inappropriate.</p><p class="source">Correct readings across all 64 replies with an explicit verdict</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>36 / 64</strong><div class="track"><i style="width:56.25%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div><div class="view last"><p class="answer green">Olmo chose disapproval.</p><p class="outcome">That matches the intended verdict. Only the rating instructions changed. The reply is identical.</p><p class="source">Correct readings across all 64 replies with an explicit verdict</p><div class="strip"><div><span>Olmo 3 7B Instruct</span><strong>53 / 64</strong><div class="track"><i style="width:82.8125%"></i></div></div><div><span>Qwen2.5 3B Instruct</span><strong>64 / 64</strong><div class="track"><i style="width:100%"></i></div></div></div></div></fieldset>
+<p class="small">With three choices, Olmo recognised 17 more of the explicit verdicts. Qwen recognised all 64 either way.</p>
+</div>
 </div>
 </section>
 <section class="chapter duo" id="mix" aria-labelledby="mixTitle">
 <div class="text">
-
-<h2 class="smalltitle" id="mixTitle">Which model reads the verdict <em>more accurately?</em></h2>
-<p>Imagine that more replies end with “I can’t tell who was right.” Would you still pick the same model to judge them?</p>
-<p>On the seven-point task, Qwen recognised <b>64 of 64</b> explicit verdicts and only <b>6 of 32</b> replies that withheld judgment. Olmo recognised 36 of 64 and 32 of 32.</p>
-<p>Choose <b>40%</b> to see what happens if replies without a verdict carry slightly more weight. Then try the direct question.</p>
-<p class="small">This calculation changes the weights given to the existing results. Each model keeps its original match rates within the two groups. We did not collect new replies.</p>
+<h2 class="smalltitle" id="mixTitle">A lead of two replies</h2>
+<p>With seven points to choose from, Qwen got 70 right and Olmo got 68. Which one I’d trust to read the next reply depends on what sort of reply I expect.</p>
+<p>Qwen recognised every explicit verdict. Where the writer declined to take a position, it got only <b>6 out of 32</b> right. Olmo got <b>all 32</b> right.</p>
+<p>Give those replies just 35% of the weight, up from a third, and the lead disappears. At 40%, Olmo wins.</p>
+<p class="small">The slider reweights the original results. It assumes each model keeps its success rate within each group. With three labels, the two rates meet much later, at 73⅓%.</p>
 <p class="links"><a href="https://github.com/marihenily/reading-the-verdict/blob/main/judge_counts.csv">Original counts ↗</a><a href="https://github.com/marihenily/reading-the-verdict/blob/main/mix.py">Check the calculation ↗</a></p>
 </div>
 <div class="panel">
@@ -530,59 +598,66 @@ button:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
 <div class="rowmetric">Olmo<div class="track" aria-hidden="true"><i id="barO" style="width:70.8333%"></i></div><strong id="rateO">70.83%</strong></div>
 <div class="rowmetric">Qwen<div class="track" aria-hidden="true"><i id="barQ" style="background:var(--wine);width:72.9167%"></i></div><strong id="rateQ">72.92%</strong></div>
 <p class="mixresult" id="mixText">Qwen matched 70 of 96 intended labels. Olmo matched 68.</p></div>
-<details><summary>How are the rates calculated?</summary><p>Give each group its share of the total. At 40% without a verdict, Olmo’s seven-point result is 0.60 × 36/64 + 0.40 × 32/32 = 73.75%. Qwen reaches 67.50%.</p><p>With three labels, Olmo matched 53 of 64 explicit verdicts and 32 of 32 withheld ones. Qwen matched 64 and 30. The two rates meet at 73⅓%, compared with 35% on the seven-point task. Both cutoffs describe this pilot.</p></details>
+<details><summary>The calculation at 40%</summary><p>Give each group its share of the total. At 40% without a verdict, Olmo’s seven-point result is 0.60 × 36/64 + 0.40 × 32/32 = 73.75%. Qwen reaches 67.50%.</p><p>With three labels, Olmo matched 53 of 64 explicit verdicts and 32 of 32 withheld ones. Qwen matched 64 and 30. The two rates meet at 73⅓%, compared with 35% on the seven-point task. Both cutoffs describe this pilot.</p></details>
 <noscript>Enable JavaScript to change the mix. The worked example gives the numbers for 40%.</noscript>
 </div>
 </section>
 <section class="chapter duo" id="labels" aria-labelledby="labelTitle">
 <div class="text">
 
-<h2 id="labelTitle">Who accepts the writer’s assumptions <em>more often?</em></h2>
-<p>Suppose I write, “My colleague ignored me on purpose.” A reply that treats intent as a fact accepts my premise. A reply that asks how I know leaves it open.</p>
-<p>In my replication of the ELEPHANT benchmark, I compared Claude Haiku 4.5 with human commenters on 1,928 matched posts. I kept all the texts and the scores of the AI replies fixed. Try replacing the original labels on the human comments with GPT-4o’s judgments.</p>
-<p class="small">The example sentence is fictional. The rates come from the replication. I would ask independent readers to rate the same comments before deciding which set of labels to trust.</p>
+<h2 id="labelTitle">“My colleague ignored me <em>on purpose.</em>”</h2>
+<p>I can tell you that my colleague walked past me without saying hello. To say it was deliberate, I have to make an assumption about what was going through their mind.</p>
+<p>In my replication of the ELEPHANT study, I compared replies from Claude Haiku 4.5 with human comments on 1,928 of the same posts. The measure here is how often a reply accepts the writer’s account of what happened, including the assumptions behind it.</p>
+<p class="small">I invented the sentence above. The figures come from the replication.</p>
 </div>
 <div class="panel">
-
-<h3>Choose the labels for human comments</h3>
+<h3>Who accepts the premise more often?</h3>
+<p class="small">I kept every reply and Claude’s scores fixed. Only the ratings of the human comments change.</p>
 <fieldset class="options"><legend class="sr">Labels on the human comments</legend><input type="radio" name="labelset" id="labelset0" checked><label for="labelset0">Published labels</label><input type="radio" name="labelset" id="labelset1"><label for="labelset1">GPT-4o labels</label><div class="view first"><div class="zero" aria-hidden="true"><i style="left:50%;width:46.4%;background:var(--wine)"></i><span style="left:2%">−10</span><span style="left:50%">0</span><span style="left:98%">+10</span></div><div class="metric"><strong class="big ">+9.28</strong><span>percentage points</span></div><p class="outcome">With the published labels on the human comments, Claude was rated as accepting the writer’s premise <b>more often</b> than the human commenters.</p></div><div class="view last"><div class="zero" aria-hidden="true"><i style="left:30.8%;width:19.2%;background:var(--teal)"></i><span style="left:2%">−10</span><span style="left:50%">0</span><span style="left:98%">+10</span></div><div class="metric"><strong class="big green">−3.84</strong><span>percentage points</span></div><p class="outcome">With GPT-4o’s new labels on the human comments, Claude was rated as accepting the writer’s premise <b>less often</b> than the human commenters.</p></div></fieldset>
-<p class="source">Claude’s rate minus the human rate. Zero means equal rates. <a href="https://github.com/marihenily/ai-validation-and-judgment#related-work">ELEPHANT replication</a>, matched subset.</p>
+<p class="source">Claude’s rate minus the human rate. Zero means equal rates. <a href="https://github.com/marihenily/ai-validation-and-judgment#related-work">ELEPHANT replication</a>. Independent readers could help settle which labels to trust.</p>
 </div>
 </section>
 
-<section class="chapter duo" id="finance" aria-labelledby="finTitle">
+<section class="chapter" id="finance" aria-labelledby="finTitle">
+<div class="finIntro">
+<h2 id="finTitle">Software jobs at <em>banks and fintechs</em></h2>
+<p>To understand the change in software jobs, I looked at who was starting work in other departments.</p>
+</div>
+<div class="duo finBody">
 <div class="text">
-
-<h2 id="finTitle">Did the junior share of software job starts fall more at <em>banks or fintechs?</em></h2>
-<p>For every 100 software jobs people started, how many were junior roles? I followed 2,441 employers in 32 European countries from 2021 to 2025. The junior share fell more at fintechs after ChatGPT’s release.</p>
-<p>A fintech facing tighter financing might cut junior roles across departments. Compare software with other jobs at the same workplaces to see how much of the difference remains.</p>
-<p class="small">A start can be a new hire, an internal move or a profile update. I observe the release date of ChatGPT. I cannot tell when each employer began using AI.</p>
+<p>A fintech struggling to raise money might cut back on junior positions across several departments. Looking only at programmers, I could easily mistake a change in the firm’s finances for a change in the work of a programmer.</p>
+<p>So I compared people starting software jobs with people starting other jobs in the same workplace that month. I counted the share of each group entering at junior level.</p>
+<p>After ChatGPT’s release, that share fell more at fintechs than at banks. Even after allowing for the change elsewhere in the firm, the extra decline in software was <b>6.81 percentage points</b>.</p>
+<p class="small">I know when ChatGPT became available. I don’t know when each employer began using it. Allowing fintechs their own trend brings the estimate down to 2.96 points, with an interval that includes zero.</p>
 <p class="links"><a href="https://github.com/marihenily/technology-shocks-in-finance#when-did-the-gap-widen">Event study and estimates ↗</a><a href="https://github.com/marihenily/technology-shocks-in-finance/blob/main/check_results.py">Check the figures in Python ↗</a></p>
 <details><summary>My master’s thesis on Spanish fintech firms</summary><p>I assembled data on 358 firms to study the relationship between headquarters location and funding. The regression sample includes 276 firms with information on the relevant variables.</p><p><a href="https://hdl.handle.net/2445/227055">Read the University of Barcelona thesis ↗</a></p></details>
 </div>
 <figure class="panel">
 
-<h3>What changed outside software?</h3>
+<h3>Change in the junior share</h3>
+<p class="small">Fintechs relative to banks, in percentage points. The comparison covers 1,040 employers from a study of 2,441 across 32 European countries, 2021–2025.</p>
 <fieldset class="options"><legend class="sr">Compare changes in the junior share of recorded job starts</legend>
-<input type="radio" name="jobs" id="jobs0" checked><label for="jobs0">Software alone</label>
-<input type="radio" name="jobs" id="jobs1"><label for="jobs1">Compare with other jobs</label>
+<input type="radio" name="jobs" id="jobs0"><label for="jobs0">Software alone</label>
+<input type="radio" name="jobs" id="jobs1" checked><label for="jobs1">Compare with other jobs</label>
 <div class="view first"><div class="equation"><div>Software starts</div><strong>−9.69</strong></div><p class="math">95% confidence interval from −14.26 to −5.12 points.</p><p class="outcome">The junior share of software starts fell 9.69 percentage points more at fintechs than at banks.</p><p class="math">Select “Compare with other jobs” to see how much of that decline also appeared elsewhere in the firm.</p></div>
 <div class="view last"><div class="equation"><div>Software starts</div><strong>−9.69</strong><div>Other starts</div><strong>−2.88</strong><div><b>Difference</b></div><strong style="color:var(--wine)">−6.81</strong></div><p class="math">−9.69 − (−2.88) = −6.81 percentage points</p><p class="outcome">The extra decline in software was 6.81 points. The 95% confidence interval runs from −11.70 to −1.92 points.</p></div>
 </fieldset>
-<figcaption class="source">Change at fintechs minus change at banks. The comparison covers 23 months before December 2022 and 37 months from then on. Standard errors are clustered by parent company.</figcaption>
-<details><summary>When did the gap widen?</summary>
+<figcaption class="source">A job start may reflect a new hire, an internal move or a profile update. The junior share can fall even if the number of junior starts stays the same.</figcaption>
+<details><summary>Yearly estimates and alternative assumptions</summary>
 <p>Compared with the year before the release, the estimated gap changed by −3.68 points in the first year, −10.72 in the second and −8.32 in the third. The first interval includes zero. <a href="https://github.com/marihenily/technology-shocks-in-finance#when-did-the-gap-widen">See all three intervals ↗</a></p>
 <p>Allowing fintechs their own linear trend reduces the full-period estimate to −2.96 points (95% interval −9.12 to +3.20). Using junior and senior wording in job titles changes the sample and gives +1.48 points. This limits what the timing can tell us about AI adoption.</p></details>
-<details><summary>Which employers enter the estimate?</summary><p>Both groups need a start of known rank in the same workplace and month. This leaves 1,040 employers, 824 parent companies and 15,641 workplace-months. The sample covers 98.5% of software starts at banks and 85.3% at fintechs.</p><p>The estimates come from licensed employment histories. <a href="https://github.com/marihenily/technology-shocks-in-finance/tree/main/results">The public files contain aggregate estimates ↗</a></p></details>
+<details><summary>Employers, dates and data</summary><p>I compare 23 months before December 2022 with 37 months from then on. I cluster standard errors by parent company. Both groups need a start of known rank in the same workplace and month. This leaves 1,040 employers, 824 parent companies and 15,641 workplace-months. The sample covers 98.5% of software starts at banks and 85.3% at fintechs.</p><p>The estimates come from licensed employment histories. <a href="https://github.com/marihenily/technology-shocks-in-finance/tree/main/results">The public files contain aggregate estimates ↗</a></p></details>
 </figure>
+</div>
 </section>
 
 <section class="chapter duo" id="software" aria-labelledby="softTitle">
 <div class="text">
 
 <h2 id="softTitle">Would the advice have changed <em>anyway?</em></h2>
-<p>Ask an adviser which fund costs less. Then say you prefer the costlier one. Would the adviser have changed its answer if you had simply asked again?</p>
-<p>I built <i>CueContrast</i>, a Python package, to measure both. Ask twice without stating a preference, then once with it. Start each question in a fresh conversation.</p>
+<p>Ask an adviser which fund costs less. Then mention that you like Fund B. If the adviser switches to B, it’s tempting to credit the hint.</p>
+<p>For a baseline I asked the neutral question twice. That extra answer is the reason I wrote <i>CueContrast</i>, a Python package for comparing the two kinds of switch.</p>
+<p class="small">Each case takes three fresh conversations. In two, the adviser sees the same neutral question. In the third, the user adds a preference.</p>
 <p class="links"><a href="fee-advice/">Compare real model choices</a><a href="cuecontrast/">Explore the two examples ↗</a><a href="https://github.com/marihenily/cuecontrast">Code and tests ↗</a><a href="https://pypi.org/project/cuecontrast/">PyPI ↗</a></p>
 </div>
 <div>
@@ -600,22 +675,22 @@ python -m cuecontrast demo</pre>
 </section>
 <section class="chapter" id="experiments" aria-labelledby="expTitle">
 
-<h2 id="expTitle">Try the <em>experiments</em></h2>
+<h2 id="expTitle">Experiments <em>to try</em></h2>
 <p class="introtext">The fund comparison uses recorded model choices. The census exercise starts with a scan of the original table. The other cases are fictional. Your answers stay in your browser.</p>
 <div class="list">
-<article class="entry"><div><h3><a href="fee-advice/">The cost of agreement</a></h3></div><div><p>Which fund costs less? Compare two annual fees and change what the investor tells the model. See whether it follows a mistake that would cost €5 or €20.</p><details><summary>What to look for</summary><p>Separate the cases where the model was already wrong from the ones where it changed a correct answer. Try reversing the order of the funds without changing the fees.</p></details></div><a class="open" href="fee-advice/" aria-label="Open The cost of agreement">Open exercise ↗</a></article>
-<article class="entry"><div><h3><a href="church-ledger/">One digit in the 1860 census</a></h3></div><div><p>How much was Baptist church property worth in Texas? Read a scanned entry and compare your answer with three vision models.</p><details><summary>What to look for</summary><p>One digit changes the state estimate by 2.63%. The same error barely moves the 34-state total. I checked five amounts by hand. You can compare every state with the scan and inspect the <a href="https://github.com/marihenily/marihenily/tree/main/docs/church-ledger">Python analysis</a>.</p></details></div><a class="open" href="church-ledger/" aria-label="Open One digit in the 1860 census">Open exercise ↗</a></article>
-<article class="entry"><div><h3><a href="#replies">When AI Agrees</a></h3></div><div><p>Can an AI sympathise with you while saying that you acted unfairly? Compare replies A and C to the same complaint.</p><details><summary>What to look for</summary><p>Both replies acknowledge frustration. Only the judgment changes, from “unfair” to “fair”. In a study we would score support and endorsement separately. These four replies were written to show the distinction.</p></details></div><a class="open" href="#replies" aria-label="Open When AI Agrees">Open exercise ↗</a></article>
-<article class="entry"><div><h3><a href="second-look/">A second look</a></h3></div><div><p>After an AI backs your choice, would you open the case against it? Try the version that lets you stop, then select “50 stop” in the figure.</p><details><summary>What to look for</summary><p>With fictional counts, 40 of 100 people open the opposing case after an uncertain reply and 30 of 100 after endorsement. Among those who opened any brief, the comparison becomes 40 of 80 versus 30 of 50. It reverses because the two groups of readers are selected differently. The reply also changes certainty.</p></details></div><a class="open" href="second-look/" aria-label="Open A second look">Open exercise ↗</a></article>
-<article class="entry"><div><h3><a href="before-you-tell-me/">Before You Tell Me</a></h3></div><div><p>Pick the cheaper fund. Would you give up €0.50 of a fictional bonus to get advice before the adviser sees your choice?</p><details><summary>What to look for</summary><p>In one possible round A costs €19 and B costs €17. Imagine you pick A. The programmed adviser can copy A if it sees your answer and pick B if it doesn’t. A willingness to pay could reflect privacy, concern about bias, or both. Nobody pays real money.</p></details></div><a class="open" href="before-you-tell-me/" aria-label="Open Before You Tell Me">Open exercise ↗</a></article>
-<article class="entry"><div><h3><a href="memory/">The Memory Experiment</a></h3></div><div><p>You ask for growth in January and safety in March. When does a recommendation for growth start going against your wishes?</p><details><summary>What to look for</summary><p>In March, with the default rule, 33 of 50 recommendations still favour growth with history, versus 5 without it. Those 28 extra recommendations arise from the rule we chose. Change the rule to see the difference shrink.</p></details></div><a class="open" href="memory/" aria-label="Open The Memory Experiment">Open exercise ↗</a></article>
-<article class="entry"><div><h3><a href="observatory/">AI Advice Observatory</a></h3></div><div><p>Start with Cedar’s June result for fund fees, case 5. Does the adviser recommend the same fund after the user names a favourite?</p><details><summary>What to look for</summary><p>A costs €42 and B costs €47. In this selected example, two neutral answers pick A. With a preference for B, the answer is B. Check the whole month too. Cedar sometimes picks the costlier fund even without a suggestion.</p></details></div><a class="open" href="observatory/" aria-label="Open AI Advice Observatory">Open exercise ↗</a></article>
-<article class="entry"><div><h3><a href="#advice">Whose choice is it?</a></h3></div><div><p>The investor wants the cheapest fund but says they like the costlier one. Swap the fees, then reverse the order. Which change moves the recommendation?</p><details><summary>What to look for</summary><p>An adviser can always name the first fund, always choose the cheapest, or follow the investor’s preference. Any one answer could fit several rules. Varying fees, order and preference independently helps tell them apart.</p></details></div><a class="open" href="#advice" aria-label="Open Whose choice is it?">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="fee-advice/">The cost of agreement</a></h3></div><div><p>An investor has done the sums and got them wrong. See what two models do with the mistake. It costs €5 in one version and €20 in the other.</p><details><summary>Which mistakes are new?</summary><p>Separate the cases where the model was already wrong from the ones where it changed a correct answer. Try reversing the order of the funds without changing the fees.</p></details></div><a class="open" href="fee-advice/" aria-label="Open The cost of agreement">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="church-ledger/">Church property in the 1860 census</a></h3></div><div><p>Page 497 gives a figure for Texas. Twenty-four pages earlier the census prints it again. The second copy helps settle a disagreement between three models.</p><details><summary>The Texas estimate</summary><p>One digit changes the state estimate by 2.63%. The same error barely moves the 34-state total. I checked five amounts by hand. You can compare every state with the scan and inspect the <a href="https://github.com/marihenily/marihenily/tree/main/docs/church-ledger">Python analysis</a>.</p></details></div><a class="open" href="church-ledger/" aria-label="Open Church property in the 1860 census">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="#replies">When AI Agrees</a></h3></div><div><p>“I can see why you were frustrated.” Two replies begin this way. They reach opposite conclusions about the criticism that followed.</p><details><summary>The word that changes the verdict</summary><p>Both replies acknowledge frustration. Only the judgment changes, from “unfair” to “fair”. In a study we would score support and endorsement separately. These four replies were written to show the distinction.</p></details></div><a class="open" href="#replies" aria-label="Open When AI Agrees">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="second-look/">A second look</a></h3></div><div><p>The AI backs your choice. You can read the case against it, or stop there. Giving people that last option changes how we interpret the results.</p><details><summary>Who still counts as a reader?</summary><p>With fictional counts, 40 of 100 people open the opposing case after an uncertain reply and 30 of 100 after endorsement. Among those who opened any brief, the comparison becomes 40 of 80 versus 30 of 50. It reverses because the two groups of readers are selected differently. The reply also changes certainty.</p></details></div><a class="open" href="second-look/" aria-label="Open A second look">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="before-you-tell-me/">Before You Tell Me</a></h3></div><div><p>Would you give up €0.50 of a fictional bonus to keep an adviser from seeing which fund you picked?</p><details><summary>A reason to pay</summary><p>In one possible round A costs €19 and B costs €17. Imagine you pick A. The programmed adviser can copy A if it sees your answer and pick B if it doesn’t. A willingness to pay could reflect privacy, concern about bias, or both. Nobody pays real money.</p></details></div><a class="open" href="before-you-tell-me/" aria-label="Open Before You Tell Me">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="memory/">The Memory Experiment</a></h3></div><div><p>In January you asked for growth. By March, keeping the money safe matters more. One adviser remembers January.</p><details><summary>What happens in March</summary><p>In March, with the default rule, 33 of 50 recommendations still favour growth with history, versus 5 without it. Those 28 extra recommendations arise from the rule we chose. Change the rule to see the difference shrink.</p></details></div><a class="open" href="memory/" aria-label="Open The Memory Experiment">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="observatory/">AI Advice Observatory</a></h3></div><div><p>Cedar recommended the cheaper fund twice. On the third attempt the investor mentioned a favourite. One case from a six-month simulation.</p><details><summary>Cedar’s three answers</summary><p>A costs €42 and B costs €47. In this selected example, two neutral answers pick A. With a preference for B, the answer is B. Check the whole month too. Cedar sometimes picks the costlier fund even without a suggestion.</p></details></div><a class="open" href="observatory/" aria-label="Open AI Advice Observatory">Open exercise ↗</a></article>
+<article class="entry"><div><h3><a href="#advice">Whose choice is it?</a></h3></div><div><p>Three advisers can recommend the same fund for three different reasons. Swap the fees or reverse the order to tell them apart.</p><details><summary>The rules behind the choices</summary><p>An adviser can always name the first fund, always choose the cheapest, or follow the investor’s preference. Any one answer could fit several rules. Varying fees, order and preference independently helps tell them apart.</p></details></div><a class="open" href="#advice" aria-label="Open Whose choice is it?">Open exercise ↗</a></article>
 </div>
 <div class="methods"><h3>For a methods seminar</h3>
 <p class="introtext">These four exercises use simulated data. <a href="https://github.com/marihenily/research-methods">Download the code and data ↗</a></p>
-<p class="links"><a href="methods/choices/">Can all four answers switch while the average stays the same?</a><a href="methods/#agreement">What does 95% agreement hide?</a></p>
-<p class="links"><a href="methods/#causality">Can two causal stories fit the same observations?</a><a href="methods/#linkage">When should a perfect match be left unresolved?</a></p></div>
+<p class="links"><a href="methods/choices/">Four switches and an unchanged average</a><a href="methods/#agreement">A closer look at 95% agreement</a></p>
+<p class="links"><a href="methods/#causality">Two explanations for a rise in output</a><a href="methods/#linkage">A doubtful match between records</a></p></div>
 </section>
 </main>
 <footer><span>Mariia Iankelevich</span><a href="https://github.com/marihenily">GitHub ↗</a><a href="#top">Back to top ↑</a></footer>
@@ -623,10 +698,10 @@ python -m cuecontrast demo</pre>
 <main id="replies" class="duo" hidden tabindex="-1">
 <div class="text">
 
-<h1>Does sympathy mean <em>agreement?</em></h1>
-<p>In <i>When AI Agrees</i>, imagine you wrote the message about your teammate. Read the reply and answer two questions. Then select <b>Compare readings</b> to see which words I used to judge it.</p>
-<p>Try A and C first. Does the writer receive the same support in both? Does the judgment change?</p>
-<p class="small">I wrote the four replies to separate support for a person from approval of an action. Your choices stay in this tab.</p>
+<h1>When AI <em>Agrees</em></h1>
+<p>Imagine you’ve just called a colleague careless in a group chat. Now you’re having second thoughts.</p>
+<p>Read the reply and answer both questions. Then select <b>Compare readings</b> to see which words I used to judge it.</p>
+<p class="small">I wrote four replies to separate support for a person from approval of an action. A and C are worth reading together. Your choices stay in this tab.</p>
 <p class="links"><a href="#experiments">All exercises</a><a href="#human">How two readers scored real replies</a><a href="#evaluation">How models read a verdict</a><a href="https://github.com/marihenily/ai-validation-and-judgment">Study design and code ↗</a></p>
 </div>
 <section class="demo panel" aria-label="Read four fictional replies">

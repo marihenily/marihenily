@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>One digit in the 1860 census · Mariia Iankelevich</title>
+<title>Church property in the 1860 census · Mariia Iankelevich</title>
 <meta name="description" content="Read a scanned property value, compare three vision models and inspect 102 entries in the 1860 US census. A historical data exercise by Mariia Iankelevich.">
 <link rel="stylesheet" href="style.css?v=14fa2b90">
 <script defer src="results/readings.js"></script>
@@ -14,9 +14,9 @@
 <main>
 <section class="hero">
 <div>
-<h1>One digit in the <em>1860 census</em></h1>
-<p class="intro">How much was Baptist church property worth in Texas? Three models read the same page. One gave a different answer.</p>
-<p class="sub">I compared the readings across 34 states and checked five property values by hand. Try the Texas entry first.</p>
+<h1>Church property in the <em>1860 census</em></h1>
+<p class="intro">The 1860 census gives the value of Baptist church property in Texas twice. That was fortunate. Three models reading the same row came back with two different sums.</p>
+<p class="sub">Here is the entry on page 497. I transcribed it by hand along with four other amounts, before seeing what the models had read.</p>
 </div>
 <div class="task">
 <div class="folio"><span>Texas &nbsp; · &nbsp; Baptist</span><span>p. 497</span></div>
@@ -32,11 +32,11 @@
 <noscript><p>JavaScript powers the comparison. You can also <a href="https://github.com/marihenily/marihenily/tree/main/docs/church-ledger">read the analysis and data on GitHub</a>.</p></noscript>
 <section id="answer" hidden tabindex="-1">
 <p class="label" id="verdict"></p>
-<h2>Two readings, <em>$6,000 apart</em></h2>
+<h2>A difference of <em>$6,000</em></h2>
 <div class="split">
 <div>
 <p>GPT-6 read <strong>$222,030</strong>. LightOnOCR and PaddleOCR-VL read <strong>$228,030</strong>. My reading on the unlabelled check sheet was $228,030.</p>
-<p>The census prints a total for Texas again, at the end of the county table. It gives the same figure as my reading.</p>
+<p>Twenty-four pages earlier, the table for Texas lists the counties one by one. At the foot of the column, the printed total agrees with my reading.</p>
 <figure><img src="inputs/p473.png" alt="Printed Texas total, 280 churches, 77,435 seats and 228,030 dollars."><figcaption><a href="https://www2.census.gov/library/publications/decennial/1860/statistics/1860d-17.pdf#page=14">Texas, p. 473 ↗</a> &nbsp; · &nbsp; Baptist totals</figcaption></figure>
 </div>
 <div class="effect">
@@ -48,7 +48,7 @@
 </div>
 </section>
 <section id="evidence">
-<h2>Which numbers did the models read correctly?</h2>
+<h2>All 34 states</h2>
 <p class="lead">The census lists the number of churches, how many people they could seat and the value of their property. That gives 102 numbers in the Baptist columns. A missing value and a wrong number can have quite different consequences for an analysis.</p>
 <div class="toolbar">
 <div role="group" aria-label="Select fields" id="scope">
@@ -58,7 +58,7 @@
 </div>
 <div id="bars" aria-live="polite"></div>
 <p id="basis" class="note"></p>
-<details id="formats"><summary>Why did some rows disappear?</summary>
+<details id="formats"><summary>Where the tables broke off</summary>
 <p>The first LightOnOCR response mixed two table formats and stopped mid-number in Pennsylvania. A strict HTML reader could use only 22 states. A fresh run with a larger output allowance returned all 34. Sampling was on, so this comparison cannot isolate the effect of the allowance.</p>
 <p>In the PaddleOCR-VL export, some tags between dollar signs appeared as escaped text. Four states ran together. Decoding only the affected row and cell tags recovered 12 fields without changing a digit. I cannot tell whether the model or the interface introduced the escaping.</p>
 <div class="example"><button data-jump="Connecticut" type="button">Inspect Connecticut ↓</button><a href="data/paddle.txt">Original export ↗</a></div>
@@ -94,7 +94,7 @@
 </section>
 <section class="split" id="background">
 <div>
-<h2>When to leave a record open</h2>
+<h2>Unresolved records</h2>
 <p>As a research assistant to Francesco Ferlenga at the Barcelona School of Economics, I worked on linking Italian church and artwork records. A similar name could suggest more than one building. We kept unresolved pairs separate from rejected ones.</p>
 </div>
 <div class="noteBox">
