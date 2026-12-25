@@ -1,4 +1,4 @@
-# One digit in the 1860 census
+# Church property in the 1860 census
 
 **Mariia Iankelevich** · [Try reading the scan](https://marihenily.github.io/marihenily/church-ledger/) · [Cell-level comparisons](results/cells.csv) · [Five manual readings](data/manual.csv)
 
@@ -62,9 +62,3 @@ All systems received the same [grayscale PNG](inputs/page497.png), 1,206 × 1,49
 ### Recreate the input
 
 Download the [source PDF](https://www2.census.gov/library/publications/decennial/1860/statistics/1860d-18.pdf) and run `python3 methods/crop.py /path/to/1860d-18.pdf /tmp/census-crops`. This optional step uses pdfplumber 0.11.8, pypdfium2 5.7.1 and Pillow 11.3.0. It verifies the source digest, renders the first page at 300 dpi and compares the two crops pixel by pixel. The separate county illustrations are excerpts of the linked county pages.
-
-## Related research experience
-
-As a research assistant to Francesco Ferlenga at the Barcelona School of Economics, I worked on linking Italian church and artwork records. One review of 219 candidate church pairs recorded 130 accepted, 20 rejected and 69 unresolved. I kept unresolved records distinct from negative decisions. I applied the same principle here when separating missing fields from incorrect readings.
-
-The [three review counts](data/linkage_counts.csv) describe a specific October 2026 snapshot. They are counts of decisions, with no implication about matching accuracy. The US census exercise is a separate portfolio project. It uses no individual records from the Italian study.
