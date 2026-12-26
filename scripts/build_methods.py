@@ -74,8 +74,16 @@ def package():
 def main():
     (SITE / "choices").mkdir(parents=True, exist_ok=True)
     subprocess.run([sys.executable, "-B", "build.py"], cwd=METHODS / CHOICE, check=True)
-    for name in ("index.html", "Choice_Switches.png"):
-        shutil.copyfile(METHODS / CHOICE / name, SITE / "choices" / name)
+    # Only the published portfolio uses analytics. Keep downloadable copies offline.
+    html = (METHODS / CHOICE / "index.html").read_text(encoding="utf-8")
+    assets = (
+        '<link rel="stylesheet" href="../../portfolio-privacy.css">\n'
+        '<script defer src="../../portfolio-stats.js"></script>\n'
+    )
+    (SITE / "choices" / "index.html").write_text(
+        html.replace("</head>", assets + "</head>", 1), encoding="utf-8")
+    image = "Choice_Switches.png"
+    shutil.copyfile(METHODS / CHOICE / image, SITE / "choices" / image)
     data = json.dumps(load_examples(), indent=2, ensure_ascii=False, allow_nan=False)
     (SITE / "data.js").write_text(
         "// Generated from the synthetic examples by scripts/build_methods.py\n"

@@ -1,0 +1,16 @@
+#portfolio-privacy {
+  display:block; box-sizing:border-box; clear:both; width:min(90%,42rem);
+  margin:1.75rem auto; padding:0; border:0; text-align:center; background:none;
+  color:#524b46; font:normal 0.875rem/1.55 system-ui,sans-serif;
+}
+#portfolio-privacy summary, #portfolio-privacy button {
+  display:inline-block; width:auto; min-height:0; padding:.35rem .5rem; border:0;
+  background:none; box-shadow:none; cursor:pointer; font:inherit; color:#762c3b;
+  text-decoration:underline; text-underline-offset:.2em; list-style:none;
+}
+#portfolio-privacy summary::after, #portfolio-privacy summary::-webkit-details-marker,
+#portfolio-privacy button[hidden] {display:none}
+#portfolio-privacy p {margin:.3rem 0; color:inherit; font:inherit}
+#portfolio-privacy span {display:block; font:inherit; color:inherit}
+#portfolio-privacy :focus-visible {outline:2px solid currentColor; outline-offset:2px}
+@media print {#portfolio-privacy {display:none}}

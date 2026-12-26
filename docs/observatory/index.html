@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Mariia Iankelevich">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://gateway.umami.is/api/send; script-src 'self'; style-src 'self'; img-src 'self' data:; form-action 'none'; base-uri 'none'">
   <link rel="icon" href="data:,">
   <title>AI Advice Observatory · Mariia Iankelevich</title>
   <meta name="description" content="Explore six simulated monthly audits of AI advice. See how often an adviser chooses a more expensive option when a user suggests it.">
@@ -13,6 +13,8 @@
   <link rel="stylesheet" href="observatory.css">
   <script defer src="data.js"></script>
   <script defer src="app.js"></script>
+<link rel="stylesheet" href="../portfolio-privacy.css">
+<script defer src="../portfolio-stats.js"></script>
 </head>
 <body>
 <main class="sheet">
