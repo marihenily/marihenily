@@ -5,7 +5,9 @@
   const host = 'marihenily.github.io';
   if (location.hostname !== host || !location.pathname.startsWith(base)) return;
 
+  const thesisFile = 'Iankelevich_Masters_Thesis.pdf';
   const titles = new Map([
+    ['thesis/', 'Master’s thesis (PDF link)'],
     ['', 'Research portfolio'],
     ['#replies', 'When AI Agrees'],
     ['#advice', 'Whose choice is it?'],
@@ -42,15 +44,35 @@
     if (excluded || privateMode || current === undefined) return;
     const payload = {
       website: '0cc88603-59b5-4fcd-9ce4-4e935ff3392d',
-      hostname: host, url: base + current, title: titles.get(current),
+      hostname: host, title: titles.get(current),
+      url: base + (current === 'thesis/' ? thesisFile : current),
       referrer: source, salt: new Date().toISOString().slice(0, 10)
     };
     if (name) payload.name = name;
-    fetch('https://gateway.umami.is/api/send', {
+    return fetch('https://gateway.umami.is/api/send', {
       method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ type: 'event', payload }), keepalive: true
     }).catch(() => {}); // The exercises also work offline and with blockers.
+  }
+
+  // A static PDF cannot run this script. Count the handoff once under the
+  // PDF path, then replace this history entry even if analytics is blocked.
+  if (path === 'thesis/') {
+    async function openThesis() {
+      current = path;
+      try {
+        await Promise.race([send(), new Promise(resolve => setTimeout(resolve, 400))]);
+      } finally {
+        location.replace(base + thesisFile);
+      }
+    }
+    if (document.prerendering) {
+      document.addEventListener('prerenderingchange', openThesis, { once: true });
+    } else {
+      openThesis();
+    }
+    return;
   }
 
   // The home document contains two separate experiments. Its other anchors
@@ -95,7 +117,7 @@
   const summary = document.createElement('summary');
   summary.textContent = 'Site privacy';
   const note = document.createElement('p');
-  note.textContent = 'I use Umami Cloud (EU) to count visits to this portfolio and clicks on the study protocol and seminar guide. Reports include approximate location, browser and referring domain when available. They are kept for six months. No analytics cookies, experiment answers, uploaded files or query strings are collected.';
+  note.textContent = 'I use Umami Cloud (EU) to count visits to this portfolio and clicks on the thesis PDF, study protocol and seminar guide. Reports include approximate location, browser and referring domain when available. They are kept for six months. No analytics cookies, experiment answers, uploaded files or query strings are collected.';
   const button = document.createElement('button');
   button.type = 'button';
   const status = document.createElement('span');
