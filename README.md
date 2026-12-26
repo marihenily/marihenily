@@ -32,7 +32,7 @@ The language model Olmo read this as approval. I kept both sentences intact and 
 
 ### Empirical work
 
-[Software jobs at banks and fintechs](https://github.com/marihenily/technology-shocks-in-finance) follows job starts in 32 countries. To see how much of the decline in the junior share was specific to software, I looked at other jobs in the same workplace and month. My [master’s thesis](https://hdl.handle.net/2445/227055) studies location and funding among 358 Spanish fintech firms.
+[Software jobs at banks and fintechs](https://github.com/marihenily/technology-shocks-in-finance) follows job starts in 32 countries. To see how much of the decline in the junior share was specific to software, I looked at other jobs in the same workplace and month. My [master’s thesis](https://marihenily.github.io/marihenily/Iankelevich_Masters_Thesis.pdf) studies location and funding among 358 Spanish fintech firms.
 
 [Church property in the 1860 census](https://marihenily.github.io/marihenily/church-ledger/) began with a table of 102 entries. I checked five amounts by hand. In the Texas row, two models read an 8 where a third read a 2. The county table gave me a way to check. [Scans and code](https://github.com/marihenily/marihenily/tree/main/docs/church-ledger)
 
