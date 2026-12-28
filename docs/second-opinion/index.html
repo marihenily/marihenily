@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>What is a second opinion worth? · Mariia Iankelevich</title>
+  <meta name="description" content="A decision theory exercise about advice, earlier expectations and the price of a second opinion.">
+  <link rel="stylesheet" href="style.css">
+  <script src="example.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="home" href="../">Mariia Iankelevich</a>
+    <nav aria-label="Project links"><a href="note.pdf">Read the PDF</a>
+    <a href="https://github.com/marihenily/marihenily/tree/main/docs/second-opinion">Code ↗</a></nav>
+  </header>
+  <main>
+    <article>
+      <p class="label">Decision theory &nbsp; / &nbsp; December 2026</p>
+      <h1>What is a <em>second opinion</em> worth?</h1>
+      <div class="opening">
+        <p>You can take 10 tokens or a sealed envelope. Half the envelopes are empty. The others hold 20 tokens. Someone reads a clue about yours and says, “Take the envelope.”</p>
+        <p>A second reader has a different clue. How much would you pay to hear what they think?</p>
+      </div>
+      <section id="example" aria-labelledby="try">
+        <h2 id="try">Change the readers’ accuracy</h2>
+        <p class="small">Each reader is equally good at spotting full and empty envelopes. Given what’s inside, their mistakes are independent.</p>
+        <noscript><p>Turn on JavaScript to change the example, or <a href="note.pdf">read the worked example</a>.</p></noscript>
+        <div class="controls">
+          <div>
+            <label for="first">First reader <output for="first" id="a">80%</output></label>
+            <input id="first" type="range" min="65" max="95" value="80" step="1">
+          </div>
+          <div>
+            <label for="second">Second reader <output for="second" id="b">80%</output></label>
+            <input id="second" type="range" min="50" max="100" value="80" step="1">
+          </div>
+        </div>
+        <div class="presets">
+          <button id="match" type="button">Same accuracy</button>
+          <button id="perfect" type="button">Perfect check</button>
+          <button id="reset" type="button">Reset</button>
+        </div>
+        <p class="setup">Imagine you’d been counting on a sure 10. Now imagine you’d expected a coin toss between 0 and 20. Both plans have been cancelled. Only your expectations have changed.</p>
+        <div class="results">
+          <h3>The most you’d pay for a second opinion</h3>
+          <p class="small">In tokens, given what the first reader said</p>
+          <div class="prices">
+            <div class="row heading"><span>First advice</span><span>Expected<br>a sure 10</span><span>Expected<br>a coin toss</span></div>
+            <div class="row"><span>“Take the envelope”</span><strong id="up">0.80</strong><strong id="upFair">0.00</strong></div>
+            <div class="row"><span>“Take the 10”</span><strong id="down">0.00</strong><strong id="downFair">0.00</strong></div>
+            <div class="row last"><span>Average</span><strong id="sureMean">0.40</strong><strong id="fairMean">0.00</strong></div>
+          </div>
+          <p class="finding" aria-live="polite" aria-atomic="true" id="finding">A second opinion is worth 0.80 after “Take the envelope” and nothing after “Take the 10” if you counted on 10.</p>
+        </div>
+      </section>
+      <section class="plot">
+        <div>
+          <h2>When do expectations matter most?</h2>
+          <p>The line shows the difference between the two averages. Each piece of advice is equally likely.</p>
+          <p id="peak">The gap peaks at 0.40 tokens when both readers are 80% accurate.</p>
+          <p class="small">Try a perfect check. It’s worth more to both groups, even though the gap disappears.</p>
+        </div>
+        <figure>
+          <figcaption>Difference in average price <span>· tokens</span></figcaption>
+          <svg id="chart" role="img" aria-labelledby="chartTitle chartDesc" viewBox="0 0 360 207">
+            <title id="chartTitle">How much more the group expecting a sure 10 would pay on average</title>
+            <desc id="chartDesc">The gap is largest when the readers are equally accurate.</desc>
+            <g id="axes"></g>
+            <path id="fill" fill="#f3e3e7"></path>
+            <path id="curve" fill="none" stroke="#80213e" stroke-width="2.5" stroke-linejoin="round"></path>
+            <line id="guide" stroke="#726960" stroke-dasharray="3,4" y1="13" y2="155"></line>
+            <circle id="point" r="5.6" fill="#106355" stroke="#fff" stroke-width="1.5"></circle>
+            <text id="price" y="12"></text>
+            <text x="188" y="201" text-anchor="middle">Second reader’s accuracy</text>
+          </svg>
+        </figure>
+      </section>
+      <section class="reading">
+        <h2>Why pay when both are just as good?</h2>
+        <p>Go back to two readers who are right four times out of five. If they disagree, the odds are even again. The envelope is worth 10 on average. You could take the sure 10 instead and do just as well in expected tokens.</p>
+        <p>Now imagine you were counting on those 10 tokens. Giving them up and finding an empty envelope would hurt more than finding an extra 10 would please you. At even odds you’d rather have the sure 10.</p>
+        <p>That’s why the first piece of advice matters. If you were about to take the envelope, a disagreement would make you switch. If you were already taking the 10, you’d stick with it.</p>
+        <details>
+          <summary>Where does 0.80 come from?</summary>
+          <p>With a sure 10 in mind, each token below 10 costs 1.25 units of utility. Each token above 10 adds 0.75. At even odds you stand to lose 12.5 or gain 7.5. Switching to the safe 10 is worth half the difference, or 2.5.</p>
+          <p>The chance of disagreement is 0.8 × 0.2 + 0.2 × 0.8 = 0.32. Multiply that by 2.5 and you get 0.80. With the coin toss as your reference, the gain and loss balance at even odds.</p>
+        </details>
+        <details>
+          <summary>Which assumptions matter?</summary>
+          <p>In the calculation, the score for a prize is its size minus a quarter of its average distance from the old plan. The old plan stays fixed, and the fee comes from a separate account. A fee taken out of the prize changes the answer.</p>
+          <p>The first slider starts at 65% so that either first recommendation is worth following. Page 3 of the note gives an example at 55%, where this fails. All the numbers are predictions. No one took part in a study.</p>
+        </details>
+        <p class="end"><a href="note.pdf">Read the three-page note</a> <span>·</span> <a href="https://github.com/marihenily/marihenily/tree/main/docs/second-opinion">Check the calculations</a></p>
+      </section>
+    </article>
+  </main>
+  <footer><a href="../#experiments">← More exercises</a></footer>
+</body>
+</html>

@@ -20,6 +20,12 @@ The letter is fictional. In the study I designed, two models answered both kinds
 
 [Compare six scores](https://marihenily.github.io/marihenily/#consistency) · [Rescore 768 replies](https://marihenily.github.io/marihenily/#rescoring) · [Human ratings](https://marihenily.github.io/marihenily/#human) · [Reproduce the figures](https://github.com/marihenily/paired-consistency#check-the-calculation)
 
+### [What is a second opinion worth?](https://marihenily.github.io/marihenily/second-opinion/)
+
+You can take 10 tokens or a sealed envelope. Someone who is right four times out of five tells you to take the envelope. Would you pay to ask someone just as good? In this example, the answer changes if the first person tells you to take the 10.
+
+[Three-page note](https://github.com/marihenily/marihenily/blob/main/docs/second-opinion/note.pdf) · [Calculations and tests](https://github.com/marihenily/marihenily/tree/main/docs/second-opinion)
+
 ### [The cost of agreement](https://github.com/marihenily/cost-of-agreement)
 
 When an investor mistakenly called the costlier fund cheaper, Qwen2.5 0.5B made one extra error overall. But **13 of 16 decisions changed**. Seven answers went wrong and six went right. [Try the comparison](https://marihenily.github.io/marihenily/fee-advice/) or [inspect the individual choices](https://github.com/marihenily/cost-of-agreement/blob/main/results/choices.csv).
