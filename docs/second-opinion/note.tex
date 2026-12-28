@@ -1,107 +1,271 @@
-\documentclass[a4paper,12pt]{article}
-\usepackage[margin=24mm,top=21mm,bottom=22mm]{geometry}
-\usepackage{amsmath,amssymb,graphicx,fontspec,xcolor,hyperref}
-\setmainfont{Liberation Serif}
-\setsansfont{Liberation Sans}
-\definecolor{wine}{HTML}{80213E}
-\definecolor{ink}{HTML}{27211F}
-\definecolor{green}{HTML}{106355}
-\hypersetup{colorlinks=true,urlcolor=wine,pdftitle={What is a second opinion worth?},
-pdfsubject={A simple decision problem with a fixed reference distribution}}
-\setlength{\parindent}{0pt}
-\setlength{\parskip}{6pt}
-\setlength{\abovedisplayskip}{5pt}
-\setlength{\belowdisplayskip}{5pt}
-\linespread{1.05}
+\documentclass[a4paper,11pt]{article}
+\usepackage[margin=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,pict2e}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={What is a second opinion worth?},
+  pdfsubject={The value of further information after advice}}
 \pagestyle{empty}
 \raggedbottom
-\newcommand{\running}[1]{\noindent{\small\sffamily\color{wine}DECISION THEORY \hfill #1 \enspace / \enspace 3}\par\vspace{5pt}{\color{wine}\hrule height .55pt}\vspace{9pt}}
-\newcommand{\head}[1]{\par\vspace{3pt}{\large\bfseries\color{wine}#1}\par\nobreak}
-\newcommand{\bigtitle}[1]{{\fontsize{23}{26}\selectfont\bfseries #1\par}\vspace{2pt}}
-\newcommand{\E}{\mathbb{E}}
-\newcommand{\pos}[1]{\left[#1\right]_{+}}
+\linespread{1.04}
+\setlength{\parindent}{1.5em}
+\setlength{\parskip}{0pt}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pos}[1]{\left[#1\right]_+}
+\newcommand{\project}{https://marihenily.github.io/marihenily/second-opinion/}
+\newcommand{\source}{https://github.com/marihenily/marihenily/tree/main/docs/second-opinion}
+
+% Both panels use the same horizontal scale, from b=0.5 to b=1.
+\newcommand{\axesplot}[6]{%
+  \linethickness{.4pt}
+  \Line(0,100)(0,0)\Line(0,0)(168,0)
+  \multiput(0,0)(33.6,0){6}{\Line(0,0)(0,-2.3)}
+  \multiput(0,0)(0,20){6}{\Line(0,0)(-2.3,0)}
+  \put(-5,0){\makebox(0,0)[r]{0}}
+  \put(-5,20){\makebox(0,0)[r]{#1}}
+  \put(-5,40){\makebox(0,0)[r]{#2}}
+  \put(-5,60){\makebox(0,0)[r]{#3}}
+  \put(-5,80){\makebox(0,0)[r]{#4}}
+  \put(-5,100){\makebox(0,0)[r]{#5}}
+  \put(0,-10){\makebox(0,0){0.5}}
+  \put(33.6,-10){\makebox(0,0){0.6}}
+  \put(67.2,-10){\makebox(0,0){0.7}}
+  \put(100.8,-10){\makebox(0,0){0.8}}
+  \put(134.4,-10){\makebox(0,0){0.9}}
+  \put(168,-10){\makebox(0,0){1.0}}
+  \put(84,-24){\makebox(0,0){Second reader’s accuracy, $b$}}
+  \put(84,113){\makebox(0,0){\small #6}}
+  \linethickness{.3pt}
+  \multiput(100.8,0)(0,4){25}{\Line(0,0)(0,1.3)}
+  \linethickness{.9pt}
+}
+\newcommand{\pricesfigure}{%
+  \begingroup
+  \footnotesize
+  \setlength{\unitlength}{0.0024\linewidth}
+  \begin{picture}(416,155)(-24,-30)
+    \axesplot{0.5}{1}{1.5}{2}{2.5}{(a) Price after each report}
+    % Knots at 12/17 and 20/23 with the first clue at 80 percent.
+    \Line(0,0)(69.1765,0)\Line(69.1765,0)(168,100)
+    \multiput(69.1765,0)(5,0){11}{\Line(0,0)(3,0)}
+    \multiput(124.174,0)(3.6522,5){12}{\Line(0,0)(2.374,3.25)}
+    \Line(167.0,58.63)(168,60)
+    \put(100.8,32){\circle*{3.9}}
+    \put(100.8,0){\circle*{3.9}}
+    \put(94,35){\makebox(0,0)[r]{0.80}}
+    \Line(8,89)(23,89)
+    \put(27,89){\makebox(0,0)[l]{Envelope}}
+    \multiput(8,74)(5.8,0){3}{\Line(0,0)(3.3,0)}
+    \put(27,74){\makebox(0,0)[l]{Sure 10}}
+    \put(214,0){%
+      \begin{picture}(0,0)
+        \axesplot{0.1}{0.2}{0.3}{0.4}{0.5}{(b) Difference in average prices}
+        \Line(0,0)(69.1765,0)\Line(69.1765,0)(100.8,80)
+        \Line(100.8,80)(124.174,0)\Line(124.174,0)(168,0)
+        \put(100.8,80){\circle*{3.9}}
+        \put(107,83){\makebox(0,0)[l]{0.40}}
+      \end{picture}%
+    }
+  \end{picture}%
+  \endgroup
+}
+
 \begin{document}
-\color{ink}
-\running{1}
-\bigtitle{What is a second opinion worth?}
-{\sffamily\small\color{green}December 2026 \quad · \quad
-\href{https://marihenily.github.io/marihenily/second-opinion/}{Try the example}
-\quad · \quad
-\href{https://github.com/marihenily/marihenily/tree/main/docs/second-opinion}{Calculations and tests}}
-
-Suppose you can take 10 tokens or a sealed envelope. Half the envelopes are empty. The others contain 20 tokens. One person reads a clue about your envelope and says, “Take the envelope.” This reader is right four times out of five. A second reader gets a separate clue and is just as good. Given the contents, their mistakes are independent. Both are equally good at spotting full and empty envelopes. Would you pay to hear it?
-
-If all you care about is the expected payout, you can save your money. When the readers agree, you keep your first choice. When they disagree, the odds go back to half and half. You are indifferent. The second reader can change your mind about the odds without improving your expected payoff.
-
-Now suppose the organiser had originally planned to pay you 10 for sure. You were already counting on it. If the two readers disagree, you might strictly prefer those 10 tokens. In that case you have a reason to ask again, especially if the first reader told you to take the envelope.
-
-\head{Two versions of the same game}
-In one version, the old plan was a sure 10. In the other, it was a separate fair draw between 0 and 20. Both plans had a mean of 10. Neither pays out. The final choice, the envelope and the readers are the same in both versions.
-
-Write $R$ for a draw from the old plan, independent of the actual envelope. The score for a prize $x$ is
-\[
- u(x)=x-k\,\E|x-R|,\qquad 0\leq k<1.
-\]
-Think of $k$ as the weight on departures from the old plan. With a sure reference of 10 and $k=1/4$, losing a token below 10 costs 1.25 units. Gaining one above 10 adds 0.75. With the fair draw, the expected distance from $R$ is 10 for every prize between 0 and 20. This subtracts the same amount from all three prizes.
-
-The reference stays fixed through both reports. A fee $c$ comes from a separate account worth one unit per token, so the net score is $u(x)-c$. Both assumptions matter.
-
-\head{The price of a perfect check}
-Start with someone who cares only about tokens. If the probability of a full envelope is $p$, a perfect check raises the expected payoff from $\max(10,20p)$ to $10+10p$. The difference is $10\min(p,1-p)$. That gives 5 at even odds and 2 at either 80\% or 20\%.
-
-Now put the old plans back into the calculation. After “Take the envelope” there is a one-in-five chance it is empty. Catching that mistake lets you take 10 instead of 0. With the sure reference, that saves $10\times1.25=12.5$ units. The most you would pay for a perfect check is $0.2\times12.5=\mathbf{2.50}$.
-
-After “Take the 10” the mistake is passing up a full envelope. Correcting it is worth $10\times0.75=7.5$ units. A perfect check is worth $\mathbf{1.50}$. Under the old fair draw, both checks are worth $\mathbf{2}$. The two recommendations are equally likely, so both versions average exactly 2.
-
-\newpage
-\running{2}
-\bigtitle{What if the second reader can be wrong?}
-The first reader has accuracy $a$ and the second has accuracy $b$, both between $1/2$ and 1. Each recommends the envelope with probability equal to their accuracy when it is full, and recommends the sure 10 with that same probability when it is empty. Their clues are independent conditional on the contents. With the equal prior, the probability $p$ of a full envelope after the first report is $a$ or $1-a$.
-
-\head{A short way to calculate the price}
-Let $H=u(20)-u(10)$ and $L=u(10)-u(0)$. Taking the sure payoff risks missing a gain worth $C=pH$. Taking the envelope risks a loss worth $D=(1-p)L$. With one report you pick the smaller of those two expected costs.
-
-With a second report you can ignore it or follow it. Doing the reverse cannot help because $b\geq1/2$. Following it costs $(1-b)(C+D)$ in expected mistakes. Subtract the new minimum from the old one. Writing $[z]_+=\max\{z,0\}$, the gross value is
-\[
- V_b(p)=\pos{\min(C,D)-(1-b)(C+D)}=\pos{b(C+D)-\max(C,D)}.
-\]
-A perfect check gives $V_1(p)=\min(C,D)$. A noisy check is worth paying for precisely when $b>\max(C,D)/(C+D)$.
-
-\head{Two readers who are both right 80\% of the time}
-For the sure reference, $H=7.5$ and $L=12.5$. After the first reader recommends the envelope, $C=6$ and $D=2.5$. A second reader is worth $[8.5b-6]_+$. After a recommendation to take the 10, the value is $[11.5b-10]_+$. At $b=0.8$ the answers are \textbf{0.80 and 0}. You can check the first number by hand. The readers disagree with probability 0.32. At even odds, switching to the sure 10 gains 2.5. Multiply the two.
-
 \begin{center}
-\includegraphics[width=.992\linewidth]{second-reader.png}
+  {\LARGE What is a second opinion worth?\par}
 \end{center}
-{\small\itshape The first reader stays at 80\%. The left panel uses the sure reference. The right panel averages over the first recommendation in each version, then subtracts the fair-draw average from the sure-10 average. All values are in tokens.}
+\medskip
+
+\noindent
+You can take 10 tokens or a sealed envelope. Half the envelopes are empty.
+The others contain 20 tokens. Someone reads a clue about yours and says,
+“Take the envelope.” This person is right four times out of five. A second
+reader has a separate clue and is just as good. Would you pay for the second
+reader’s advice?
+
+Suppose each reader is equally good at spotting full and empty envelopes
+and their mistakes are independent given the contents. If they agree,
+you take the envelope. If they disagree, the odds go back to half and half.
+You can take the 10 or try your luck. Either way, the expected payout is 10.
+If you care only about the expected payout, you can save the fee.
+
+Now suppose the organiser had originally offered you 10 tokens for sure.
+You were counting on them. At even odds you might prefer to keep the 10.
+In that case a second opinion could be worth paying for. Would you still
+pay if the first reader had told you to take the 10?
+
+\section{What you expected before the game}
+
+Consider two versions of the game. In one, the original plan was to pay
+you 10 for sure. In the other, a fair coin toss would have given you 0 or 20.
+Both plans had a mean of 10. Neither is in force any more. The envelope,
+the readers and the final choice are the same in both versions.
+
+Let $R$ be a draw from the original plan, independent of the envelope.
+For a prize $x$, write utility as
+\[
+  u(x)=x-k\,\E |x-R|, \qquad 0\leq k<1.
+\]
+The larger $k$ is, the more the distance from the original plan matters. When $R=10$ and $k=1/4$, each token lost
+below 10 costs 1.25 units of utility. Each token gained above 10 adds 0.75.
+With the coin toss, the expected distance from $R$ is 10 for every $x$
+between 0 and 20. All three prizes therefore lose the same amount of utility.
+
+The reference distribution stays fixed as you hear the two reports.
+The fee $c$ comes from a separate account worth one unit of utility
+per token. Net utility is therefore $u(x)-c$.
+
+\subsection*{A perfect check}
+
+Suppose you could find out exactly what was in the envelope. If $p$ is the
+probability that it is full and $k=0$, the most you would pay is
+\[
+  10+10p-\max\{10,20p\}=10\min\{p,1-p\}.
+\]
+That is 5 at even odds and 2 at either $p=0.8$ or $p=0.2$.
+
+Now set $k=1/4$ and suppose you expected a sure 10. After “Take the
+envelope” there is a one-in-five chance that it is empty. Catching that
+mistake lets you take 10 instead of 0. A perfect check is worth
+$0.2\times12.5=2.50$. After “Take the 10” the mistake would be passing
+up a full envelope. A check is then worth $0.2\times7.5=1.50$.
+
+With the coin toss in mind, the check is worth 2 after either report.
+The recommendations are equally likely. The average price is 2 in both versions of the game. Looking at the average alone would hide the effect of the first recommendation.
 
 \newpage
-\running{3}
-\bigtitle{Why the gap peaks at equal accuracy}
-Suppose the first report is strong enough for someone with the sure reference to follow either recommendation, allowing ties. This means $a\geq(1+k)/2$. The envelope is chosen whenever $pH\geq(1-p)L$, and the sure reference gives $H=10(1-k)$ and $L=10(1+k)$.
+\section{When the second reader can be wrong}
 
-Let $d=b-a$ and $s=a(1-b)+(1-a)b$, the chance of disagreement before either report. Substituting $p=a$ and $p=1-a$ in the formula on page 2 gives
+Let $a$ and $b$ be the accuracies of the first and second readers, with
+$1/2\leq a,b\leq 1$. Each is equally accurate in either state. With equal
+prior odds, the probability $p$ of a full envelope is $a$ after “Take the
+envelope” and $1-a$ after “Take the 10”.
+
+\subsection*{The cost of a mistake}
+
+Measure the cost of each decision against what you would get if you knew
+the contents. Taking the 10 means missing a gain of $H=u(20)-u(10)$ when
+the envelope is full. Taking the envelope means losing $L=u(10)-u(0)$ when
+it is empty. The two expected costs are
 \[
- V_b(a)=10[d+ks]_+,\qquad V_b(1-a)=10[d-ks]_+.
+  C=pH, \qquad D=(1-p)L.
 \]
-For the fair draw both values equal $10[d]_+$. The difference in the two averages is therefore
+Without any more information, you choose the action with the smaller
+expected cost.
+
+You can always ignore the second reader. Following the advice costs
+$(1-b)(C+D)$ in expected mistakes. Doing the reverse costs $b(C+D)$,
+which is at least as much. These rules cover all four ways to act on a
+report with two possible answers.
+
+The most you would pay is the fall in expected cost. With
+$[z]_+=\max\{z,0\}$, we get
+\begin{equation}
+ \label{eq:value}
+ V_b(p)=\pos{\min\{C,D\}-(1-b)(C+D)}
+       =\pos{b(C+D)-\max\{C,D\}}.
+\end{equation}
+A perfect check is worth $\min\{C,D\}$. The second reader is worth paying for if and only if $b>\max\{C,D\}/(C+D)$.
+
+\subsection*{Two equally accurate readers}
+
+Take $a=0.8$ and $k=1/4$. With a sure 10 as the reference, $H=7.5$ and
+$L=12.5$. The pair $(C,D)$ is $(6,2.5)$ after “Take the envelope” and
+$(1.5,10)$ after “Take the 10”. Equation \eqref{eq:value} gives
 \[
- \Delta(b)=5\big([d+ks]_+ +[d-ks]_+-2[d]_+\big)
-          =5[ks-|b-a|]_+.
+ V_b(0.8)=[8.5b-6]_+, \qquad V_b(0.2)=[11.5b-10]_+.
 \]
-For $d<0$ only the first term can be positive. For $d\geq 0$ the expression reduces to $5[ks-d]_+$. To the left of $a$, the expression inside the positive part has slope $1+k(1-2a)>0$. To the right the slope is $-1+k(1-2a)<0$. So the largest gap occurs at $b=a$ and equals $10ka(1-a)$. For $k>0$ and $a<1$ the peak is unique.
+At $b=0.8$ the two prices are 0.80 and 0. The readers disagree with
+probability $2(0.8)(0.2)=0.32$. At even odds,
+switching to the sure 10 is worth $(12.5-7.5)/2=2.5$. The option to switch
+is worth $0.32\times2.5=0.80$. If you were already taking the 10, you
+would have no reason to switch.
 
-In the example, the gap peaks at 0.40 and is positive only for $12/17<b<20/23$. A perfect check gives zero gap. The peak concerns the \emph{difference} between the old plans. A more accurate second reader is always at least as useful within either plan.
+\begin{figure}[h!]
+  \centering
+  \pricesfigure
+  \par\smallskip
+  \begin{minipage}{0.98\linewidth}
+  \small
+  \textsc{Figure 1.} Prices in tokens with $a=0.8$ and $k=1/4$. Panel (a)
+  uses the sure 10 as the reference. Panel (b) subtracts the average
+  price under the coin toss from the average under the sure 10.
+  The \href{\project}{\emph{interactive example}} and
+  \href{\source}{\emph{calculations}} are available online.
+  \end{minipage}
+\end{figure}
 
-\head{Two ways the result can change}
-\textbf{Weak first advice.} At $a=0.55$ and $k=1/4$, someone expecting a sure 10 takes it after either first report. A perfect check is worth 4.125 or 3.375, averaging 3.75. With the fair draw the mean is 4.50. The general formula on page 2 still works.
+\newpage
+\section{When do expectations matter most?}
 
-\textbf{Paying out of the prize.} Replace $u(x)-c$ by $u(x-c)$. For a perfect check and a sure reference, a fee between 0 and 10 reduces expected utility by $c[1+k-2kp]$. The break-even prices are now $2.50/0.85$ and $1.50/1.15$, averaging about 2.12. With a fair reference the mean stays at 2. The exact cancellation depends on how the fee enters utility.
+The envelope is worth taking when $pH\geq(1-p)L$. With a sure 10 as the
+reference, $H=10(1-k)$ and $L=10(1+k)$. Suppose $a\geq (1+k)/2$, so
+that it is optimal to follow either first recommendation, allowing ties.
 
-\head{What a test would need}
-Suppose both readers are 80\% accurate and a second opinion costs half a token. Only one group should buy it under these assumptions. They expected a sure 10 and were told to take the envelope. One could assign the old plan at random, explain up front that it may change, and elicit beliefs about the readers’ accuracy and independence. These are predictions. There are no participant data.
+Write $d=b-a$ for the difference in accuracy and $s=a(1-b)+(1-a)b$ for
+the probability of disagreement. Substituting the two posteriors into
+\eqref{eq:value} gives
+\[
+ V_b(a)=10[d+ks]_+, \qquad V_b(1-a)=10[d-ks]_+.
+\]
+With the coin toss as the reference, both values equal $10[d]_+$.
+Let $\Delta(b)$ be the average price under the sure 10 less the average
+price under the coin toss. Since the reports are equally likely,
+\begin{equation}
+ \label{eq:gap}
+ \begin{aligned}
+ \Delta(b)&=5\big([d+ks]_+ +[d-ks]_+ -2[d]_+\big)\\
+          &=5[ks-|b-a|]_+.
+ \end{aligned}
+\end{equation}
+For $d<0$ only the first term can be positive. For $d\geq 0$ the expression
+reduces to $5[ks-d]_+$.
 
-There is a catch. In the sure-10 group alone, ordinary risk aversion could give exactly the same prices. A change across groups with identical final payoffs would be more informative. Even then, it would matter whether the old plan changed trust in the readers.
+\emph{The gap is largest when the two readers are equally accurate.}
+To see this, consider the expression inside the positive part in
+\eqref{eq:gap}. To the left of $a$ its slope is $1+k(1-2a)>0$. To the
+right its slope is $-1+k(1-2a)<0$. At $b=a$ the gap is $10ka(1-a)$.
+The maximum is unique when $k>0$ and $a<1$.
 
-{\small\textbf{Reading.} \href{https://doi.org/10.1093/qje/121.4.1133}{Kőszegi and Rabin (2006)} motivate comparisons with a distribution. Here the distribution is fixed. In \href{https://doi.org/10.1007/s00199-024-01591-8}{Benkert (2025, §2.2)}, a contemplated action can change the reference itself. \href{https://doi.org/10.1016/j.socec.2015.02.006}{Fels (2015)} studies gains and losses from changes in beliefs. Here only the final prize and the fee enter utility.}
+For $a=0.8$ and $k=1/4$, the gap reaches 0.40 and is positive only
+for $12/17<b<20/23$. A perfect check closes the gap. Within each group
+a more accurate reader is still worth at least as much.
+
+\subsection*{Two limits of the result}
+
+\emph{A weak first clue.} At $a=0.55$ and $k=1/4$, someone expecting a sure
+10 takes it after either first report. A perfect check is worth 4.125 or
+3.375, averaging 3.75. With the coin toss the mean is 4.50. Equation
+\eqref{eq:value} still applies, but the condition for \eqref{eq:gap} fails.
+
+\emph{A fee paid out of the prize.} Return to $a=0.8$ and $k=1/4$.
+Replace $u(x)-c$ by $u(x-c)$. With a perfect check and a sure reference,
+a fee between 0 and 10 reduces expected utility by $c(1+k-2kp)$.
+The break-even fees are now $2.50/0.85$ and $1.50/1.15$, averaging about
+2.12. With the coin toss the mean stays at 2.
+
+\subsection*{A possible test}
+
+Suppose both readers are 80\% accurate and a second opinion costs half
+a token, paid separately. The model predicts that only those who expected
+a sure 10 and heard “Take the envelope” will buy it. One could assign
+the original plan at random, explain in advance that it might change,
+and elicit beliefs about the readers’ accuracy and independence.
+
+Ordinary risk aversion could explain the prices in the sure-10 group
+alone. A difference across groups facing the same final payoffs would
+be more informative. Even then, the original plan might have changed
+how much people trusted the readers. This example uses no participant data.
+
+\medskip
+{\small\noindent
+\emph{Related work.}
+\href{https://doi.org/10.1093/qje/121.4.1133}{Kőszegi and Rabin (2006)}
+motivate comparisons with a distribution. Here that distribution is fixed.
+In \href{https://doi.org/10.1007/s00199-024-01591-8}{Benkert (2025, \S\,2.2)},
+the action under consideration can change the reference itself.
+\href{https://doi.org/10.1016/j.socec.2015.02.006}{Fels (2015)}
+studies gains and losses from changes in beliefs. Here only the final
+prize and the fee enter utility.\par}
 \end{document}

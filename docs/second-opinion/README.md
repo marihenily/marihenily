@@ -44,7 +44,7 @@ python -m unittest -v
 
 [model.py](model.py) compares the best decision before and after each possible report. [The tests](test_model.py) check those calculations against the formulas in the note. Both use only the standard library. The [interactive example](index.html) also runs offline if you keep its CSS and JavaScript files alongside it.
 
-To rebuild the figure, install Matplotlib and run `python figure.py`. To compile the note, run `tectonic note.tex` with Liberation Serif and Liberation Sans installed.
+To compile the note, run `tectonic note.tex`. The two plots in the PDF are drawn directly in LaTeX. To rebuild the colour figure in this README, install Matplotlib and run `python figure.py`.
 
 ## Reading
 
