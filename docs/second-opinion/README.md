@@ -1,36 +1,42 @@
 # What is a second opinion worth?
 
-[Try the example](https://marihenily.github.io/marihenily/second-opinion/) · [Read the three-page note](note.pdf)
+[Try the example](https://marihenily.github.io/marihenily/second-opinion/) · [Read the note](note.pdf)
 
-Suppose you were expecting 10 tokens. Then the organiser of the game offers you a choice. You can take the 10 or pick up a sealed envelope. Half the envelopes hold 20 tokens. The rest are empty.
+You were counting on 10 tokens. Now you have a choice. You can take the 10 or pick up a sealed envelope. Half the envelopes are empty and the rest contain 20 tokens.
 
-Someone reads a clue about yours and says, “Take the envelope.” This person gets it right four times out of five. A second reader has a separate clue and is just as good. Would you pay half a token to ask again?
+Someone reads a clue about your envelope and says, “Take the envelope.” A second person has a separate clue. Both are right four times out of five. Would you pay half a token to hear the second opinion?
 
-Now change the first piece of advice to “Take the 10.” Would you still pay?
+What if the first person had said, “Take the 10”?
 
-## Why the answer can change
+## What could the second opinion change?
 
-Imagine that falling 10 short of what you expected hurts more than getting an extra 10 pleases you. In the example the loss costs 12.5 units of utility and the gain is worth 7.5.
+Suppose the two readers disagree. A full envelope is now just as likely as an empty one. If all you care about is the expected payout, either choice gives you 10 on average. If the readers agree, you stick with the first recommendation. Either way, there’s no reason to pay.
 
-If the readers disagree, the odds go back to half and half. You’d rather have the sure 10. So if you were about to take the envelope, a second opinion could save you from a gamble you no longer want. If you were already taking the 10, you’d stick with it.
+But imagine how you’d feel if you gave up the 10 you were counting on and opened an empty envelope. That loss might hurt more than an extra 10 would please you. At even odds you’d prefer the sure 10.
 
-The readers disagree 32% of the time. Switching at even odds is worth half the difference between 12.5 and 7.5. That gives **0.32 × 2.5 = 0.80 tokens** after “Take the envelope” and **zero** after “Take the 10”. At half a token, it pays to ask again in just the first case.
+Now the first recommendation matters. If you were about to take the envelope, a disagreement would make you switch. If you were already taking the 10, you’d keep it.
+
+In the example, losing 10 costs 12.5 units of utility and gaining 10 adds 7.5. At even odds, switching to the sure 10 is worth half the difference, or 2.5. The readers disagree with probability 0.8 × 0.2 + 0.2 × 0.8 = 0.32. So a second opinion is worth **0.32 × 2.5 = 0.80 tokens** after “Take the envelope” and **zero** after “Take the 10”. At a fee of half a token, it pays to ask again only in the first case.
 
 ## What if you’d expected a coin toss?
 
-Suppose the original plan was a fair draw between 0 and 20. The average is still 10. The plan was cancelled, but it’s what you had in mind when you sat down. In the model, gains and losses now balance at even odds. You wouldn’t pay for a second reader of equal accuracy after either recommendation.
+Suppose the original plan was to flip a fair coin and pay you 0 or 20. That’s still 10 on average. The plan has been replaced by the same choice between 10 and the envelope. The model assumes you still judge the prize against the original plan.
 
-A perfect check gives a different result. If you’d counted on 10, it’s worth 2.50 after one recommendation and 1.50 after the other. With the coin toss in mind, it’s worth 2 either way. Looking only at the two averages would hide the whole difference.
+With the coin toss as your reference, gains and losses balance at even odds. A second reader who’s also 80% accurate is worth nothing after either recommendation. A perfect check, though, is worth 2 tokens either way.
 
-![At 80% first-reader accuracy, the two prices diverge. The difference in average prices between the plans peaks at 0.40 when the second reader is also 80% accurate.](second-reader.png)
+If you’d counted on a guaranteed 10, that same perfect check is worth 2.50 after “Take the envelope” and 1.50 after “Take the 10”. Each recommendation is equally likely. **Both averages are 2**, so the average alone hides how much the first recommendation matters.
 
-The **gap between the averages** is largest when the two readers are equally accurate, provided the first clue is strong enough to follow either way. A better second reader is still at least as useful within each group.
+![The first reader is 80% accurate. The left panel shows the value of a second opinion after each recommendation when the original plan was a guaranteed 10. The right panel shows the difference between the two plans’ average values. It peaks at 0.40 tokens.](second-reader.png)
+
+For a fixed first reader, the **difference between the two averages** is largest when the readers are equally accurate, provided the first reader is reliable enough to follow either way. Within either version of the game, a more accurate second reader is always at least as useful.
 
 ## What the calculation assumes
 
-The readers are equally accurate in either state. Their errors are independent given the contents of the envelope. Each prize is worth its face value less one quarter of its average distance from the old plan. The old plan stays fixed, and the fee is paid separately. The note works through what changes if you take the fee out of the prize instead.
+Each reader is equally good at spotting full and empty envelopes. Given the contents, their mistakes are independent. That’s why a disagreement between equally accurate readers brings the odds back to half and half.
 
-These are theoretical predictions. The sure-10 case alone could also be explained by ordinary risk aversion. The comparison across plans is what would make an experiment interesting.
+The utility of a prize is its value minus a quarter of its average distance from the original payout. The reference distribution stays fixed. The fee comes from a separate account, where each token is worth one unit of utility. The [note](note.pdf) also considers a fee deducted from the prize.
+
+These are predictions. Ordinary risk aversion could explain the result for someone expecting a guaranteed 10. A more revealing test would vary the original plan at random while keeping the final choice and the quality of the advice the same.
 
 ## Check the numbers
 
@@ -42,7 +48,7 @@ python model.py --accuracy 0.80 --second 0.90
 python -m unittest -v
 ~~~
 
-[model.py](model.py) compares the best decision before and after each possible report. [The tests](test_model.py) check those calculations against the formulas in the note. Both use only the standard library. The [interactive example](index.html) also runs offline if you keep its CSS and JavaScript files alongside it.
+[model.py](model.py) compares the best decision before and after each possible report. [The tests](test_model.py) check those calculations against the formulas in the note. Both use only the standard library. To run the example offline, open [index.html](index.html) with the CSS and JavaScript files in the same folder.
 
 To compile the note, run `tectonic note.tex`. The two plots in the PDF are drawn directly in LaTeX. To rebuild the colour figure in this README, install Matplotlib and run `python figure.py`.
 

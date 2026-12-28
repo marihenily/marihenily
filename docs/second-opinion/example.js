@@ -8,8 +8,13 @@ const price = n => {
   return n > 1e-9 && rounded === 0 ? "<0.01" : rounded.toFixed(2);
 };
 
-// The regret of missing 20 is p times the gain. The regret of missing 10
-// when the envelope is empty is (1-p) times the loss.
+function tokens(n) {
+  const amount = price(n);
+  return amount + (amount === "1.00" ? " token" : " tokens");
+}
+
+// C is the expected cost of passing up a full envelope.
+// D is the expected cost of choosing an empty one.
 function value(p, b, gain, loss) {
   const C = p*gain, D = (1-p)*loss;
   return Math.max(0, Math.min(C,D) - (1-b)*(C+D));
@@ -40,7 +45,7 @@ function axes() {
   }
 }
 
-function plot(a, b, gap) {
+function plot(a, b, {gap, mean, fair}) {
   // At both ends of this interval one of the two prices just becomes positive.
   const lo = a*0.75/(1-0.25*(2*a-1));
   const hi = a*1.25/(1+0.25*(2*a-1));
@@ -58,9 +63,19 @@ function plot(a, b, gap) {
   label.setAttribute("y", 14);
   label.setAttribute("text-anchor", left ? "end" : "start");
   show("price",price(gap));
-  const peakText = "The gap peaks at "+price(peak)+" tokens when both readers are "+percent(a)+" accurate.";
+  const peakText = "The gap is widest when both readers are "+percent(a)+" accurate. It’s then "+price(peak)+" tokens.";
+  const dot = "At "+percent(b)+" accuracy for the second reader, the gap is "+price(gap)+" tokens.";
   show("peak",peakText);
-  show("chartDesc","At "+percent(b)+" accuracy for the second reader the gap is "+price(gap)+" tokens. "+peakText);
+  show("chartDesc",dot+" "+peakText);
+  let caption = "The dot marks the second reader’s accuracy. Increasing that accuracy can raise both averages while narrowing the gap.";
+  if (b === 1) {
+    caption = "A perfect check is the most valuable in both versions, yet the difference between the two averages is zero.";
+  } else if (gap > 1e-9 && price(mean) === price(fair)) {
+    caption = "The two averages look the same after rounding. The graph uses the unrounded values, so the dot sits just above zero.";
+  } else if (b === a) {
+    caption = "The dot is at the peak. Try a perfect check. Both averages rise, but the gap between them vanishes.";
+  }
+  show("comparison",caption);
 }
 
 function update() {
@@ -75,19 +90,18 @@ function update() {
   }
   let note;
   if (up < 1e-9) {
-    note = "The second clue could change your odds, but you’d have no reason to switch. Neither group would pay for it.";
-    if (b === 0.5) note = "The second reader is guessing. Neither group would pay for that.";
-  } else if (b === 1) {
-    note = "The averages are equal. Yet if you expected a sure 10, checking is worth "+price(up)+" after “Take the envelope” and "+price(down)+" after “Take the 10”.";
+    note = b === 0.5
+      ? "The second reader is guessing. There’s nothing to gain from asking."
+      : "The second clue could change your estimate of the odds, but you’d still be just as well off following the first recommendation.";
   } else if (gap < 1e-9) {
-    note = "Both groups would pay the same amount on average. Only the group expecting a sure 10 would pay different amounts after the two recommendations.";
+    note = "Both averages are "+tokens(mean)+". If you’d counted on 10, though, you’d pay up to "+price(up)+" after “Take the envelope” and "+price(down)+" after “Take the 10”.";
   } else if (fair < 1e-9) {
-    note = "Only someone expecting a sure 10 who heard “Take the envelope” would pay for another opinion. The most they’d pay is "+price(up)+" tokens.";
+    note = "If you’d counted on 10, a second opinion is worth "+tokens(up)+" after “Take the envelope” and nothing after “Take the 10”. With the coin toss in mind, it’s worth nothing either way.";
   } else {
-    note = "Both groups would pay after “Take the envelope”. After “Take the 10”, only someone expecting the coin toss would pay.";
+    note = "After “Take the envelope”, the second opinion has value in both versions. After “Take the 10”, it’s worth something only if you’d expected the coin toss.";
   }
   show("finding",note);
-  plot(a,b,gap);
+  plot(a,b,{gap,mean,fair});
 }
 
 axes();

@@ -22,9 +22,9 @@ The letter is fictional. In the study I designed, two models answered both kinds
 
 ### [What is a second opinion worth?](https://marihenily.github.io/marihenily/second-opinion/)
 
-You can take 10 tokens or a sealed envelope. Someone who is right four times out of five tells you to take the envelope. Would you pay to ask someone just as good? In this example, the answer changes if the first person tells you to take the 10.
+You can take 10 tokens or a sealed envelope that holds either 0 or 20. Would you pay for a second opinion if someone advised you to take the envelope? In this example, a second opinion can be worth 0.80 tokens after “Take the envelope” and nothing after “Take the 10”.
 
-[Three-page note](https://github.com/marihenily/marihenily/blob/main/docs/second-opinion/note.pdf) · [Calculations and tests](https://github.com/marihenily/marihenily/tree/main/docs/second-opinion)
+[Read the note](https://github.com/marihenily/marihenily/blob/main/docs/second-opinion/note.pdf) · [Calculations and tests](https://github.com/marihenily/marihenily/tree/main/docs/second-opinion)
 
 ### [The cost of agreement](https://github.com/marihenily/cost-of-agreement)
 
